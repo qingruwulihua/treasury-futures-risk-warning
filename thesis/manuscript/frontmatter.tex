@@ -1,0 +1,83 @@
+\begin{titlepage}
+\thispagestyle{empty}
+\noindent\begin{tabularx}{\textwidth}{@{}Xr@{}}
+中图分类号：\quad F830.91 & 学校代码：\quad 10246
+\end{tabularx}
+\vspace*{20mm}
+\begin{center}
+{\heiti\zihao{2} 复旦大学\par} % university wordmark image omitted in public copy
+\vspace{11mm}
+{\heiti\bfseries\zihao{1} 硕\ 士\ 学\ 位\ 论\ 文\par}
+\vspace{2mm}
+{\zihao{3}（专业学位）\par}
+\vspace{13mm}
+{\heiti\bfseries\zihao{2}\TitleCoverCN\par}
+\vspace{7mm}
+\begin{minipage}{0.89\textwidth}\centering
+{\fontsize{16pt}{21pt}\selectfont\bfseries\TitleEN\par}
+\end{minipage}
+\end{center}
+\vfill
+\begin{center}
+\renewcommand{\arraystretch}{1.62}
+\begin{tabular}{@{}p{4.2cm}l@{}}
+学\hfill 生\hfill 姓\hfill 名： & \Author\\
+学\hfill 号： & \StudentID\\
+导师姓名、职称： & \Adviser\\
+学\hfill 科\hfill 专\hfill 业： & 应用统计\\
+培\hfill 养\hfill 单\hfill 位： & 上海数学与交叉学科研究院\\
+论\hfill 文\hfill 提\hfill 交\hfill 日\hfill 期： & \SubmitDate\\
+\end{tabular}
+\end{center}
+\vspace{12mm}
+\end{titlepage}
+
+\frontmatter
+\chapter*{指导小组成员名单}
+\vspace{10mm}
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{p{3.4cm}p{6.0cm}}
+导\hfill 师 & \Adviser\\
+指导小组成员 & \AdviserGroup\\
+              & \rule{5.0cm}{0.35pt}\\
+              & \rule{5.0cm}{0.35pt}\\
+\end{tabular}
+\end{center}
+\clearpage
+\tableofcontents
+\input{abstracts.tex}
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{插图清单}
+\listoffigures
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{附表清单}
+{\setlength{\baselineskip}{13.6bp}\listoftables}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{主要符号说明}
+\chapter*{主要符号说明}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{4.0cm}X@{}}
+\toprule
+符号 & 含义与说明 \\
+\midrule
+$O_d,H_d,L_d,C_d$ & 第 $d$ 个沪深300交易日的开盘、最高、最低与收盘指数 \\
+$Y_d$ & 日内涨跌方向标签，$Y_d=\mathbf{1}\{\log(C_d/O_d)>0\}$ \\
+$G_d,\,\symbfit{\Gamma}_d$ & 对数开盘缺口 $\log(O_d/C_{d-1})$ 及4维开盘状态向量 \\
+$\symbfit{S}_d,\,\mathcal{N}_d^{(3)}$ & 14维股票历史与日历向量；北京时间09:00前34维三层官方新闻向量 \\
+$A_0,\,B_0$ & 盘前无国债基准（48维）与开盘后无国债基准（52维） \\
+$A_{S4},B_{S4},A_{F4},B_{F4}$ & 对齐5Y/10Y及1日/5日变化的盘前与开盘后同期限现货/期货价格组 \\
+$B_{F4q}$ & 在 $B_{F4}$ 基础上追加4项T/TF同合约持仓与成交量异常特征 \\
+$A_{S15},B_{S15},A_{F15},B_{F15}$ & 包含各自全部15项国债特征的盘前与开盘后完整现货/期货组（67维） \\
+$L_{g,d}$ & 模型组 $g$ 在第 $d$ 日的逐日 Brier 平方概率损失 $(Y_d-p_{g,d})^2$ \\
+$\Delta_{K,m,d},\,\Theta_{K,j,d}$ & 相对无国债基准的预测增量（$L_{K0,d}-L_{Km,d}$）与现货减期货直接损失差 \\
+$D_{m,d},\,Q_d$ & 盘前与开盘后增量差（$\Delta_{A,m,d}-\Delta_{B,m,d}$）及同期限期货追加量仓改善 \\
+$d,\,s(d),\,b$ & 交易日索引；严格早于 $d$ 的最近期货交易来源日；滚动更新批次索引 \\
+$\tau,\,t_d,\,K$ & 官方新闻发布时刻；交易日 $d$ 的09:00截点；模型输入特征总维数 \\
+$\mathrm{SRU},\,\mathrm{MDE}$ & 20日短端利率变动标准差代理的利率不确定性；80\%效能最小可检测效应 \\
+$\mathrm{REL},\mathrm{RES},\mathrm{UNC},R$ & Murphy精确分箱分解中的校准误差、分辨率、固有不确定性与箱内残差 \\
+$p_d^{\mathrm{cal}},\,E_t$ & 严格因果滚动Platt校准概率；Henzi--Ziegel序贯检验累积 $e$-value \\
+\bottomrule
+\end{tabularx}
+\end{center}

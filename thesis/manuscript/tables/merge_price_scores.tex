@@ -1,0 +1,26 @@
+% Generated from the archived result files.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{TabPFN-v2的同期限价格预测评分与相对增量}
+\label{tab:merge_price_scores}
+\begin{threeparttable}
+\begin{tabular}{@{}llS[table-format=1.6]S[table-format=1.6]S[table-format=1.4]S[table-format=+1.6]c@{}}
+\toprule
+时点 & 附加信息 & {Brier} & {对数损失} & {AUC} & {增量} & 95\%区间 \\
+\midrule
+盘前 & 无国债 & 0.248413 & 0.690337 & 0.5384 & \multicolumn{1}{c}{—} & — \\
+ & 现货价格 & 0.249024 & 0.691887 & 0.5244 & -0.000611 & \([-0.002071,\,0.001768]\) \\
+ & 期货价格 & 0.248447 & 0.690178 & 0.5178 & -0.000034 & \([-0.001607,\,0.002268]\) \\
+\addlinespace[2pt]
+开盘后 & 无国债 & 0.248084 & 0.689969 & 0.5396 & \multicolumn{1}{c}{—} & — \\
+ & 现货价格 & 0.248555 & 0.691105 & 0.5370 & -0.000471 & \([-0.002158,\,0.001832]\) \\
+ & 期货价格 & 0.248088 & 0.689790 & 0.5387 & -0.000004 & \([-0.001534,\,0.001968]\) \\
+ & 期货价格及量仓 & 0.248673 & 0.691430 & 0.5310 & -0.000585 & \([-0.002049,\,0.000906]\) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[para,flushleft]
+\footnotesize\item[] 注\quad 368个共同主评价日。增量为对照组减扩展组的逐日Brier损失均值。区间采用20日移动区块成对重抽5,000次。同一时点共用无国债基准。Brier和对数损失越低越好，AUC越高表示排序能力越强。末行的对照为开盘后仅含四项期货价格特征的模型。两组只相差四项量仓字段。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

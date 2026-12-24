@@ -1,0 +1,132 @@
+{
+  "frozen_at": "2026-11-18T20:52:23+08:00",
+  "design_status": "revision after observing v1 241-day results; chronological historical out-of-sample test, not live preregistration",
+  "training": [
+    "2018-01-01",
+    "2023-01-01"
+  ],
+  "development": [
+    "2023-01-01",
+    "2023-07-01"
+  ],
+  "evaluation": [
+    "2023-07-01",
+    "2026-01-01"
+  ],
+  "new_dates": [
+    "2024-07-01",
+    "2026-01-01"
+  ],
+  "post_publication": [
+    "2025-07-01",
+    "2026-01-01"
+  ],
+  "news_cutoff": "09:00 Asia/Shanghai",
+  "window": 1000,
+  "refit": 21,
+  "primary": "TabPFN-v2 common official dates, 34-feature k3, B0 minus B1 Brier loss; primary estimate and 95% interval for 2024-07 to 2025-12",
+  "comparisons": [
+    "common-period and expanded pooled estimates",
+    "2025 H2 after model release",
+    "secondary A0-A1 and before-after difference",
+    "same-date Logit and GBDT",
+    "media intersection as v1 supplement"
+  ],
+  "primary_delta": 0.001,
+  "bootstrap": {
+    "reps": 5000,
+    "seed": 20261102,
+    "blocks": [
+      20,
+      10,
+      40
+    ],
+    "method": "paired moving-block basic"
+  },
+  "cpa": {
+    "lags": [
+      10,
+      20
+    ],
+    "instruments": [
+      "constant",
+      "absolute opening gap / past 20-trading-day stock volatility",
+      "NBS first release event or PBOC committee/report",
+      "past 20 days of 10Y yield movement"
+    ],
+    "standardize": "2023H1 development moments"
+  },
+  "calibration": {
+    "method": "Platt, L2 C=1; fit separately to B0 and B1",
+    "minimum_history": 84,
+    "maximum_history": 126,
+    "refit": 21
+  },
+  "decision": {
+    "levels": [
+      0.45,
+      0.55
+    ],
+    "cost_bp": [
+      0,
+      5,
+      10
+    ],
+    "risk_free": 0,
+    "benchmark": "index open-to-close proxy with long/cash"
+  },
+  "representations": {
+    "factors": "fixed level average, 10Y-1Y slope, 2x5Y-1Y-10Y butterfly, on levels and 1,5-curve differences; PCA-9 fit only on training rows",
+    "events": "past 1-3 trading days with exp(-j/2) decay and same-day announcement x standardized opening gap",
+    "semantic": "Chinese semantic cosine novelty against latest 4 comparable prior releases; same-date comparisons on unchanged panel",
+    "rate_proxy": "include only if timestamps and continuous market coverage are independently verified"
+  },
+  "brier_bins": [
+    0.0,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    1.0
+  ],
+  "input_sha256": {
+    "official": "ae188b3c9d844d3e2a0ff05e91c16c26e5f07c730ffb15ebf8ffef721531032d"
+  },
+  "source_correction": "2025 four-column repo layout parsed before retaining any forecast from the revision.",
+  "provenance": {
+    "v1_ledger": "ba80ec9fc7218171652fcd47f16063e53c1bbb6b611ceef5838cb0c214f14ccb",
+    "official_release_ledger": "ab4daf31147f13bd4f4ab72c401c8b757a0294894240fddaa09689e92f47fd18",
+    "official_evidence": "46b93899ab868cb4c6b0962fddb98963f3bfc42e9ba62031d28eee9a2e941567"
+  },
+  "logit_c": {
+    "k0": {
+      "A0": 0.01,
+      "A1": 0.1,
+      "B0": 0.01,
+      "B1": 0.1
+    },
+    "k1": {
+      "A0": 0.01,
+      "A1": 0.1,
+      "B0": 0.01,
+      "B1": 0.1
+    },
+    "k2": {
+      "A0": 0.01,
+      "A1": 0.1,
+      "B0": 0.01,
+      "B1": 0.1
+    },
+    "k3": {
+      "A0": 0.01,
+      "A1": 0.1,
+      "B0": 0.01,
+      "B1": 0.1
+    },
+    "lag": {
+      "A1": 0.01,
+      "B1": 0.01
+    }
+  }
+}

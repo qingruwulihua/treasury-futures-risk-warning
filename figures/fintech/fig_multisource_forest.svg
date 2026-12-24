@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1460" viewBox="0 0 2400 1460">
+<rect width="2400" height="1460" fill="#ffffff"/>
+<text x="1200" y="64" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="44" font-weight="bold" fill="#172732" text-anchor="middle">跨模型多源另类数据开盘后预测增量与 95% 移动区块置信区间</text>
+<text x="1200" y="112" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="27" fill="#4c5e69" text-anchor="middle">单位：千分之一 Brier 损失差（正值表示改善；浅蓝阴影为 ±1 实际意义门槛；* 表示 95% 区间整体为负）</text>
+<rect x="1852.1" y="150" width="110.8" height="1130" fill="#e7f1f3"/>
+<line x1="910.0" y1="150" x2="910.0" y2="1280" stroke="#d7e0e4" stroke-width="2"/>
+<text x="910.0" y="1322" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="30" fill="#172732" text-anchor="middle">-18</text>
+<line x1="1076.2" y1="150" x2="1076.2" y2="1280" stroke="#d7e0e4" stroke-width="2"/>
+<text x="1076.2" y="1322" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="30" fill="#172732" text-anchor="middle">-15</text>
+<line x1="1242.5" y1="150" x2="1242.5" y2="1280" stroke="#d7e0e4" stroke-width="2"/>
+<text x="1242.5" y="1322" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="30" fill="#172732" text-anchor="middle">-12</text>
+<line x1="1408.8" y1="150" x2="1408.8" y2="1280" stroke="#d7e0e4" stroke-width="2"/>
+<text x="1408.8" y="1322" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="30" fill="#172732" text-anchor="middle">-9</text>
+<line x1="1575.0" y1="150" x2="1575.0" y2="1280" stroke="#d7e0e4" stroke-width="2"/>
+<text x="1575.0" y="1322" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="30" fill="#172732" text-anchor="middle">-6</text>
+<line x1="1741.2" y1="150" x2="1741.2" y2="1280" stroke="#d7e0e4" stroke-width="2"/>
+<text x="1741.2" y="1322" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="30" fill="#172732" text-anchor="middle">-3</text>
+<line x1="1907.5" y1="150" x2="1907.5" y2="1280" stroke="#172732" stroke-width="3.5" stroke-dasharray="10,8"/>
+<text x="1907.5" y="1322" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="30" fill="#172732" text-anchor="middle">+0</text>
+<line x1="2073.8" y1="150" x2="2073.8" y2="1280" stroke="#d7e0e4" stroke-width="2"/>
+<text x="2073.8" y="1322" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="30" fill="#172732" text-anchor="middle">+3</text>
+<line x1="2240.0" y1="150" x2="2240.0" y2="1280" stroke="#d7e0e4" stroke-width="2"/>
+<text x="2240.0" y="1322" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="30" fill="#172732" text-anchor="middle">+6</text>
+<line x1="910" y1="1280" x2="2240" y2="1280" stroke="#172732" stroke-width="3"/>
+<text x="1575.0" y="1378" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="33" fill="#172732" text-anchor="middle">开盘后配对 Brier 增量 Δpost（千分之一 Brier 单位）</text>
+<text x="70" y="185.0" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="30" font-weight="bold" fill="#185d7b" dominant-baseline="middle">【模块 1：国债现货 vs 国债期货（368 日主留出期，1,000 日滚动窗）】</text>
+<text x="886" y="262.9" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="28" fill="#172732" text-anchor="end" dominant-baseline="middle">TabPFN-v2：中债现货曲线（原主规格）</text>
+<line x1="1748.6" y1="262.9" x2="1977.9" y2="262.9" stroke="#185d7b" stroke-width="5.5"/>
+<line x1="1748.6" y1="249.9" x2="1748.6" y2="275.9" stroke="#185d7b" stroke-width="4"/>
+<line x1="1977.9" y1="249.9" x2="1977.9" y2="275.9" stroke="#185d7b" stroke-width="4"/>
+<circle cx="1873.9" cy="262.9" r="11" fill="#185d7b"/>
+<text x="1993.9" y="262.9" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="25" font-weight="bold" fill="#185d7b" dominant-baseline="middle">−0.61</text>
+<text x="886" y="340.7" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="28" fill="#172732" text-anchor="end" dominant-baseline="middle">TabPFN-v2：国债期货主力合约（p1=0.075）</text>
+<line x1="1839.3" y1="340.7" x2="2143.0" y2="340.7" stroke="#346e64" stroke-width="5.5"/>
+<line x1="1839.3" y1="327.7" x2="1839.3" y2="353.7" stroke="#346e64" stroke-width="4"/>
+<line x1="2143.0" y1="327.7" x2="2143.0" y2="353.7" stroke="#346e64" stroke-width="4"/>
+<polygon points="1976.1,327.7 1988.1,350.7 1964.1,350.7" fill="#346e64"/>
+<text x="2159.0" y="340.7" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="25" font-weight="bold" fill="#346e64" dominant-baseline="middle">+1.24</text>
+<text x="886" y="418.6" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="28" fill="#172732" text-anchor="end" dominant-baseline="middle">统一惩罚 Logit：国债期货主力合约</text>
+<line x1="1659.2" y1="418.6" x2="1993.3" y2="418.6" stroke="#4c5e69" stroke-width="5.5"/>
+<line x1="1659.2" y1="405.6" x2="1659.2" y2="431.6" stroke="#4c5e69" stroke-width="4"/>
+<line x1="1993.3" y1="405.6" x2="1993.3" y2="431.6" stroke="#4c5e69" stroke-width="4"/>
+<rect x="1782.2" y="408.6" width="20" height="20" fill="#4c5e69"/>
+<text x="2009.3" y="418.6" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="25" font-weight="bold" fill="#4c5e69" dominant-baseline="middle">−2.08</text>
+<text x="886" y="496.4" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="28" fill="#172732" text-anchor="end" dominant-baseline="middle">强收缩 Ridge (z=10)：国债期货主力合约</text>
+<line x1="1869.4" y1="496.4" x2="1944.0" y2="496.4" stroke="#4c5e69" stroke-width="5.5"/>
+<line x1="1869.4" y1="483.4" x2="1869.4" y2="509.4" stroke="#4c5e69" stroke-width="4"/>
+<line x1="1944.0" y1="483.4" x2="1944.0" y2="509.4" stroke="#4c5e69" stroke-width="4"/>
+<polygon points="1902.6,484.4 1914.6,496.4 1902.6,508.4 1890.6,496.4" fill="#4c5e69"/>
+<text x="1960.0" y="496.4" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="25" font-weight="bold" fill="#4c5e69" dominant-baseline="middle">−0.09</text>
+<text x="886" y="574.3" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="28" fill="#172732" text-anchor="end" dominant-baseline="middle">等权集成：国债期货主力合约</text>
+<line x1="1640.5" y1="574.3" x2="1917.9" y2="574.3" stroke="#185d7b" stroke-width="5.5"/>
+<line x1="1640.5" y1="561.3" x2="1640.5" y2="587.3" stroke="#185d7b" stroke-width="4"/>
+<line x1="1917.9" y1="561.3" x2="1917.9" y2="587.3" stroke="#185d7b" stroke-width="4"/>
+<circle cx="1778.5" cy="574.3" r="11" fill="#185d7b"/>
+<text x="1933.9" y="574.3" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="25" font-weight="bold" fill="#185d7b" dominant-baseline="middle">−2.33</text>
+<text x="70" y="652.1" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="30" font-weight="bold" fill="#185d7b" dominant-baseline="middle">【模块 2A：三源信息准入审计与叠加陷阱（368 日主留出期，750 日配对窗）】</text>
+<text x="886" y="730.0" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="28" fill="#172732" text-anchor="end" dominant-baseline="middle">TabPFN-v2：单加中债现货</text>
+<line x1="1735.6" y1="730.0" x2="1962.0" y2="730.0" stroke="#185d7b" stroke-width="5.5"/>
+<line x1="1735.6" y1="717.0" x2="1735.6" y2="743.0" stroke="#185d7b" stroke-width="4"/>
+<line x1="1962.0" y1="717.0" x2="1962.0" y2="743.0" stroke="#185d7b" stroke-width="4"/>
+<circle cx="1848.8" cy="730.0" r="11" fill="#185d7b"/>
+<text x="1978.0" y="730.0" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="25" font-weight="bold" fill="#185d7b" dominant-baseline="middle">−1.06</text>
+<text x="886" y="807.9" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="28" fill="#172732" text-anchor="end" dominant-baseline="middle">TabPFN-v2：单加雪球沪深 300 情绪</text>
+<line x1="1676.4" y1="807.9" x2="1962.1" y2="807.9" stroke="#346e64" stroke-width="5.5"/>
+<line x1="1676.4" y1="794.9" x2="1676.4" y2="820.9" stroke="#346e64" stroke-width="4"/>
+<line x1="1962.1" y1="794.9" x2="1962.1" y2="820.9" stroke="#346e64" stroke-width="4"/>
+<polygon points="1817.8,794.9 1829.8,817.9 1805.8,817.9" fill="#346e64"/>
+<text x="1978.1" y="807.9" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="25" font-weight="bold" fill="#346e64" dominant-baseline="middle">−1.62</text>
+<text x="886" y="885.7" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="28" fill="#172732" text-anchor="end" dominant-baseline="middle">TabPFN-v2：现货 + 雪球双源叠加（抗过拟合）</text>
+<line x1="1705.8" y1="885.7" x2="1964.0" y2="885.7" stroke="#346e64" stroke-width="5.5"/>
+<line x1="1705.8" y1="872.7" x2="1705.8" y2="898.7" stroke="#346e64" stroke-width="4"/>
+<line x1="1964.0" y1="872.7" x2="1964.0" y2="898.7" stroke="#346e64" stroke-width="4"/>
+<circle cx="1834.2" cy="885.7" r="11" fill="#346e64"/>
+<text x="1980.0" y="885.7" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="25" font-weight="bold" fill="#346e64" dominant-baseline="middle">−1.32</text>
+<text x="886" y="963.6" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="28" fill="#172732" text-anchor="end" dominant-baseline="middle">统一惩罚 Logit：雪球中证 800 情绪</text>
+<line x1="1717.7" y1="963.6" x2="1949.6" y2="963.6" stroke="#4c5e69" stroke-width="5.5"/>
+<line x1="1717.7" y1="950.6" x2="1717.7" y2="976.6" stroke="#4c5e69" stroke-width="4"/>
+<line x1="1949.6" y1="950.6" x2="1949.6" y2="976.6" stroke="#4c5e69" stroke-width="4"/>
+<rect x="1828.8" y="953.6" width="20" height="20" fill="#4c5e69"/>
+<text x="1965.6" y="963.6" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="25" font-weight="bold" fill="#4c5e69" dominant-baseline="middle">−1.24</text>
+<text x="886" y="1041.4" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="28" fill="#172732" text-anchor="end" dominant-baseline="middle">统一惩罚 Logit：现货 + 雪球双源叠加*</text>
+<line x1="1352.4" y1="1041.4" x2="1853.7" y2="1041.4" stroke="#9d4b2d" stroke-width="5.5"/>
+<line x1="1352.4" y1="1028.4" x2="1352.4" y2="1054.4" stroke="#9d4b2d" stroke-width="4"/>
+<line x1="1853.7" y1="1028.4" x2="1853.7" y2="1054.4" stroke="#9d4b2d" stroke-width="4"/>
+<rect x="1584.5" y="1031.4" width="20" height="20" fill="#9d4b2d"/>
+<text x="1869.7" y="1041.4" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="25" font-weight="bold" fill="#9d4b2d" dominant-baseline="middle">−5.65*</text>
+<text x="886" y="1119.3" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="28" fill="#172732" text-anchor="end" dominant-baseline="middle">GBDT (叶 5)：现货 + 雪球双源叠加*</text>
+<line x1="970.9" y1="1119.3" x2="1797.2" y2="1119.3" stroke="#9d4b2d" stroke-width="5.5"/>
+<line x1="970.9" y1="1106.3" x2="970.9" y2="1132.3" stroke="#9d4b2d" stroke-width="4"/>
+<line x1="1797.2" y1="1106.3" x2="1797.2" y2="1132.3" stroke="#9d4b2d" stroke-width="4"/>
+<rect x="1384.2" y="1109.3" width="20" height="20" fill="#9d4b2d"/>
+<text x="1813.2" y="1119.3" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="25" font-weight="bold" fill="#9d4b2d" dominant-baseline="middle">−9.26*</text>
+<text x="886" y="1197.1" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="28" fill="#172732" text-anchor="end" dominant-baseline="middle">等权集成：现货 + 雪球双源叠加*</text>
+<line x1="1518.4" y1="1197.1" x2="1873.6" y2="1197.1" stroke="#9d4b2d" stroke-width="5.5"/>
+<line x1="1518.4" y1="1184.1" x2="1518.4" y2="1210.1" stroke="#9d4b2d" stroke-width="4"/>
+<line x1="1873.6" y1="1184.1" x2="1873.6" y2="1210.1" stroke="#9d4b2d" stroke-width="4"/>
+<polygon points="1700.2,1185.1 1712.2,1197.1 1700.2,1209.1 1688.2,1197.1" fill="#9d4b2d"/>
+<text x="1889.6" y="1197.1" font-family="STHeiti, PingFang SC, Hiragino Sans GB, sans-serif" font-size="25" font-weight="bold" fill="#9d4b2d" dominant-baseline="middle">−3.74*</text>
+</svg>

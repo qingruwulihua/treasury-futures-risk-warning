@@ -1,0 +1,54 @@
+{
+  "logit": [
+    "B0",
+    "B_spot4",
+    "B_fut4",
+    "A0",
+    "A_spot4",
+    "A_fut4",
+    "B_spot15",
+    "B_fut15",
+    "A_spot15",
+    "A_fut15",
+    "B_fut4q"
+  ],
+  "gbdt": [
+    "B0",
+    "B_spot4",
+    "B_fut4",
+    "A0",
+    "A_spot4",
+    "A_fut4",
+    "B_spot15",
+    "B_fut15",
+    "A_spot15",
+    "A_fut15",
+    "B_fut4q"
+  ],
+  "tabpfn": [
+    "B0",
+    "B_spot4",
+    "B_fut4",
+    "A0",
+    "A_spot4",
+    "A_fut4",
+    "B_spot15",
+    "B_fut15",
+    "A_spot15",
+    "A_fut15",
+    "B_fut4q"
+  ],
+  "ensemble": [
+    "B0",
+    "B_spot4",
+    "B_fut4",
+    "A0",
+    "A_spot4",
+    "A_fut4",
+    "B_spot15",
+    "B_fut15",
+    "A_spot15",
+    "A_fut15",
+    "B_fut4q"
+  ]
+}

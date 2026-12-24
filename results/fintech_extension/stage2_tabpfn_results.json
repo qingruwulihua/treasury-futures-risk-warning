@@ -1,0 +1,180 @@
+{
+  "module1_tabpfn_tfut_368d_w1000": {
+    "n": 368,
+    "bs_0": 0.248707,
+    "bs_1": 0.247469,
+    "delta_brier": 0.001237,
+    "ci95_brier": [
+      -0.00123,
+      0.00425
+    ],
+    "delta_logloss": 0.00278,
+    "ci95_logloss": [
+      -0.002237,
+      0.008838
+    ],
+    "cw_diff": 0.002038,
+    "cw_p1": 0.0748,
+    "gw_t": 0.9126,
+    "gw_p": 0.3614,
+    "e_max_1gt0": 1.4589,
+    "e_max_0gt1": 1.0107,
+    "down_t": 0.105,
+    "up_t": 0.6286,
+    "auc_0": 0.5367,
+    "auc_1": 0.5217,
+    "prob_mean_shift": 0.00151,
+    "prob_std_0": 0.06422,
+    "prob_std_1": 0.05927,
+    "risk_0_p55": {
+      "n_trig": 47,
+      "hit_rate": 0.617,
+      "mean_bp": 2.34,
+      "vol_bp": 135.02,
+      "worst_bp": -524.09,
+      "sharpe_5bp": -0.076
+    },
+    "risk_1_p55": {
+      "n_trig": 25,
+      "hit_rate": 0.64,
+      "mean_bp": 1.48,
+      "vol_bp": 93.8,
+      "worst_bp": -287.48,
+      "sharpe_5bp": -0.14
+    }
+  },
+  "module2a_tabpfn_368d_w750": {
+    "B1_spot": {
+      "n": 368,
+      "bs_0": 0.248602,
+      "bs_1": 0.249661,
+      "delta_brier": -0.00106,
+      "ci95_brier": [
+        -0.003102,
+        0.000983
+      ],
+      "delta_logloss": -0.001679,
+      "ci95_logloss": [
+        -0.005765,
+        0.002662
+      ],
+      "cw_diff": -0.000304,
+      "cw_p1": 0.5894,
+      "gw_t": -0.877,
+      "gw_p": 0.3805,
+      "e_max_1gt0": 1.0579,
+      "e_max_0gt1": 1.1895,
+      "down_t": -0.1209,
+      "up_t": -0.5525,
+      "auc_0": 0.5363,
+      "auc_1": 0.5267,
+      "prob_mean_shift": -0.00095,
+      "prob_std_0": 0.05924,
+      "prob_std_1": 0.04856,
+      "risk_0_p55": {
+        "n_trig": 47,
+        "hit_rate": 0.617,
+        "mean_bp": 3.09,
+        "vol_bp": 138.47,
+        "worst_bp": -446.34,
+        "sharpe_5bp": -0.04
+      },
+      "risk_1_p55": {
+        "n_trig": 32,
+        "hit_rate": 0.5938,
+        "mean_bp": -0.02,
+        "vol_bp": 112.87,
+        "worst_bp": -221.95,
+        "sharpe_5bp": -0.184
+      }
+    },
+    "B1_sent_c300": {
+      "n": 368,
+      "bs_0": 0.248602,
+      "bs_1": 0.250219,
+      "delta_brier": -0.001618,
+      "ci95_brier": [
+        -0.004171,
+        0.000985
+      ],
+      "delta_logloss": -0.002732,
+      "ci95_logloss": [
+        -0.008716,
+        0.003383
+      ],
+      "cw_diff": -0.00081,
+      "cw_p1": 0.7233,
+      "gw_t": -1.1726,
+      "gw_p": 0.241,
+      "e_max_1gt0": 1.2606,
+      "e_max_0gt1": 1.4586,
+      "down_t": 1.2134,
+      "up_t": -2.4022,
+      "auc_0": 0.5363,
+      "auc_1": 0.5268,
+      "prob_mean_shift": -0.00519,
+      "prob_std_0": 0.05924,
+      "prob_std_1": 0.04019,
+      "risk_0_p55": {
+        "n_trig": 47,
+        "hit_rate": 0.617,
+        "mean_bp": 3.09,
+        "vol_bp": 138.47,
+        "worst_bp": -446.34,
+        "sharpe_5bp": -0.04
+      },
+      "risk_1_p55": {
+        "n_trig": 25,
+        "hit_rate": 0.6,
+        "mean_bp": -5.38,
+        "vol_bp": 120.82,
+        "worst_bp": -221.95,
+        "sharpe_5bp": -0.335
+      }
+    },
+    "B1_spot_sent300": {
+      "n": 368,
+      "bs_0": 0.248602,
+      "bs_1": 0.249924,
+      "delta_brier": -0.001322,
+      "ci95_brier": [
+        -0.00364,
+        0.001019
+      ],
+      "delta_logloss": -0.002146,
+      "ci95_logloss": [
+        -0.00753,
+        0.003415
+      ],
+      "cw_diff": -0.000388,
+      "cw_p1": 0.6011,
+      "gw_t": -0.946,
+      "gw_p": 0.3442,
+      "e_max_1gt0": 1.1313,
+      "e_max_0gt1": 1.3288,
+      "down_t": 0.5217,
+      "up_t": -1.4397,
+      "auc_0": 0.5363,
+      "auc_1": 0.5109,
+      "prob_mean_shift": -0.0033,
+      "prob_std_0": 0.05924,
+      "prob_std_1": 0.03973,
+      "risk_0_p55": {
+        "n_trig": 47,
+        "hit_rate": 0.617,
+        "mean_bp": 3.09,
+        "vol_bp": 138.47,
+        "worst_bp": -446.34,
+        "sharpe_5bp": -0.04
+      },
+      "risk_1_p55": {
+        "n_trig": 28,
+        "hit_rate": 0.6786,
+        "mean_bp": 14.23,
+        "vol_bp": 118.43,
+        "worst_bp": -221.95,
+        "sharpe_5bp": 0.37
+      }
+    }
+  }
+}

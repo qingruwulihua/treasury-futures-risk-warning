@@ -1,0 +1,21 @@
+% Generated from the archived result files.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{开盘后同期限价格的条件预测与序贯证据复核}
+\label{tab:merge_gw_seq}
+\begin{threeparttable}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+逐日比较（左减右） & GW $p$（10日） & GW $p$（20日） & Brier最大$e$ & 对数评分最大$e$ \\
+\midrule
+现货价格减期货价格损失 & 0.863 & 0.857 & 1.162 & 1.165 \\
+基准减现货价格损失 & 0.271 & 0.191 & 1.064 & 1.060 \\
+基准减期货价格损失 & 0.185 & 0.091 & 1.151 & 1.148 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[para,flushleft]
+\footnotesize\item[] 注\quad 368个TabPFN-v2主评价日。GW报告常数与三个条件矩的联合检验。序贯比较的原假设为左侧预测的条件期望损失不高于右侧。5\%阈值对应$e=20$。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

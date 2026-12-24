@@ -1,0 +1,179 @@
+{
+  "version": "1.0",
+  "data": {
+    "edition_csv": "数据库/经济日报2010-2026.6.csv",
+    "index_ohlc": "数据库/指数文件_CSMAR授权/TRD_Index.csv",
+    "thesis_panel": "thesis_merged/data/common_panel.csv",
+    "thesis_calendar": "thesis_merged/data/forecast_calendar.csv",
+    "thesis_protocol": "thesis_merged/protocol.json"
+  },
+  "calendar": {
+    "vocabulary_start": "2016-01-01",
+    "vocabulary_end_exclusive": "2018-01-01",
+    "history_days": 20,
+    "fit_sessions": 1000,
+    "refit_sessions": 21,
+    "label_quantile": 0.75,
+    "earlier_start": "2023-07-03",
+    "main_start": "2024-07-01",
+    "end_inclusive": "2025-12-31",
+    "expected_evaluation_rows": 609,
+    "expected_main_rows": 368,
+    "availability": "Edition date in [preceding stock session, forecast date). Equal-date editions are excluded. Reference candidates are from the same topic in [edition date - 20 days, edition date).",
+    "missing_issue": "Augmented features on any stock window with a missing edition day are imputed by the same fit-window median procedure as the legacy models. Also report complete-issue dates only with paired blocks on the original day index."
+  },
+  "text": {
+    "title_or_lead": "Use topic with most distinct term matches in title, or require at least two distinct matches for the leading topic in the first 320 body characters. Ties follow policy, activity, prices.",
+    "topic_order": [
+      "policy",
+      "activity",
+      "prices"
+    ],
+    "topic_terms": {
+      "policy": [
+        "中国人民银行",
+        "人民银行",
+        "央行",
+        "货币政策",
+        "财政政策",
+        "公开市场操作",
+        "逆回购",
+        "政策利率",
+        "降准",
+        "降息",
+        "加息",
+        "存款准备金率",
+        "贷款市场报价利率",
+        "MLF",
+        "专项债",
+        "国债发行"
+      ],
+      "activity": [
+        "国内生产总值",
+        "GDP",
+        "PMI",
+        "采购经理指数",
+        "经济增速",
+        "经济增长",
+        "宏观经济",
+        "宏观形势",
+        "社会融资规模",
+        "社会消费品零售总额",
+        "工业增加值",
+        "固定资产投资",
+        "房地产开发投资",
+        "外贸进出口",
+        "制造业景气",
+        "就业形势",
+        "城镇调查失业率"
+      ],
+      "prices": [
+        "通货膨胀",
+        "通胀",
+        "通货紧缩",
+        "通缩",
+        "居民消费价格",
+        "工业生产者出厂价格",
+        "物价指数",
+        "CPI",
+        "PPI",
+        "价格总水平",
+        "物价走势"
+      ]
+    },
+    "title_fallback_lead_chars": 320,
+    "minimum_lead_topic_hits": 2,
+    "body_chars": 800,
+    "deduplication": "Within each edition date, deduplicate by exact URL or normalized title and body prefix before masking numerals. Retain repetition across different dates.",
+    "tone": {
+      "positive": [
+        "企稳",
+        "回暖",
+        "回升",
+        "复苏",
+        "改善",
+        "增长加快",
+        "创历史新高",
+        "超预期增长",
+        "经济韧性",
+        "上调预期",
+        "景气回升",
+        "好于预期",
+        "恢复向好",
+        "提振信心"
+      ],
+      "negative": [
+        "放缓",
+        "下滑",
+        "下行压力",
+        "回落",
+        "收缩",
+        "疲软",
+        "恶化",
+        "不及预期",
+        "低于预期",
+        "风险上升",
+        "不确定性",
+        "承压",
+        "萎缩",
+        "衰退",
+        "需求不足",
+        "经营困难",
+        "超预期下降"
+      ],
+      "aggregation": "(positive - negative) / (1 + positive + negative); also control for log1p(total tone mentions)."
+    },
+    "vectorizer": {
+      "analyzer": "char",
+      "ngram_range": [
+        2,
+        3
+      ],
+      "min_df": 2,
+      "max_features": 80000,
+      "norm": "l2",
+      "sublinear_tf": true
+    },
+    "novelty": "L2-normalized character TF-IDF, numerals masked with 数, frozen on 2016–2017 macro articles. Article novelty is 1 minus maximum cosine similarity to eligible same-topic earlier issues. The trading-day feature is the mean over scored articles. Unavailable values use rolling fit median."
+  },
+  "models": {
+    "primary": "logit",
+    "robustness": "gbdt",
+    "settings": "Unchanged hyperparameters and feature conventions from the merged thesis protocol. B0 is the original 52-feature at-open baseline with official news. B1 adds the conventional newspaper features. B2 adds only one newspaper novelty feature."
+  },
+  "features": {
+    "conventional": [
+      "ed_log_article_count",
+      "ed_log_macro_count",
+      "ed_log_policy_count",
+      "ed_log_activity_count",
+      "ed_log_prices_count",
+      "ed_tone",
+      "ed_log_tone_hits",
+      "ed_log_average_reference_count",
+      "ed_log_scored_count"
+    ],
+    "novelty": "ed_mean_novelty"
+  },
+  "inference": {
+    "main_period": "main_368",
+    "main_comparison": "B1_minus_B2",
+    "loss": "Brier",
+    "block_days": 20,
+    "sensitivity_blocks": [
+      10,
+      40
+    ],
+    "mean_improvement_positive": true,
+    "metric_side": [
+      "log_loss",
+      "auc",
+      "average_precision"
+    ],
+    "bootstrap_note": "Original paired moving block basic interval, 5000 draws and seed from merged thesis protocol."
+  },
+  "decision": {
+    "advance_rule": "Logit in main period shows positive B1 minus B2 with 95% lower bound above zero, and the disjoint earlier period has a positive estimate. GBDT gives descriptive model sensitivity.",
+    "timing_follow_up": "If the primary point estimate is positive, also evaluate A1 and A2 in Logit at the original 09:00 cutoff (without the opening predictors), paired on the same outcome and days."
+  }
+}

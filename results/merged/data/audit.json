@@ -1,0 +1,101 @@
+{
+  "panel_dates": [
+    "2018-11-21",
+    "2025-12-31"
+  ],
+  "panel_rows": 1727,
+  "development_dates": [
+    "2023-01-03",
+    "2023-06-30"
+  ],
+  "development_rows": 118,
+  "evaluation_rows": 609,
+  "early_oos_rows": 241,
+  "main_rows": 368,
+  "rolling_batches": 29,
+  "first_fit": {
+    "fit_start": "2019-05-21",
+    "fit_end": "2023-06-30"
+  },
+  "matching_source_counts": {
+    "same_latest": 360,
+    "same_one_day": 352,
+    "same_both_windows": 325
+  },
+  "mismatched_latest_rows": 8,
+  "main_volume_missing_by_column": {
+    "tfut_TF_oi_chg1": 0,
+    "tfut_TF_vol_z20": 0,
+    "tfut_T_oi_chg1": 0,
+    "tfut_T_vol_z20": 0
+  },
+  "effective_panel_quantity_missing_by_column": {
+    "tfut_TF_oi_chg1": 0,
+    "tfut_TF_vol_z20": 0,
+    "tfut_T_oi_chg1": 0,
+    "tfut_T_vol_z20": 0
+  },
+  "used_futures_price_sources": {
+    "close": 5181
+  },
+  "ts_early_price_sources": {
+    "close": 147
+  },
+  "ts_listing_summary": {
+    "first_source_date": "2018-08-17",
+    "review_end": "2019-06-30",
+    "exchange_dates": 208,
+    "flagged_ts_dates": 208,
+    "missing_dates": [],
+    "price_sources": {
+      "settle": 1,
+      "close": 207
+    },
+    "abs_daily_log_return_max": 0.002676846886669728,
+    "abs_daily_log_return_q99": 0.0017914653458902992
+  },
+  "ts_early_actual_zero_close_returns": 10,
+  "futures_prices_reproduced": [
+    "tfut_T_ret1",
+    "tfut_T_ret5",
+    "tfut_T_vol20",
+    "tfut_TF_ret1",
+    "tfut_TF_ret5",
+    "tfut_TF_vol20",
+    "tfut_TS_ret1",
+    "tfut_TS_ret5",
+    "tfut_slope_T_TF_ret1",
+    "tfut_slope_T_TF_ret5",
+    "tfut_slope_T_TS_ret1"
+  ],
+  "news_feature_count": 34,
+  "news_audit": {
+    "official_release_ledger": {
+      "rows": 319,
+      "sha256": "ab4daf31147f13bd4f4ab72c401c8b757a0294894240fddaa09689e92f47fd18",
+      "strictly_before_cutoff": true
+    },
+    "official_evidence": {
+      "rows": 2640,
+      "sha256": "46b93899ab868cb4c6b0962fddb98963f3bfc42e9ba62031d28eee9a2e941567",
+      "strictly_before_cutoff": true
+    },
+    "latent_text_evidence": {
+      "rows": 312,
+      "sha256": "d7a404b7a038c4d09c00a41d147eaa852a4ab61026e07b187601885b19b8c41a",
+      "strictly_before_cutoff": true
+    }
+  },
+  "synthetic_price_fills": 0,
+  "input_sha256": {
+    "<TREASURY_ROOT>/thesis_revision/data/official_news_panel.csv": "ae188b3c9d844d3e2a0ff05e91c16c26e5f07c730ffb15ebf8ffef721531032d",
+    "<TREASURY_ROOT>/thesis_fintech/data/tfut_features.csv": "b809e1a0ed4ffcecc23fffcd665f1a0390bfed29a159f049484bcea2fb50ed7e",
+    "<TREASURY_ROOT>/thesis_fintech/data/structured_panel_2018_2026.csv": "d173db496080132deb1021fb632c624e0ba10ba6745ce78fccb921ac64f5fb1c",
+    "<DATA_ROOT>/国债期货日交易_CSMAR授权.zip": "cf0145f7ea73b382d23860479d46b85df93bd2723a0aa3f0118e9cd639b80e87",
+    "<TREASURY_ROOT>/thesis_revision/predictions/phase2_struct_preds.csv": "966f7a87baec7919f12d305c0cdc7afe7baa3bed81ee98fd49c9b06a25ce28cb",
+    "<TREASURY_ROOT>/thesis_merged/protocol.json": "a03483b3d5797cf07abdcdd6ccf8bdc6c3d1f75ae6cf0ba5f3698dfa964eb0a4",
+    "<TREASURY_ROOT>/thesis_revision/data/rolling_calendar.csv": "9ab40a58f3703a3e042692b4a552a454159ea9a4beffd112667af72fa2cff6c3"
+  },
+  "common_panel_sha256": "4aba08d5b4a0b2739eb0567f114ba55227e3c6895b25c815ce3d7152c7a517d8",
+  "forecast_calendar_sha256": "8c01484d615ec3b916e40102b869fb3e61247eaa5f6fdea6a934ea7ed0e7ee2d"
+}

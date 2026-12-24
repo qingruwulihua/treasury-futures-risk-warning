@@ -1,0 +1,25 @@
+% Generated from the archived result files.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{2026年额外时间窗的结构化预测对照}
+\label{tab:merge_legacy_2026}
+\begin{threeparttable}
+\begin{tabular}{@{}llS[table-format=+1.6]cc@{}}
+\toprule
+模型 & 附加信息 & {Brier增量} & 95\%区间 & AUC变化 \\
+\midrule
+Logit & 完整现货 & -0.002399 & \([-0.008287,\,0.001510]\) & \(0.5493\to0.5458\) \\
+Logit & 雪球全市场 & +0.000718 & \([-0.002687,\,0.006489]\) & \(0.5493\to0.5646\) \\
+Ridge & 雪球全市场 & +0.000530 & \([-0.000459,\,0.001817]\) & \(0.5483\to0.5551\) \\
+等权组合 & 完整现货 & -0.002679 & \([-0.007332,\,0.000628]\) & \(0.5636\to0.5466\) \\
+等权组合 & 完整期货 & -0.001855 & \([-0.006122,\,0.001825]\) & \(0.5636\to0.5467\) \\
+等权组合 & 雪球沪深300 & -0.000667 & \([-0.002848,\,0.003139]\) & \(0.5636\to0.5736\) \\
+等权组合 & 雪球全市场 & -0.000077 & \([-0.003605,\,0.005032]\) & \(0.5636\to0.5711\) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[para,flushleft]
+\footnotesize\item[] 注\quad 2026年1月5日至10月8日共182个交易日，1,000日滚动窗。基准含股票历史和开盘状态，采用无官方新闻的$k_0$。等权组合含Logit、GBDT和Ridge。期货为日频完整特征。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,8 @@
+# Original environment recorded in docs/final_复现说明.md (Python 3.12).
+# TabPFN weights are not bundled and carry their own licence.
+numpy==1.26.4
+scipy==1.15.3
+scikit-learn==1.6.1
+torch==2.5.1
+tabpfn==2.0.9
+reportlab

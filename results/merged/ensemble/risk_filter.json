@@ -1,0 +1,46 @@
+{
+  "fixed_0.55": {
+    "triggers": {
+      "B0": 62,
+      "B_spot15": 72
+    },
+    "realized_trigger_rate": {
+      "B0": 0.16847826086956522,
+      "B_spot15": 0.1956521739130435
+    },
+    "conditional_log_return_sd_bp": {
+      "B0": 128.79243851266241,
+      "B_spot15": 130.44974866059337
+    },
+    "paired_sd_difference_bp": {
+      "estimate": -1.657310147930957,
+      "ci_low": -8.751263534713875,
+      "ci_high": 12.448133518504086,
+      "valid_draws": 5000
+    },
+    "planned_draws": 5000,
+    "target_rate": null
+  },
+  "rolling_target_10pct": {
+    "triggers": {
+      "B0": 46,
+      "B_spot15": 47
+    },
+    "realized_trigger_rate": {
+      "B0": 0.125,
+      "B_spot15": 0.12771739130434784
+    },
+    "conditional_log_return_sd_bp": {
+      "B0": 144.281617858317,
+      "B_spot15": 144.98353961868838
+    },
+    "paired_sd_difference_bp": {
+      "estimate": -0.7019217603713912,
+      "ci_low": -12.327911493276998,
+      "ci_high": 12.615437731505462,
+      "valid_draws": 5000
+    },
+    "planned_draws": 5000,
+    "target_rate": 0.1
+  }
+}

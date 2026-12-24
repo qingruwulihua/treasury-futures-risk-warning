@@ -1,0 +1,23 @@
+% Generated from the archived result files.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{完整现货与结构冲击的原规格补充比较}
+\label{tab:merge_structural}
+\begin{threeparttable}
+\begin{tabular}{@{}lrS[table-format=1.6]S[table-format=1.6]S[table-format=+1.6]c@{}}
+\toprule
+对照 & 日数 & {原组Brier} & {扩展组Brier} & {增量} & AUC变化 \\
+\midrule
+完整现货相对基准 & 368 & 0.251831 & 0.253259 & -0.001428 & \(0.5437\to0.5363\) \\
+结构冲击相对基准 & 368 & 0.251831 & 0.252294 & -0.000463 & \(0.5437\to0.5472\) \\
+用结构冲击替换完整现货 & 368 & 0.253259 & 0.252294 & +0.000965 & \(0.5363\to0.5472\) \\
+低SRU组的结构冲击增量 & 184 & 0.250164 & 0.247610 & +0.002554 & \(0.5680\to0.5902\) \\
+高SRU组的结构冲击增量 & 184 & 0.253498 & 0.256979 & -0.003481 & \(0.5268\to0.5133\) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[para,flushleft]
+\footnotesize\item[] 注\quad 沿用单独的现货诊断。预测器为统一惩罚的Logit（$C=0.01$），与统一价格对照的TabPFN-v2分开解释。增量为表中左侧评分减右侧评分。分组行报告样本均值。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

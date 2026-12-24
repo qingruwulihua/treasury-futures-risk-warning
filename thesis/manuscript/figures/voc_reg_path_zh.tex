@@ -1,0 +1,81 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize]
+  \definecolor{tNavy}{HTML}{185d7b}
+  \definecolor{tOchre}{HTML}{9d4b2d}
+  \definecolor{tTeal}{HTML}{346e64}
+  \definecolor{tSlate}{HTML}{4c5e69}
+  \definecolor{tGrid}{HTML}{d7e0e4}
+
+  % Panel (a): Linear Ridge Regularization Path on main_368d
+  % x: log10(z) in {-2,-1,0,1,2,3} -> x_cm in {0.4, 1.3, 2.2, 3.1, 4.0, 4.9}
+  % y: Brier in [0.248, 0.262] -> y_cm = 0.4 + (BS - 0.248)/0.014 * 3.6
+  \begin{scope}[xshift=0cm]
+    \node[above, font=\footnotesize\bfseries] at (2.65,4.45) {（a）主留出期线性Ridge强收缩路径};
+    \draw[tSlate, semithick] (0,0.4) -- (5.3,0.4);
+    \draw[tSlate, semithick] (0,0.4) -- (0,4.15);
+    \foreach \bs/\y in {0.248/0.400, 0.252/1.429, 0.256/2.457, 0.260/3.486} {
+      \draw[tGrid, thin] (0,\y) -- (5.3,\y);
+      \node[left, font=\scriptsize, text=tSlate] at (-0.06,\y) {\bs};
+    }
+    % 0.250 reference line -> y = 0.4 + 0.002/0.014*3.6 = 0.914
+    \draw[tSlate, dashed] (0,0.914) -- (5.3,0.914);
+    \node[right, font=\tiny, text=tSlate] at (4.15,1.08) {常数0.5基准};
+
+    \foreach \lbl/\x in {$10^{-2}$/0.4, $10^{-1}$/1.3, $10^0$/2.2, $10^1$/3.1, $10^2$/4.0, $10^3$/4.9} {
+      \node[below, font=\scriptsize, text=tSlate] at (\x,0.34) {\lbl};
+    }
+
+    % B0: 0.25671(2.640), 0.25412(1.974), 0.25088(1.141), 0.24931(0.737), 0.25013(0.948), 0.25027(0.984)
+    \draw[tNavy, line width=1.2pt] (0.4,2.640) -- (1.3,1.974) -- (2.2,1.141) -- (3.1,0.737) -- (4.0,0.948) -- (4.9,0.984);
+    \foreach \x/\y in {0.4/2.640, 1.3/1.974, 2.2/1.141, 3.1/0.737, 4.0/0.948, 4.9/0.984} {
+      \fill[tNavy] (\x,\y) circle (2.2pt);
+    }
+
+    % B1: 0.26163(3.905), 0.25708(2.735), 0.25133(1.256), 0.24913(0.691), 0.25009(0.937), 0.25026(0.981)
+    \draw[tOchre, line width=1.2pt, densely dashed] (0.4,3.905) -- (1.3,2.735) -- (2.2,1.256) -- (3.1,0.691) -- (4.0,0.937) -- (4.9,0.981);
+    \foreach \x/\y in {0.4/3.905, 1.3/2.735, 2.2/1.256, 3.1/0.691, 4.0/0.937, 4.9/0.981} {
+      \fill[tOchre] (\x,\y) ++(-0.06,-0.06) rectangle ++(0.12,0.12);
+    }
+
+    \node[above right, font=\tiny, text=tTeal] at (2.85,0.42) {最优$z=10$($\Delta=+0.00018$)};
+    \draw[tNavy, line width=1.2pt] (2.6,3.75) -- (3.1,3.75); \node[right, font=\scriptsize] at (3.15,3.75) {$B0$（无国债）};
+    \draw[tOchre, line width=1.2pt, densely dashed] (2.6,3.35) -- (3.1,3.35); \node[right, font=\scriptsize] at (3.15,3.35) {$B1$（含国债）};
+    \node[below, font=\scriptsize, text=tSlate] at (2.65,-0.15) {$L_2$收缩强度 $z$（对数刻度）};
+  \end{scope}
+
+  % Panel (b): RFF Complexity P=50, 100, 150 Delta Brier (1e-3) main_368d vs postpub_126d
+  % y in [-2, +8] -> y_cm = 0.4 + (val + 2)/10 * 3.6; 0 -> 1.12
+  \begin{scope}[xshift=6.8cm]
+    \node[above, font=\footnotesize\bfseries] at (2.65,4.45) {（b）RFF特征维数$P$的跨窗口$\Delta_{\post}$（千分之一）};
+    \draw[tSlate, semithick] (0,0.4) -- (5.3,0.4);
+    \draw[tSlate, semithick] (0,0.4) -- (0,4.15);
+    \foreach \v/\y in {-2/0.40, 0/1.12, +2/1.84, +4/2.56, +6/3.28, +8/4.00} {
+      \draw[tGrid, thin] (0,\y) -- (5.3,\y);
+      \node[left, font=\scriptsize, text=tSlate] at (-0.06,\y) {$\v$};
+    }
+    \draw[tSlate, thick, dashed] (0,1.12) -- (5.3,1.12);
+
+    % Groups at x = 1.0, 2.65, 4.30 (P=50, 100, 150)
+    % main_368d (z=0.1): -0.32(1.005), +0.09(1.152), +0.05(1.138)
+    % postpub_126d (z=0.01): +3.03(2.211), +4.92(2.891), +7.40(3.784)
+    \fill[tNavy] (0.55,1.005) rectangle (0.98,1.120);
+    \fill[tTeal] (1.02,1.120) rectangle (1.45,2.211);
+    \node[above, font=\tiny, text=tTeal] at (1.23,2.22) {$+3.03$};
+    \node[below, font=\scriptsize] at (1.00,0.34) {$P=50$};
+
+    \fill[tNavy] (2.20,1.120) rectangle (2.63,1.152);
+    \fill[tTeal] (2.67,1.120) rectangle (3.10,2.891);
+    \node[above, font=\tiny, text=tTeal] at (2.88,2.90) {$+4.92$};
+    \node[below, font=\scriptsize] at (2.65,0.34) {$P=100$};
+
+    \fill[tNavy] (3.85,1.120) rectangle (4.28,1.138);
+    \fill[tTeal] (4.32,1.120) rectangle (4.75,3.784);
+    \node[above, font=\tiny, text=tTeal] at (4.53,3.80) {$+7.40^{*}$};
+    \node[below, font=\scriptsize] at (4.30,0.34) {$P=150$};
+
+    \fill[tNavy] (0.25,3.72) rectangle (0.50,3.90); \node[right, font=\scriptsize] at (0.54,3.81) {主留出368日($z=0.1$)};
+    \fill[tTeal] (0.25,3.34) rectangle (0.50,3.52); \node[right, font=\scriptsize] at (0.54,3.43) {发布后126日($z=0.01$)};
+    \node[below, font=\scriptsize, text=tSlate] at (2.65,-0.15) {RFF非线性特征维数 $P$（$^{*}$示GW $p=0.033$）};
+  \end{scope}
+\end{tikzpicture}%
+}

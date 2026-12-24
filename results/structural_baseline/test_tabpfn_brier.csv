@@ -1,0 +1,9 @@
+﻿comparison,metric,value,n_days,fallback_days
+H250,brier,0.2516512378990731,1942,0
+A0,brier,0.2506911519594571,1942,0
+A1,brier,0.2507395499992636,1942,0
+B0,brier,0.25036075137017355,1942,0
+B1,brier,0.2507614496966988,1942,0
+delta_pre_A0_minus_A1,brier_difference,-4.8398039806496485e-05,1942,
+delta_post_B0_minus_B1,brier_difference,-0.0004006983265252284,1942,
+delta_pre_minus_delta_post,brier_difference,0.0003523002867187319,1942,

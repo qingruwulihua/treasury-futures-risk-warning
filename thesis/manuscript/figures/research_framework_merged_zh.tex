@@ -1,0 +1,48 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, >=stealth]
+  \definecolor{tNavy}{HTML}{185d7b}
+  \definecolor{tOchre}{HTML}{9d4b2d}
+  \definecolor{tTeal}{HTML}{346e64}
+  \definecolor{tSlate}{HTML}{4c5e69}
+  \definecolor{tLight}{HTML}{e7f1f3}
+  \definecolor{tCash}{HTML}{f4ede3}
+  \definecolor{tGrid}{HTML}{cbd6dc}
+
+  \draw[tSlate, line width=1.1pt, ->] (0,0) -- (14.4,0);
+  \foreach \x/\t/\sub in {
+    1.2/{$d-1$ 日终}/{跨市场滞后利率},
+    4.5/{$d$ 09:00}/{盘前新闻截点},
+    7.8/{$d$ 09:25}/{开盘状态观测},
+    11.0/{$d$ 15:00}/{日内收盘核验},
+    13.7/{机制与风控}/{消融与预警拓展}
+  }{
+    \fill[tNavy] (\x,0) circle (2.8pt);
+    \node[below, font=\scriptsize\bfseries, text=tNavy] at (\x,-0.14) {\t};
+    \node[below, font=\scriptsize, text=tSlate] at (\x,-0.46) {\sub};
+  }
+
+  \node[draw=tGrid, fill=tCash, rounded corners=3pt, align=center, text width=3.5cm, inner sep=4pt, font=\scriptsize] (bond) at (1.8,1.80)
+    {\textbf{两类滞后国债信号}\\中债现货（15维/4维价格）\\国债期货（15维/4维+4维量仓）};
+  \node[draw=tGrid, fill=tLight, rounded corners=3pt, align=center, text width=3.2cm, inner sep=4pt, font=\scriptsize] (news) at (5.6,1.80)
+    {\textbf{盘前官方宏观新闻}\\$\mathcal{N}_d^{(3)}$（左闭右开归日\\主题、首发事实与文本比较）};
+  \node[draw=tGrid, fill=tLight, rounded corners=3pt, align=center, text width=2.8cm, inner sep=4pt, font=\scriptsize] (open) at (9.1,1.80)
+    {\textbf{股票历史与开盘状态}\\$\mathcal{S}_d$（14维）与 $\Gamma_d$（4维\\开盘缺口及波动交互）};
+
+  \draw[tOchre, thick, ->] (bond.south) -- (1.2,0.12);
+  \draw[tNavy, thick, ->] (news.south) -- (4.5,0.12);
+  \draw[tTeal, thick, ->] (open.south) -- (7.8,0.12);
+
+  \node[draw=tNavy, fill=white, rounded corners=3pt, align=center, text width=3.6cm, inner sep=4pt, font=\scriptsize] (pre) at (2.2,-1.95)
+    {\textbf{盘前信息集（5组）}\\$A_0$ vs $A_{S4},A_{F4},A_{S15},A_{F15}$\\检验独立增量 $\Delta_{A,m}$};
+  \node[draw=tTeal, fill=white, rounded corners=3pt, align=center, text width=4.0cm, inner sep=4pt, font=\scriptsize] (post) at (6.7,-1.95)
+    {\textbf{开盘后信息集（6组）}\\$B_0$ vs $B_{S4},B_{F4},B_{F4q},B_{S15},B_{F15}$\\首要对照 $\Theta_{B,4}$ 与时点差 $D_m$};
+  \node[draw=tOchre, fill=tCash, rounded corners=3pt, align=center, text width=4.4cm, inner sep=4pt, font=\scriptsize] (eval) at (11.8,-1.95)
+    {\textbf{统一验证与实务拓展}\\1,000日滚动/21日更新；CBB与HAC\\$2\times2$消融、波动分层与高振幅预警};
+
+  \draw[tNavy, dashed, ->] (4.5,-0.85) -- (pre.north);
+  \draw[tTeal, dashed, ->] (7.8,-0.85) -- (post.north);
+  \draw[tOchre, dashed, ->] (11.0,-0.85) -- (eval.north west);
+  \draw[tSlate, thick, ->] (pre.east) -- (post.west);
+  \draw[tSlate, thick, ->] (post.east) -- (eval.west);
+\end{tikzpicture}%
+}

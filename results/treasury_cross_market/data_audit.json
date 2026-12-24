@@ -1,0 +1,42 @@
+{
+  "stock_csv": "数据库/指数文件_CSMAR授权/TRD_Index.csv",
+  "stock_sha256": "2d023e9c41e2b76b66c1f8da1b6372652d3282e48fbcf231004cd2ad3ccf51f6",
+  "stock_rows": 4859,
+  "stock_start": "2006-01-04",
+  "stock_end": "2025-12-31",
+  "curve_csv": "数据库/中债国债收益率_CSMAR授权/BND_TreasYield.csv",
+  "curve_sha256": "ce7a8914b0d79c7f0831f0fc98fe61dbb63c257d815d9bec4d4b4cf4858fc6a3",
+  "curve_complete_dates": 4999,
+  "curve_start": "2006-01-04",
+  "curve_end": "2025-12-31",
+  "stock_days_with_curve_same_date": 4859,
+  "stock_days_with_older_curve": 0,
+  "stock_days_with_no_curve": 0,
+  "software": {
+    "python": "3.12.14",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3"
+  },
+  "protocol_sha256": "cc827dc9c425b797ab2b77dd0726841ae4c6c0671c9ab1d89d35f4885cd19baf",
+  "horizons": {
+    "5": {
+      "first_forecast": "2012-01-04",
+      "last_forecast": "2025-12-18",
+      "last_target_end": "2025-12-25",
+      "first_training_n": 278,
+      "last_training_n": 956,
+      "all_training_ends_strictly_before_forecast": true,
+      "partition_boundary_crossings": 1
+    },
+    "20": {
+      "first_forecast": "2012-01-04",
+      "last_forecast": "2025-11-06",
+      "last_target_end": "2025-12-04",
+      "first_training_n": 68,
+      "last_training_n": 236,
+      "all_training_ends_strictly_before_forecast": true,
+      "partition_boundary_crossings": 1
+    }
+  }
+}

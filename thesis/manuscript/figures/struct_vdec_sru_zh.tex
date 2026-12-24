@@ -1,0 +1,108 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize]
+  \definecolor{tNavy}{HTML}{185d7b}
+  \definecolor{tOchre}{HTML}{9d4b2d}
+  \definecolor{tTeal}{HTML}{346e64}
+  \definecolor{tGold}{HTML}{c28d38}
+  \definecolor{tSlate}{HTML}{4c5e69}
+  \definecolor{tGrid}{HTML}{d7e0e4}
+
+  % Panel (a): Cieslak-Pang 4-Shock Variance Decomposition (0-100% -> 0-4.8cm)
+  \begin{scope}[xshift=0cm]
+    \node[above, font=\footnotesize\bfseries] at (2.4,4.55) {（a）严格滞后滚动4冲击方差分解（9/24前后）};
+    \draw[tSlate, semithick] (0,0.4) -- (4.8,0.4);
+    \foreach \p/\x in {0/0.0, 25/1.2, 50/2.4, 75/3.6, 100/4.8} {
+      \draw[tGrid, thin] (\x,0.4) -- (\x,4.25);
+      \node[below, font=\scriptsize, text=tSlate] at (\x,0.35) {\p\%};
+    }
+
+    % Row helper: y, label, c1, c2, c3 (in cm out of 4.8)
+    % 1Y pre: 29.53, 64.64, 2.56, 3.26 -> 1.417, 4.520, 4.643, 4.800
+    \node[left, font=\scriptsize] at (-0.08,3.95) {1Y(9/24前)};
+    \fill[tNavy] (0.000,3.77) rectangle (1.417,4.13);
+    \fill[tOchre] (1.417,3.77) rectangle (4.520,4.13);
+    \fill[tTeal] (4.520,3.77) rectangle (4.643,4.13);
+    \fill[tGold] (4.643,3.77) rectangle (4.800,4.13);
+
+    % 1Y post: 34.93, 58.13, 3.81, 3.12 -> 1.677, 4.467, 4.650, 4.800
+    \node[left, font=\scriptsize] at (-0.08,3.40) {1Y(9/24后)};
+    \fill[tNavy] (0.000,3.22) rectangle (1.677,3.58);
+    \fill[tOchre] (1.677,3.22) rectangle (4.467,3.58);
+    \fill[tTeal] (4.467,3.22) rectangle (4.650,3.58);
+    \fill[tGold] (4.650,3.22) rectangle (4.800,3.58);
+
+    % 10Y pre: 6.16, 4.35, 54.97, 34.51 -> 0.296, 0.504, 3.143, 4.800
+    \node[left, font=\scriptsize] at (-0.08,2.65) {10Y(9/24前)};
+    \fill[tNavy] (0.000,2.47) rectangle (0.296,2.83);
+    \fill[tOchre] (0.296,2.47) rectangle (0.504,2.83);
+    \fill[tTeal] (0.504,2.47) rectangle (3.143,2.83);
+    \fill[tGold] (3.143,2.47) rectangle (4.800,2.83);
+
+    % 10Y post: 6.57, 5.34, 50.37, 37.72 -> 0.315, 0.572, 2.989, 4.800
+    \node[left, font=\scriptsize] at (-0.08,2.10) {10Y(9/24后)};
+    \fill[tNavy] (0.000,1.92) rectangle (0.315,2.28);
+    \fill[tOchre] (0.315,1.92) rectangle (0.572,2.28);
+    \fill[tTeal] (0.572,1.92) rectangle (2.989,2.28);
+    \fill[tGold] (2.989,1.92) rectangle (4.800,2.28);
+
+    % CSI300 pre: 35.22, 17.85, 25.63, 21.30 -> 1.691, 2.547, 3.778, 4.800
+    \node[left, font=\scriptsize] at (-0.08,1.35) {股指(9/24前)};
+    \fill[tNavy] (0.000,1.17) rectangle (1.691,1.53);
+    \fill[tOchre] (1.691,1.17) rectangle (2.547,1.53);
+    \fill[tTeal] (2.547,1.17) rectangle (3.778,1.53);
+    \fill[tGold] (3.778,1.17) rectangle (4.800,1.53);
+
+    % CSI300 post: 31.47, 19.05, 28.51, 20.97 -> 1.511, 2.425, 3.793, 4.800
+    \node[left, font=\scriptsize] at (-0.08,0.80) {股指(9/24后)};
+    \fill[tNavy] (0.000,0.62) rectangle (1.511,0.98);
+    \fill[tOchre] (1.511,0.62) rectangle (2.425,0.98);
+    \fill[tTeal] (2.425,0.62) rectangle (3.793,0.98);
+    \fill[tGold] (3.793,0.62) rectangle (4.800,0.98);
+
+    % Legend
+    \fill[tNavy] (0.0,-0.32) rectangle (0.25,-0.14); \node[right, font=\scriptsize] at (0.28,-0.23) {增长};
+    \fill[tOchre] (1.15,-0.32) rectangle (1.40,-0.14); \node[right, font=\scriptsize] at (1.43,-0.23) {货币};
+    \fill[tTeal] (2.30,-0.32) rectangle (2.55,-0.14); \node[right, font=\scriptsize] at (2.58,-0.23) {避险溢价};
+    \fill[tGold] (3.70,-0.32) rectangle (3.95,-0.14); \node[right, font=\scriptsize] at (3.98,-0.23) {共同溢价};
+  \end{scope}
+
+  % Panel (b): Structural Shock & SRU Heterogeneity Delta Brier (x in [-4, +4] 1e-3, width 5.2cm, center 2.6cm)
+  \begin{scope}[xshift=7.4cm]
+    \node[above, font=\footnotesize\bfseries] at (2.6,4.55) {（b）结构冲击与SRU状态增量（千分之一）};
+    \draw[tSlate, semithick] (0,0.4) -- (5.2,0.4);
+    \foreach \v/\x in {-4/0.0, -2/1.3, 0/2.6, +2/3.9, +4/5.2} {
+      \draw[tGrid, thin] (\x,0.4) -- (\x,4.25);
+      \node[below, font=\scriptsize, text=tSlate] at (\x,0.35) {$\v$};
+    }
+    \draw[tSlate, thick, dashed] (2.6,0.4) -- (2.6,4.25);
+
+    % Scale: 1 unit (1e-3) = 0.65 cm; center = 2.60
+    % Raw B1: -1.428 -> 2.60 - 0.928 = 1.672
+    \node[left, font=\scriptsize] at (-0.08,3.80) {原始国债($B1_{\mathrm{raw}}$)};
+    \fill[tOchre!80] (1.672,3.58) rectangle (2.600,4.02);
+    \node[left, font=\tiny, text=tOchre] at (1.64,3.80) {$-1.43$};
+
+    % Struct B1: -0.463 -> 2.60 - 0.301 = 2.299
+    \node[left, font=\scriptsize] at (-0.08,3.05) {结构冲击($B1_{\mathrm{struct}}$)};
+    \fill[tNavy!80] (2.299,2.83) rectangle (2.600,3.27);
+    \node[left, font=\tiny, text=tNavy] at (2.26,3.05) {$-0.46$};
+
+    % Low SRU (n=184): +2.554 -> 2.60 + 1.660 = 4.260
+    \node[left, font=\scriptsize] at (-0.08,2.30) {低SRU($n=184$)};
+    \fill[tTeal] (2.600,2.08) rectangle (4.260,2.52);
+    \node[right, font=\tiny, text=tTeal] at (4.28,2.30) {$+2.55^{*}$};
+
+    % High SRU (n=184): -3.481 -> 2.60 - 2.263 = 0.337
+    \node[left, font=\scriptsize] at (-0.08,1.55) {高SRU($n=184$)};
+    \fill[tOchre] (0.337,1.33) rectangle (2.600,1.77);
+    \node[right, font=\tiny, text=tOchre] at (2.64,1.55) {$-3.48$};
+
+    % Event-day tail (609d): +1.338 -> 2.60 + 0.870 = 3.470
+    \node[left, font=\scriptsize] at (-0.08,0.80) {事件日左尾(609d)};
+    \fill[tTeal!75] (2.600,0.58) rectangle (3.470,1.02);
+    \node[right, font=\tiny, text=tTeal] at (3.49,0.80) {$+1.34$};
+
+    \node[below, font=\scriptsize, text=tSlate] at (2.6,-0.15) {统一$C=0.01$配对$\Delta\mathrm{Brier}$（$^{*}$示CW $p_1=0.035$）};
+  \end{scope}
+\end{tikzpicture}%
+}

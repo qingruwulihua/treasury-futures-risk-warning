@@ -1,0 +1,73 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize]
+  \definecolor{tPrimary}{HTML}{00527e}
+  \definecolor{tDark}{HTML}{333333}
+  \definecolor{tOchre}{HTML}{9d4b2d}
+  \definecolor{tSlate}{HTML}{556068}
+  \definecolor{tGrid}{HTML}{e2e6e9}
+  \foreach \val in {-3,-2,-1,0,1,2,3,4} {
+    \pgfmathsetmacro{\xpos}{(\val+3.5)*1.45}
+    \draw[tGrid, thin] (\xpos,0.20) -- (\xpos,5.60);
+    \node[below, font=\scriptsize, text=tSlate] at (\xpos,0.14) {$\val$};
+  }
+  \draw[tSlate, thick, dashed] (5.0750,0.20) -- (5.0750,5.60);
+  \draw[tPrimary!65, dotted, line width=1.0pt] (6.5250,0.20) -- (6.5250,5.60);
+  \node[above, font=\tiny, text=tPrimary] at (6.5250,5.62) {$+1.0$ 参考量级};
+  \draw[tDark, semithick] (0,0.20) -- (11.1650,0.20);
+  \node[left, font=\footnotesize\bfseries, text=tPrimary] at (-0.15,5.05) {同期限价格：现货减期货};
+  \draw[tOchre, densely dashed, line width=0.85pt] (3.6980,4.89) -- (7.6211,4.89);
+  \draw[tOchre, line width=0.75pt] (3.6980,4.83) -- (3.6980,4.95);
+  \draw[tOchre, line width=0.75pt] (7.6211,4.83) -- (7.6211,4.95);
+  \draw[tPrimary, line width=1.2pt] (3.8256,5.05) -- (7.7328,5.05);
+  \draw[tPrimary, line width=1.0pt] (3.8256,4.95) -- (3.8256,5.15);
+  \draw[tPrimary, line width=1.0pt] (7.7328,4.95) -- (7.7328,5.15);
+  \fill[tPrimary] (5.7529,5.05) ++(0,0.095) -- ++(0.095,-0.095) -- ++(-0.095,-0.095) -- ++(-0.095,0.095) -- cycle;
+  \node[above, font=\tiny, text=tPrimary, fill=white, inner sep=0.8pt] at (5.7529,5.16) {+0.47};
+  \node[left, font=\footnotesize, text=tDark] at (-0.15,4.17) {完整规格：现货减期货};
+  \draw[tOchre, densely dashed, line width=0.85pt] (6.2390,4.01) -- (9.8998,4.01);
+  \draw[tOchre, line width=0.75pt] (6.2390,3.95) -- (6.2390,4.07);
+  \draw[tOchre, line width=0.75pt] (9.8998,3.95) -- (9.8998,4.07);
+  \draw[tDark, line width=1.2pt] (4.3019,4.17) -- (9.5469,4.17);
+  \draw[tDark, line width=1.0pt] (4.3019,4.07) -- (4.3019,4.27);
+  \draw[tDark, line width=1.0pt] (9.5469,4.07) -- (9.5469,4.27);
+  \fill[tDark] (7.1945,4.17) circle (2.3pt);
+  \node[above, font=\tiny, text=tDark, fill=white, inner sep=0.8pt] at (7.1945,4.28) {+1.46};
+  \node[left, font=\footnotesize, text=tDark] at (-0.15,3.29) {完整期货：相对无国债};
+  \draw[tOchre, densely dashed, line width=0.85pt] (3.3349,3.13) -- (10.4948,3.13);
+  \draw[tOchre, line width=0.75pt] (3.3349,3.07) -- (3.3349,3.19);
+  \draw[tOchre, line width=0.75pt] (10.4948,3.07) -- (10.4948,3.19);
+  \draw[tDark, line width=1.2pt] (2.3982,3.29) -- (10.1567,3.29);
+  \draw[tDark, line width=1.0pt] (2.3982,3.19) -- (2.3982,3.39);
+  \draw[tDark, line width=1.0pt] (10.1567,3.19) -- (10.1567,3.39);
+  \fill[tDark] (6.3141,3.29) circle (2.3pt);
+  \node[above, font=\tiny, text=tDark, fill=white, inner sep=0.8pt] at (6.3141,3.40) {+0.85};
+  \node[left, font=\footnotesize, text=tDark] at (-0.15,2.41) {现货价格：盘前减开盘后};
+  \draw[tOchre, densely dashed, line width=0.85pt] (1.7241,2.25) -- (8.2214,2.25);
+  \draw[tOchre, line width=0.75pt] (1.7241,2.19) -- (1.7241,2.31);
+  \draw[tOchre, line width=0.75pt] (8.2214,2.19) -- (8.2214,2.31);
+  \draw[tDark, line width=1.2pt] (1.8659,2.41) -- (8.1486,2.41);
+  \draw[tDark, line width=1.0pt] (1.8659,2.31) -- (1.8659,2.51);
+  \draw[tDark, line width=1.0pt] (8.1486,2.31) -- (8.1486,2.51);
+  \fill[tDark] (4.8723,2.41) circle (2.3pt);
+  \node[above, font=\tiny, text=tDark, fill=white, inner sep=0.8pt] at (4.8723,2.52) {-0.14};
+  \node[left, font=\footnotesize, text=tDark] at (-0.15,1.53) {期货价格：盘前减开盘后};
+  \draw[tOchre, densely dashed, line width=0.85pt] (1.7380,1.37) -- (8.6053,1.37);
+  \draw[tOchre, line width=0.75pt] (1.7380,1.31) -- (1.7380,1.43);
+  \draw[tOchre, line width=0.75pt] (8.6053,1.31) -- (8.6053,1.43);
+  \draw[tDark, line width=1.2pt] (1.7215,1.53) -- (8.4366,1.53);
+  \draw[tDark, line width=1.0pt] (1.7215,1.43) -- (1.7215,1.63);
+  \draw[tDark, line width=1.0pt] (8.4366,1.43) -- (8.4366,1.63);
+  \fill[tDark] (5.0315,1.53) circle (2.3pt);
+  \node[above, font=\tiny, text=tDark, fill=white, inner sep=0.8pt] at (5.0315,1.64) {-0.03};
+  \node[left, font=\footnotesize, text=tDark] at (-0.15,0.65) {期货价格：追加量仓};
+  \draw[tOchre, densely dashed, line width=0.85pt] (2.1045,0.49) -- (6.3880,0.49);
+  \draw[tOchre, line width=0.75pt] (2.1045,0.43) -- (2.1045,0.55);
+  \draw[tOchre, line width=0.75pt] (6.3880,0.43) -- (6.3880,0.55);
+  \draw[tDark, line width=1.2pt] (2.1484,0.65) -- (6.2878,0.65);
+  \draw[tDark, line width=1.0pt] (2.1484,0.55) -- (2.1484,0.75);
+  \draw[tDark, line width=1.0pt] (6.2878,0.55) -- (6.2878,0.75);
+  \fill[tDark] (4.2261,0.65) circle (2.3pt);
+  \node[above, font=\tiny, text=tDark, fill=white, inner sep=0.8pt] at (4.2261,0.76) {-0.59};
+  \node[below, font=\footnotesize] at (5.8000,-0.32) {Brier损失差或增量（$\times 10^{-3}$；实线为20日循环区块，虚线为移动区块）};
+\end{tikzpicture}%
+}

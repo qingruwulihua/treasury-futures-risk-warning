@@ -1,0 +1,13 @@
+{
+  "horizon": 5,
+  "period": "holdout",
+  "comparison": "interaction_vs_stock",
+  "exploration_r2_os": -0.02523075846481726,
+  "holdout_r2_os": -0.006628536687508735,
+  "holdout_r2_ci": [
+    -0.01683666926055037,
+    0.005710776698920149
+  ],
+  "minimum_holdout_omit_year_r2_os": -0.011357276687875117,
+  "passes_advance_rule": false
+}

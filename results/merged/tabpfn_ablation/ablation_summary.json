@@ -1,0 +1,616 @@
+{
+  "n_primary": 368,
+  "n_non_roll_switch": 359,
+  "n_roll_switch": 9,
+  "scores": {
+    "hist_freq": {
+      "brier": 0.25028236684782607,
+      "log_loss": 0.6937119528827863,
+      "auc": 0.4885712589426188,
+      "mean_probability": 0.49668749999999995
+    },
+    "B0": {
+      "brier": 0.24808362523938352,
+      "log_loss": 0.6899693271565376,
+      "auc": 0.5396443732003443,
+      "mean_probability": 0.4957124488833158
+    },
+    "B_spot15": {
+      "brier": 0.24869077658561978,
+      "log_loss": 0.690955086509617,
+      "auc": 0.5169650013358269,
+      "mean_probability": 0.49833248482774134
+    },
+    "B_fut15": {
+      "brier": 0.2472290852333642,
+      "log_loss": 0.6880503441275624,
+      "auc": 0.5143230326238608,
+      "mean_probability": 0.5002436293693988
+    },
+    "B_spot4": {
+      "brier": 0.24855507416453387,
+      "log_loss": 0.6911050774171027,
+      "auc": 0.5370024044883783,
+      "mean_probability": 0.49642570575942163
+    },
+    "B_fut4": {
+      "brier": 0.24808753594500055,
+      "log_loss": 0.6897901550186143,
+      "auc": 0.5387241369074123,
+      "mean_probability": 0.4958562700320845
+    },
+    "B_fut4q": {
+      "brier": 0.248672996584405,
+      "log_loss": 0.6914297077127565,
+      "auc": 0.5310060260634666,
+      "mean_probability": 0.4955252719152233
+    },
+    "B_spot10_nolevel": {
+      "brier": 0.24759514604326624,
+      "log_loss": 0.6881386077611665,
+      "auc": 0.528453112476623,
+      "mean_probability": 0.49892133271888545
+    },
+    "B_fut11_novol": {
+      "brier": 0.2487770824248444,
+      "log_loss": 0.6912920961136072,
+      "auc": 0.517024371419242,
+      "mean_probability": 0.4985333115834257
+    }
+  },
+  "murphy": {
+    "B0": {
+      "raw": 0.24808362523938352,
+      "reliability": 0.002905719120558982,
+      "resolution": 0.004279381459370842,
+      "uncertainty": 0.24875206758034027,
+      "within_bin_remainder": 0.0007052199978551388,
+      "bin_counts": [
+        {
+          "n": 5,
+          "mean_probability": 0.39102746844291686,
+          "frequency": 0.4
+        },
+        {
+          "n": 58,
+          "mean_probability": 0.43282643628531486,
+          "frequency": 0.5172413793103449
+        },
+        {
+          "n": 173,
+          "mean_probability": 0.47594513093805035,
+          "frequency": 0.5086705202312138
+        },
+        {
+          "n": 92,
+          "mean_probability": 0.5218829706959103,
+          "frequency": 0.5652173913043478
+        },
+        {
+          "n": 24,
+          "mean_probability": 0.5707066456476847,
+          "frequency": 0.5
+        },
+        {
+          "n": 16,
+          "mean_probability": 0.7071506306529045,
+          "frequency": 0.8125
+        }
+      ],
+      "sd": 0.06255840285248764,
+      "n_in_40_60": 347
+    },
+    "B_spot15": {
+      "raw": 0.24869077658561978,
+      "reliability": 0.002324387003406979,
+      "resolution": 0.0038066068516622725,
+      "uncertainty": 0.24875206758034027,
+      "within_bin_remainder": 0.0014209288535347586,
+      "bin_counts": [
+        {
+          "n": 0
+        },
+        {
+          "n": 17,
+          "mean_probability": 0.44153476112029133,
+          "frequency": 0.47058823529411764
+        },
+        {
+          "n": 241,
+          "mean_probability": 0.4794334424234525,
+          "frequency": 0.5269709543568465
+        },
+        {
+          "n": 87,
+          "mean_probability": 0.5156876938096409,
+          "frequency": 0.5287356321839081
+        },
+        {
+          "n": 7,
+          "mean_probability": 0.5692602481160846,
+          "frequency": 0.42857142857142855
+        },
+        {
+          "n": 16,
+          "mean_probability": 0.7179470472037792,
+          "frequency": 0.8125
+        }
+      ],
+      "sd": 0.05480477509304463,
+      "n_in_40_60": 352
+    },
+    "B_fut15": {
+      "raw": 0.2472290852333642,
+      "reliability": 0.003572029615768416,
+      "resolution": 0.005935115082637491,
+      "uncertainty": 0.24875206758034027,
+      "within_bin_remainder": 0.0008401031198929931,
+      "bin_counts": [
+        {
+          "n": 0
+        },
+        {
+          "n": 3,
+          "mean_probability": 0.4455462594827016,
+          "frequency": 0.6666666666666666
+        },
+        {
+          "n": 274,
+          "mean_probability": 0.481314026526291,
+          "frequency": 0.5145985401459854
+        },
+        {
+          "n": 72,
+          "mean_probability": 0.5110586641563309,
+          "frequency": 0.5555555555555556
+        },
+        {
+          "n": 2,
+          "mean_probability": 0.5721352398395538,
+          "frequency": 0.0
+        },
+        {
+          "n": 17,
+          "mean_probability": 0.7607340742559994,
+          "frequency": 0.8235294117647058
+        }
+      ],
+      "sd": 0.06301596789254628,
+      "n_in_40_60": 351
+    },
+    "B_spot4": {
+      "raw": 0.24855507416453387,
+      "reliability": 0.005398691380657615,
+      "resolution": 0.00589790296265008,
+      "uncertainty": 0.24875206758034027,
+      "within_bin_remainder": 0.00030221816618603015,
+      "bin_counts": [
+        {
+          "n": 0
+        },
+        {
+          "n": 35,
+          "mean_probability": 0.43452572907720294,
+          "frequency": 0.5428571428571428
+        },
+        {
+          "n": 219,
+          "mean_probability": 0.4770096182551014,
+          "frequency": 0.4977168949771689
+        },
+        {
+          "n": 83,
+          "mean_probability": 0.5168165119297533,
+          "frequency": 0.6144578313253012
+        },
+        {
+          "n": 14,
+          "mean_probability": 0.5716786895479474,
+          "frequency": 0.35714285714285715
+        },
+        {
+          "n": 17,
+          "mean_probability": 0.7124635682386511,
+          "frequency": 0.7647058823529411
+        }
+      ],
+      "sd": 0.05923942676092726,
+      "n_in_40_60": 351
+    },
+    "B_fut4": {
+      "raw": 0.24808753594500055,
+      "reliability": 0.0029530270537940265,
+      "resolution": 0.005124537899719226,
+      "uncertainty": 0.24875206758034027,
+      "within_bin_remainder": 0.0015069792105855129,
+      "bin_counts": [
+        {
+          "n": 1,
+          "mean_probability": 0.3946622908115387,
+          "frequency": 0.0
+        },
+        {
+          "n": 38,
+          "mean_probability": 0.43641121842359243,
+          "frequency": 0.47368421052631576
+        },
+        {
+          "n": 203,
+          "mean_probability": 0.47701396466475987,
+          "frequency": 0.5172413793103449
+        },
+        {
+          "n": 103,
+          "mean_probability": 0.5186579759838512,
+          "frequency": 0.5631067961165048
+        },
+        {
+          "n": 7,
+          "mean_probability": 0.5742241655077253,
+          "frequency": 0.42857142857142855
+        },
+        {
+          "n": 16,
+          "mean_probability": 0.7013527043163776,
+          "frequency": 0.8125
+        }
+      ],
+      "sd": 0.05553445719027261,
+      "n_in_40_60": 351
+    },
+    "B_fut4q": {
+      "raw": 0.248672996584405,
+      "reliability": 0.002627303944640154,
+      "resolution": 0.003798036998290359,
+      "uncertainty": 0.24875206758034027,
+      "within_bin_remainder": 0.0010916620577149372,
+      "bin_counts": [
+        {
+          "n": 0
+        },
+        {
+          "n": 26,
+          "mean_probability": 0.4365587326196524,
+          "frequency": 0.5384615384615384
+        },
+        {
+          "n": 243,
+          "mean_probability": 0.4793136270693791,
+          "frequency": 0.5102880658436214
+        },
+        {
+          "n": 78,
+          "mean_probability": 0.5132094751565884,
+          "frequency": 0.5641025641025641
+        },
+        {
+          "n": 3,
+          "mean_probability": 0.5766148765881857,
+          "frequency": 0.3333333333333333
+        },
+        {
+          "n": 18,
+          "mean_probability": 0.7094098859363132,
+          "frequency": 0.7777777777777778
+        }
+      ],
+      "sd": 0.05721550624972091,
+      "n_in_40_60": 350
+    },
+    "B_spot10_nolevel": {
+      "raw": 0.24759514604326624,
+      "reliability": 0.002736647106450567,
+      "resolution": 0.005367684089589323,
+      "uncertainty": 0.24875206758034027,
+      "within_bin_remainder": 0.0014741154460647665,
+      "bin_counts": [
+        {
+          "n": 0
+        },
+        {
+          "n": 8,
+          "mean_probability": 0.43697816133499146,
+          "frequency": 0.625
+        },
+        {
+          "n": 253,
+          "mean_probability": 0.47970410403998004,
+          "frequency": 0.49407114624505927
+        },
+        {
+          "n": 85,
+          "mean_probability": 0.5132566487087923,
+          "frequency": 0.5882352941176471
+        },
+        {
+          "n": 4,
+          "mean_probability": 0.5825092047452927,
+          "frequency": 0.75
+        },
+        {
+          "n": 18,
+          "mean_probability": 0.7102908260292478,
+          "frequency": 0.7777777777777778
+        }
+      ],
+      "sd": 0.05435908592822801,
+      "n_in_40_60": 350
+    },
+    "B_fut11_novol": {
+      "raw": 0.2487770824248444,
+      "reliability": 0.0018805021888317376,
+      "resolution": 0.003459226363586007,
+      "uncertainty": 0.24875206758034027,
+      "within_bin_remainder": 0.0016037390192583656,
+      "bin_counts": [
+        {
+          "n": 0
+        },
+        {
+          "n": 5,
+          "mean_probability": 0.4406568109989166,
+          "frequency": 0.6
+        },
+        {
+          "n": 260,
+          "mean_probability": 0.4808246201047531,
+          "frequency": 0.5115384615384615
+        },
+        {
+          "n": 84,
+          "mean_probability": 0.5149024959121432,
+          "frequency": 0.5595238095238095
+        },
+        {
+          "n": 4,
+          "mean_probability": 0.5866290032863617,
+          "frequency": 0.5
+        },
+        {
+          "n": 15,
+          "mean_probability": 0.7096165140469869,
+          "frequency": 0.8
+        }
+      ],
+      "sd": 0.051326128096846745,
+      "n_in_40_60": 353
+    }
+  },
+  "contrasts": {
+    "B0_vs_hist_freq": {
+      "estimate": 0.002198741608442584,
+      "ci_low": -0.004586173708347363,
+      "ci_high": 0.008951233547480227,
+      "valid_draws": 5000
+    },
+    "spot10_vs_B0": {
+      "estimate": 0.0004884791961172486,
+      "ci_low": -0.0022028741025811255,
+      "ci_high": 0.002876865127538436,
+      "valid_draws": 5000
+    },
+    "spot10_vs_spot15": {
+      "estimate": 0.0010956305423535288,
+      "ci_low": -0.00020968631030621274,
+      "ci_high": 0.00236217337102559,
+      "valid_draws": 5000
+    },
+    "spot10_minus_fut15": {
+      "estimate": 0.00036606080990200915,
+      "ci_low": -0.0006231134233772521,
+      "ci_high": 0.0025301111788991813,
+      "valid_draws": 5000
+    },
+    "fut11_vs_B0": {
+      "estimate": -0.0006934571854608531,
+      "ci_low": -0.003044341365979698,
+      "ci_high": 0.0021633154364792823,
+      "valid_draws": 5000
+    },
+    "fut15_vs_fut11_vol_in_full": {
+      "estimate": 0.001547997191480111,
+      "ci_low": 0.00036365288364086047,
+      "ci_high": 0.003240711020729886,
+      "valid_draws": 5000
+    },
+    "vol_diff_full_minus_price": {
+      "estimate": 0.0021334578308845357,
+      "ci_low": 0.0003320460827514315,
+      "ci_high": 0.004473771950329583,
+      "valid_draws": 5000
+    },
+    "spot15_minus_fut11": {
+      "estimate": -8.630583922457297e-05,
+      "ci_low": -0.0013345663587126628,
+      "ci_high": 0.001863036136628535,
+      "valid_draws": 5000
+    },
+    "spot10_minus_fut11": {
+      "estimate": -0.0011819363815781018,
+      "ci_low": -0.0025573291700506646,
+      "ci_high": 0.000828093877016163,
+      "valid_draws": 5000
+    },
+    "tabpfn_minus_logit_full_direct": {
+      "estimate": 0.0014176863500357728,
+      "ci_low": -0.0005264839198760611,
+      "ci_high": 0.004236145618040254,
+      "valid_draws": 5000
+    },
+    "full_minus_price_direct": {
+      "estimate": 0.0009941531327222583,
+      "ci_low": 0.00019780494655285432,
+      "ci_high": 0.0032700803642679876,
+      "valid_draws": 5000
+    },
+    "fut4q_to_fut15_gain": {
+      "estimate": 0.0014439113510407357,
+      "ci_low": 0.00037057071496481844,
+      "ci_high": 0.0029440717506468003,
+      "valid_draws": 5000
+    },
+    "spot10_drift_vs_B0": {
+      "estimate": 0.003208883835569672,
+      "ci_low": -0.0021199138045472883,
+      "ci_high": 0.009279265378237419,
+      "valid_draws": 5000
+    },
+    "fut11_drift_vs_B0": {
+      "estimate": 0.0028208627001098966,
+      "ci_low": -0.003105543576099948,
+      "ci_high": 0.008804411157641722,
+      "valid_draws": 5000
+    }
+  },
+  "block_sensitivity": {
+    "10": {
+      "spot10_vs_spot15": {
+        "estimate": 0.0010956305423535288,
+        "ci_low": -0.0004917784582519451,
+        "ci_high": 0.002452771260837927,
+        "valid_draws": 5000
+      },
+      "fut15_vs_fut11_vol_in_full": {
+        "estimate": 0.001547997191480111,
+        "ci_low": 0.00012042784130288694,
+        "ci_high": 0.003125459058776539,
+        "valid_draws": 5000
+      },
+      "vol_diff_full_minus_price": {
+        "estimate": 0.0021334578308845357,
+        "ci_low": 0.0001341782764768349,
+        "ci_high": 0.004602733231720403,
+        "valid_draws": 5000
+      }
+    },
+    "20": {
+      "spot10_vs_spot15": {
+        "estimate": 0.0010956305423535288,
+        "ci_low": -0.00020968631030621274,
+        "ci_high": 0.00236217337102559,
+        "valid_draws": 5000
+      },
+      "fut15_vs_fut11_vol_in_full": {
+        "estimate": 0.001547997191480111,
+        "ci_low": 0.00036365288364086047,
+        "ci_high": 0.003240711020729886,
+        "valid_draws": 5000
+      },
+      "vol_diff_full_minus_price": {
+        "estimate": 0.0021334578308845357,
+        "ci_low": 0.0003320460827514315,
+        "ci_high": 0.004473771950329583,
+        "valid_draws": 5000
+      }
+    },
+    "40": {
+      "spot10_vs_spot15": {
+        "estimate": 0.0010956305423535288,
+        "ci_low": 0.00017933251247359908,
+        "ci_high": 0.0022588587354785833,
+        "valid_draws": 5000
+      },
+      "fut15_vs_fut11_vol_in_full": {
+        "estimate": 0.001547997191480111,
+        "ci_low": 0.0005318059062902327,
+        "ci_high": 0.0032833946608223376,
+        "valid_draws": 5000
+      },
+      "vol_diff_full_minus_price": {
+        "estimate": 0.0021334578308845357,
+        "ci_low": 0.00045815534301395667,
+        "ci_high": 0.00428354458395389,
+        "valid_draws": 5000
+      }
+    }
+  },
+  "non_roll_switch_sensitivity": {
+    "n": 359,
+    "fut15_vs_fut11_vol_in_full": {
+      "estimate": 0.0015072114659166968,
+      "ci_low": 0.000351617306460984,
+      "ci_high": 0.0032322639647581856,
+      "valid_draws": 5000
+    },
+    "vol_diff_full_minus_price": {
+      "estimate": 0.0019558707674807206,
+      "ci_low": 5.021295683058091e-05,
+      "ci_high": 0.004473435973101129,
+      "valid_draws": 5000
+    },
+    "price_B_volume_increment": {
+      "estimate": -0.0004486593015640238,
+      "ci_low": -0.002101576536634369,
+      "ci_high": 0.0012087307983638606,
+      "valid_draws": 5000
+    }
+  },
+  "early_241_nonoverlap": {
+    "n": 241,
+    "first_date": "2023-07-03",
+    "last_date": "2024-06-28",
+    "full_B_spot_minus_fut": {
+      "estimate": 0.0006221107717704008,
+      "ci_low": -0.0011416643448982438,
+      "ci_high": 0.0023810972861637303,
+      "valid_draws": 5000
+    },
+    "price_B_spot_minus_fut": {
+      "estimate": -0.0012291171036794054,
+      "ci_low": -0.0029422284816639365,
+      "ci_high": 0.0005133379735150368,
+      "valid_draws": 5000
+    }
+  },
+  "risk_trigger_diagnostics": {
+    "rolling_b0_days": 43,
+    "rolling_spot15_days": 35,
+    "rolling_overlap_days": 29,
+    "rolling_loo_min_bp": 52.48531115881191,
+    "rolling_loo_max_bp": 82.95253974328776
+  },
+  "logit_vol_ablation": {
+    "tabpfn_price_vol_gain": {
+      "estimate": -0.0005854606394044246,
+      "ci_low": -0.002048595480164926,
+      "ci_high": 0.000905521542416234,
+      "valid_draws": 5000
+    },
+    "tabpfn_full_vol_gain": {
+      "estimate": 0.001547997191480111,
+      "ci_low": 0.00036365288364086047,
+      "ci_high": 0.003240711020729886,
+      "valid_draws": 5000
+    },
+    "tabpfn_vol_spec_diff": {
+      "estimate": 0.0021334578308845357,
+      "ci_low": 0.0003320460827514315,
+      "ci_high": 0.004473771950329583,
+      "valid_draws": 5000
+    },
+    "logit_price_vol_gain": {
+      "estimate": -0.00015766445369172122,
+      "ci_low": -0.0013647564305917786,
+      "ci_high": 0.0011380874413880937,
+      "valid_draws": 5000
+    },
+    "logit_full_vol_gain": {
+      "estimate": -0.0002043956973349003,
+      "ci_low": -0.0014718255755450014,
+      "ci_high": 0.0011108962102433521,
+      "valid_draws": 5000
+    },
+    "logit_vol_spec_diff": {
+      "estimate": -4.6731243643179136e-05,
+      "ci_low": -0.00022579094777444174,
+      "ci_high": 0.00012625565466612803,
+      "valid_draws": 5000
+    },
+    "tabpfn_minus_logit_vol_spec_diff": {
+      "estimate": 0.0021801890745277146,
+      "ci_low": 0.00037143236318687087,
+      "ci_high": 0.004554838696236157,
+      "valid_draws": 5000
+    }
+  }
+}

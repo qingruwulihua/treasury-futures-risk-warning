@@ -1,0 +1,47 @@
+# Data (licensed / per-day) — never commit
+data/
+*.parquet
+*.npz
+*.npy
+*.pkl
+*.h5
+*.feather
+*.arrow
+*.db
+*.sqlite
+*.ckpt
+*.pt
+*.pth
+*.zip
+*.gz
+*.html
+*.xlsx
+*.xls
+
+# Environments and caches
+.venv/
+__pycache__/
+node_modules/
+*.pid
+
+# Secrets
+.env
+*.env
+*secret*
+*token*
+*.pem
+*.key
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.lof
+*.lot
+*.out
+*.toc
+*.synctex.gz
+
+# Fonts and local paths
+*.ttf
+*.otf
+.DS_Store

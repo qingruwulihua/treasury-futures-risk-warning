@@ -1,0 +1,355 @@
+% !TeX program = xelatex
+% Compile three times with XeLaTeX. All content and references are in this file.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=none]{ctexart}
+\usepackage[top=2.6cm,bottom=2.5cm,left=2.8cm,right=2.5cm,headheight=16pt,headsep=0.55cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{setspace,enumitem,fancyhdr,caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor,xurl}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+% Load TeX-distributed font files directly; system font discovery is sandboxed.
+\setmainfont{texgyretermes-regular.otf}[
+  BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf]
+\setmonofont{texgyrecursor-regular.otf}[
+  BoldFont=texgyrecursor-bold.otf,
+  ItalicFont=texgyrecursor-italic.otf,
+  BoldItalicFont=texgyrecursor-bolditalic.otf,
+  Scale=MatchLowercase]
+% Project-local TrueType Chinese fonts avoid external CID character maps.
+\setCJKmainfont{RPFandolSong-Regular.ttf}[
+  Path=fonts/,BoldFont=RPFandolSong-Bold.ttf,ItalicFont=RPFandolKai-Regular.ttf]
+\setCJKsansfont{RPFandolHei-Regular.ttf}[
+  Path=fonts/,BoldFont=RPFandolHei-Bold.ttf]
+\setCJKmonofont{RPFandolFang-Regular.ttf}[Path=fonts/]
+\setCJKfamilyfont{zhsong}{RPFandolSong-Regular.ttf}[
+  Path=fonts/,BoldFont=RPFandolSong-Bold.ttf,ItalicFont=RPFandolKai-Regular.ttf]
+\setCJKfamilyfont{zhhei}{RPFandolHei-Regular.ttf}[
+  Path=fonts/,BoldFont=RPFandolHei-Bold.ttf]
+\setCJKfamilyfont{zhkai}{RPFandolKai-Regular.ttf}[Path=fonts/]
+\setCJKfamilyfont{zhfs}{RPFandolFang-Regular.ttf}[Path=fonts/]
+\providecommand{\songti}{\CJKfamily{zhsong}}
+\providecommand{\heiti}{\CJKfamily{zhhei}}
+\providecommand{\kaishu}{\CJKfamily{zhkai}}
+\providecommand{\fangsong}{\CJKfamily{zhfs}}
+\hypersetup{pdftitle={盘前宏观新闻条件下的国债预测增量},pdfsubject={硕士学位论文研究计划},pdfkeywords={盘前宏观新闻,国债收益率,开盘信息,沪深300,样本外预测}}
+\ctexset{
+  section={format=\zihao{4}\heiti,beforeskip=1.3ex plus .4ex,afterskip=.8ex},
+  subsection={format=\zihao{-4}\heiti,beforeskip=1.0ex plus .3ex,afterskip=.5ex},
+  subsubsection={format=\zihao{-4}\heiti,beforeskip=.8ex,afterskip=.4ex}
+}
+\setstretch{1.35}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlist{nosep,leftmargin=2em,topsep=4pt}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=6pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pre}{\mathrm{pre}}
+\newcommand{\post}{\mathrm{post}}
+\newcommand{\bs}{\operatorname{BS}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\tnote}[1]{\par\vspace{3pt}{\footnotesize\noindent 注：#1\par}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\zihao{-5}\songti 硕士学位论文研究计划}
+\fancyhead[R]{\zihao{-5}\songti 盘前宏观新闻与国债预测增量}
+\fancyfoot[C]{\zihao{-5}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{2.5cm}
+{\zihao{2}\heiti 硕士学位论文研究计划\par}
+\vspace{2.0cm}
+{\zihao{1}\heiti 盘前宏观新闻条件下\par}
+\vspace{0.25cm}
+{\zihao{1}\heiti 国债信息的预测增量\par}
+\vspace{0.8cm}
+{\zihao{3}\songti ——基于沪深300日内上涨概率的样本外检验\par}
+\vspace{1.6cm}
+{\large Research Proposal\par}
+\vfill
+
+\vspace{0.35cm}
+
+\vspace{1.3cm}
+\end{titlepage}
+
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+\section*{摘要}
+本研究检验，逐步补充盘前宏观新闻后，国债收益率还能否改善沪深300收盘高于当日开盘的概率预测。研究拟从财经媒体、官方机构与券商材料中识别主题和具体事件，并提取反映预期变化、信息新颖性和市场解读的文本因子。每套新闻基准均在共同交易日上进行开盘前后、有无国债的四格比较。主检验用TabPFN-v2衡量已知开盘价和最丰富的盘前文本后，国债带来的样本外Brier损失改善，另用逻辑回归和梯度提升树复核。
+
+\vspace{0.5em}
+\noindent\textbf{关键词}\quad 盘前宏观新闻，国债收益率，开盘信息，沪深300，样本外预测
+
+\section{研究问题与意义}
+本研究关注\textbf{已知盘前宏观新闻和当天开盘价后，国债收益率还能否帮助预测沪深300当天收盘是否高于开盘}。增长、通胀和货币政策消息可能同时影响国债收益率和股票开盘价。国债曲线也汇总了市场对未来利率路径和风险补偿的定价。如果新闻变量只标记了报道主题，国债的预测增量可能部分来自文本中尚未提取的具体事实或预期变化。例如，同样是操作利率下调10个基点，兑现预期与超预期宽松给市场提供的信息可能不同。
+
+研究在同一批交易日上做两类对照。一类在同一批原文上逐步加入主题、事件事实和文本因子，观察提取深度如何改变国债的预测增量。另一类沿用同一套事件提取规则扩充来源，检验新增报道是否补进了遗漏的事件。每套新闻基准都使用同一预测目标，并在开盘前和已知开盘价后分别比较有无国债。结论针对可核实的文本、预设模型及样本外预测损失。
+
+\section{文献基础与研究定位}
+\citet{Zhang2025}研究中国国债收益率对月度股票收益的预测。\citet{Nyberg2011}、\citet{Chevapatrakul2013}与\citet{Chronopoulos2018}分别利用动态二元模型、条件风险和外部信息研究股票方向及可预测性。这些研究支持用概率衡量预测表现，但尚未直接回答开盘信息加入后，国债信息还能提供多少额外帮助。
+
+关于开盘与隔夜信息，\citet{Gao2019}考察中国市场的隔夜动量与尾盘表现，\citet{Gao2022}利用全球股指预测隔夜方向，\citet{Fang2026}的预印本将开盘状态用于股票方向预测。
+
+新闻测量方面，\citet{Bybee2024}从财经报道中提取可解释的经济主题，\citet{Fedyk2023}区分直接转载与旧内容的重新组合。\citet{Doh2026}分别度量央行声明的新颖性和政策方向，并利用高频行情分解预期和意外成分。\citet{Aleti2025}结合新闻主题与股债高频联动分析冲击。\citet{Hordahl2026}的BIS工作论文发现，在美国宏观数据公布时，事前预测分歧与利率不确定性对应的国债收益率反应不同。这些研究为主题识别、历史文本比较和跨资产解读提供依据。本研究用盘前可得文本构造预测变量，并用同一份国债信息在不同新闻基准下的样本外损失差衡量其边际价值。
+
+主模型TabPFN-v2是基于Transformer的表格预训练模型，以历史样本及其已知结果为参照输出日内上涨概率\citep{Hollmann2025}。Logit将变量的加权和映射为概率，提供传统基准。GBDT逐步加入决策树修正预测误差，用于非线性复核\citep{Friedman2001}。
+
+研究借鉴\citet{Sheng2026}考察已有信息之外增量的思路，并参考\citet{Giacomini2006}与\citet{Clements2010}关于预测方法和概率预测评价的讨论。
+
+\section{数据、变量与信息时点}
+\subsection{研究对象与数据来源}
+拟以2006—2025年沪深300日行情和1、2、3、5、7、10年国债到期收益率曲线作结构化历史对照，优先核对学校可访问的CSMAR。先核实权限、覆盖、单位、历史版本和发布时间，再于测试前确定共同样本和可用期限。正式新闻样本另按可核实的档案覆盖确定，三类候选材料包括财联社、证券时报等财经媒体的逐条快讯和报道，人民银行、国家统计局等机构的公告、报告与发布会实录，以及有可核实发布时间的券商宏观研报或晨会纪要。完整样本与来源覆盖仍待核验。
+
+令第$d$个交易日的开盘价与收盘价为$O_d$、$C_d$，预测目标为
+\begin{equation}
+Y_d=\ind\{\log(C_d/O_d)>0\}.
+\label{eq:target}
+\end{equation}
+$Y_d=1$表示收盘高于开盘，$Y_d=0$包括下跌和不变。开盘前后均预测这一事件。
+
+\subsection{股票与国债变量}
+\begin{itemize}
+\item 股票历史$S_d$包括前一日收盘到收盘收益、过去5日累计收益、前一日日内及隔夜收益、过去5／20日日内平均收益、20／60日收盘收益标准差、前一日振幅，以及星期和交易间隔。收益均用对数口径。振幅按高低价差除以前收盘价计算，交易间隔为相邻交易日的自然日差。
+\item 国债信息$B_d$包括各期限的最新可用收益率及其相对前一条、前五条可用曲线的变化，六个期限齐备时共18项。各期限采用同一来源和口径。
+\item 开盘信息$\Gamma_d$包括$G_d=\log(O_d/C_{d-1})$及$|G_d|$、$G_d^2$、$G_d\sigma_{d-1}^{(20)}$，其中$\sigma_{d-1}^{(20)}$为此前20个收盘到收盘对数收益的样本标准差。
+\end{itemize}
+
+\subsection{新闻主题、结构化事件与文本因子}
+来源作为元数据单独记录。训练期对不同来源的文本做嵌入聚类，人工抽查代表性和边界文本后命名主题。开发期核验分类，测试前固定嵌入模型、主题词典、质心和映射门槛。后续文本按该规则映射，难以归类的文本保留为待归类。这样，同一主题在不同来源和日期上采用共同口径。
+
+事件按对象和变化类型记录，如公开市场投放、操作利率调整或经济数据修订。大语言模型逐篇预标注，覆盖已归类和待归类文本，提取主体、动作、数值、方向、发布时间及证据原句，并标明正式行动、政策指引或机构预测。按主体、工具或指标、期次或公告批次对齐同一事件。同一事实计一次，各来源的独立解读按其发布时间保留。程序核验数字、单位、时间和重复报道，人工复核低频候选和边界记录，并抽查常规文本。
+
+低频以当日前252个交易日同类事件出现的天数计，试跑可从不超过5天的门槛开始，历史覆盖不足时记为未判定。单列还需有可核验的事实和明确的经济含义。例如，例行操作公告将某操作利率从1.50\%调至1.40\%，就记录下调10个基点。若该工具此前252个交易日仅3天发生利率调整，可将该次下调标为低频政策动作。
+
+五类文本因子在已对齐的事件上分别取值，见表\ref{tab:factors}。同一事件可以有多项分数，缺少适用材料时记录缺失。事件首次公开后，后续报道可贡献可核实的新事实或独立解读，各按其可得时间记录。
+\begin{table}[htbp]
+\centering\small
+\caption{事件上的五类文本因子}\label{tab:factors}
+\begin{tabularx}{\textwidth}{@{}p{3.15cm}Y@{}}
+\toprule
+因子 & 构造依据\\
+\midrule
+宏观叙事冲击 & 比较增长、通胀或政策叙事与此前可得材料，记录更新方向。有可核实的事前预期时，衡量相对于该预期的意外方向和幅度。\\
+政策反应函数变化 & 比较前后可比的央行原文，记录对增长、通胀和就业的关注及政策行动条件的变化，作为反应函数的文本代理。\\
+跨资产语义分歧 & 根据原文分别记录对沪深300价格和国债收益率的可能作用方向与依据。比较股债价格方向时，将收益率方向换算为债券价格方向。\\
+信息语义新颖性 & 用嵌入检索同一事件的旧报道或同类历史材料，再依据原句核对新增的动作、数值或判断。\\
+多来源叙事分歧 & 对齐同一事件和同一判断问题，比较至少两个独立来源的解读，记录方向差异及有效来源数。\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+按交易日生成新闻变量$N_d^{(k)}$。$k=0$为无新闻的结构化对照。$k=1$记录各主题是否出现及去重后的材料数。$k=2$再加入各事件类型的发生、次数、方向和可比数值，常见事件和单列的低频动作分别汇总。$k=3$在事件事实基础上加入可核实的五类因子，按预定主题或事件组统计方向计数、可比分数的均值及有效观测数。数值按同一指标、单位和预测期汇总。开发期确定日内多次更新的汇总规则及缺失值处理。档案核实后确认的无新闻日和来源缺档分别编码。
+
+\subsection{信息使用时点与共同样本}
+开盘前以北京时间09:00为信息截点。第$d$日文本窗口为上一交易日09:00至当日09:00前，按各条内容首次可核实的公开时间入窗，覆盖其间休市日。记录原文版本、发布时间和时间核验依据。仅有报纸日期、PDF生成时间或事后更新页面的材料须补足历史可得证据后再纳入。事件和因子只使用截点前的文本及事前比较材料，保留抽取模型和提示词版本。股票历史和国债使用截点前的可得版本，国债按曲线实际发布时间匹配。观察到指数开盘价后，在同一套盘前变量上加入$\Gamma_d$，并核实开盘值的首次可观察时点。
+
+同一项比较使用相同的历史日期、更新日程和测试日期。新闻主比较以入选来源的档案覆盖及股票、国债必要字段齐备的交易日为共同样本。国债字段包括最近应发布的曲线及计算变化量所需的历史曲线。休市按交易日历匹配，数据修订按历史版本使用。仅有最终版本的结构化字段如用于历史对照，应报告这一口径。
+
+\section{模型与样本外实验}
+\subsection{四格比较与预测模型}
+对每套新闻基准$N_d^{(k)}$，按表\ref{tab:four}预测同一事件$Y_d$。同一套新闻与国债信息同时用于开盘前后，开盘后加入$\Gamma_d$。TabPFN-v2在所有新闻层次运行四格。Logit和GBDT在共同样本上复核无新闻与最丰富新闻两套基准。原结构化历史对照仍用三个模型各跑四格。
+\begin{table}[htbp]
+\centering
+\caption{给定新闻基准$N_d^{(k)}$的四格预测}\label{tab:four}
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}YY@{}}
+\toprule
+信息状态 & 无国债信息 & 加入同一国债信息\\
+\midrule
+开盘前 & $A0^{(k)}:(S_d,N_d^{(k)})$ & $A1^{(k)}:(S_d,N_d^{(k)},B_d)$\\
+获得开盘信息后 & $B0^{(k)}:(S_d,N_d^{(k)},\Gamma_d)$ & $B1^{(k)}:(S_d,N_d^{(k)},\Gamma_d,B_d)$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{TabPFN-v2作为主模型}，采用v2默认分类权重和4次集成，关闭类别概率平衡，预处理仅用该格历史样本。预测与文本抽取使用的预训练模型可能晚于历史样本发布，研究据此按事后历史模拟解释。文本打分由当时可用的材料和证据原句约束。
+
+\textbf{Logit作为传统基准}，采用L2惩罚，连续变量按训练样本标准化。每格按开发期平均Brier从$C\in\{0.01,0.1,1,10\}$选择惩罚强度的倒数，同分取较小$C$。
+
+\textbf{GBDT作为非线性复核}，四格固定对数损失、100棵树、最大深度2、学习率0.05、叶节点最少30个样本，使用全部训练行与变量，关闭早停。
+
+\subsection{文本深度与来源覆盖的对照}
+主比较用同一批原文依次加入主题、事件事实和五类因子，即$k=1,2,3$，并在共同日期报告$k=0$。事件事实层检验提取动作和幅度的作用，因子层检验进一步记录预期更新、新颖性和解读差异的作用。
+
+来源覆盖作为补充比较。在事件事实层沿用相同的主题映射、提取与去重规则，先用财经媒体，再纳入官方材料，最后加入可核验的券商材料。各档用相同日期比较开盘后有无国债的损失，并报告每次扩围新增的独立事件数、事实更新数与覆盖缺档。另一项补充比较在事件层纳入或移除低频动作的专用变量，检验这些变量对新闻基准误差及国债增量的影响。
+
+\subsection{时间划分与滚动实施}
+结构化历史对照拟以2006—2010年积累初始样本，2011—2017年作开发期，2018—2025年作测试期。文本先拟用2025年下半年按时间划为训练、开发和留出三段，检查档案覆盖、事件去重、标注质量和预测流程。低频计数所需的更早历史单独补齐。正式新闻样本的起止、入选来源和时段按可得覆盖在测试前确定。主题拟合使用正式训练期的文本，开发期检查映射、漏标、低频门槛及可入模的因子。正式测试晚于参与规则调整或模型选择的日期。
+
+正式预测拟以最近1000个已知结果的共同有效历史日为滚动窗口，每21个有效日更新一次。Logit与GBDT重新训练，TabPFN以固定权重更新历史样本。开发期检查有效日数、运行情况和区间精度，并在测试前确定完整方案。档案覆盖不足以支持正式窗口和评估时，短样本用于报告流程可行性。模型与抽样随机种子统一为20261102。
+
+以预测日前250个有效日$Y$的均值作历史频率参照$H_d$。某格训练或预测失败时改用$H_d$，保留该日并记录各格原因和次数。
+
+\section{概率评价与统计检验}
+\subsection{预测误差与国债增量}
+Brier评分是预测概率与实际涨跌的平均平方误差，越小越好。对某一模型的信息组合$m$，记上涨概率为$\hat p_{m,d}$，共同测试日集合为$\mathcal T$，$T=|\mathcal T|$，则
+\begin{equation}
+\bs(m)=\frac{1}{T}\sum_{d\in\mathcal T}(Y_d-\hat p_{m,d})^2.
+\end{equation}
+在同一模型和新闻基准下，计算加入国债信息带来的误差减少及其开盘前后变化，
+\begin{align}
+\Delta_{\pre}^{(k)}&=\bs(A0^{(k)})-\bs(A1^{(k)}),&
+\Delta_{\post}^{(k)}&=\bs(B0^{(k)})-\bs(B1^{(k)}),\\
+D^{(k)}&=\Delta_{\pre}^{(k)}-\Delta_{\post}^{(k)}.
+\end{align}
+$\Delta>0$表示国债信息带来改善，$D^{(k)}>0$表示开盘后改善变小。相对改善为损失减少除以相应无国债基准的Brier评分，分母大于零时以百分比报告。主要结论依据TabPFN在最丰富新闻基准下的$\Delta_{\post}^{(3)}$、$\Delta_{\pre}^{(3)}$及$D^{(3)}$，其中$\Delta_{\post}^{(3)}$直接回答主问题。
+
+新闻层次的比较有两个量。各层的$\bs(B0^{(k)})$之差衡量事件事实或文本因子本身能否改善预测。相邻层$\Delta_{\post}^{(k)}-\Delta_{\post}^{(k+1)}$衡量补入该层信息后国债增量变化多少。新闻模型改善且国债增量缩小，与两者具有部分重合的预测信息相符。最丰富基准下的国债增量对应所纳入材料与开盘信息之外的条件预测价值。
+
+\begin{samepage}
+最小关注幅度暂定为$\delta=0.001$个Brier单位，在测试前固定，并用0.0005／0.002检查判断是否依赖门槛。对最丰富基准，以下记号省略上标，按置信区间判断。
+\begin{itemize}
+\item $\Delta_{\post}$区间下限高于$\delta$时，支持开盘后存在有实际意义的增量。
+\item $\Delta_{\pre}$和$D$的区间下限均大于0时，支持增量衰减。
+\item $\Delta_{\pre}$下限高于$\delta$，$\Delta_{\post}$整个区间位于$[-\delta,\delta]$，且$D$下限大于0时，支持增量在开盘后降至可忽略范围。
+\item $\Delta_{\post}$下限高于$\delta$且$D$区间上限小于0时，支持增量增强。
+\end{itemize}
+\end{samepage}
+区间同时容许可忽略与有实际意义的开盘后增量时，记为证据不足。另将四格Brier与$H_d$的评分比较，判断整体预测是否超过简单参照。
+
+\subsection{置信区间与补充评价}
+采用移动区块自助法保留相邻日期误差的相关性。以连续20个共同测试日为一块，同一天相关的各组预测与实际结果配对抽取，重复5000次并重算评分。使用basic置信区间，并以块长10／40日检查结果。开发期检查评分差是否大体稳定、相关性是否随间隔减弱，必要时在测试前调整块长。
+
+主模型在最丰富新闻基准下的三项比较采用Bonferroni调整，各用约98.33\%区间。其他新闻层、相邻层的增量差、来源覆盖和分组用同一抽样方法报告95\%单项区间，作为补充证据。相对改善报告点估计。
+
+补报对数损失、0.5阈值命中率，并用5个等宽概率组比较预测与实际上涨频率。仅计算对数损失时将概率限制在$[10^{-6},1-10^{-6}]$。Brier使用原始概率。
+
+\section{补充分组与模型复核}
+\textbf{开盘幅度分组。}用$g_d=|G_d|/\sigma_{d-1}^{(20)}$衡量开盘幅度。在波动率为正且历史充足的日期，以此前252个有效$g$的中位数$m_d$为界，$g_d>m_d$为大组，其余为小组。复用TabPFN在最丰富新闻基准下的预测，报告各组日期数、Brier、开盘后国债增量及组间差$J=\Delta_{\post,\text{大}}-\Delta_{\post,\text{小}}$。
+
+\textbf{预期分组。}以有可核实事前预期的增长或政策事件为对象。至少出现一项预设的预期更新事件时归入更新组，可归类事件均兑现预期时归入印证组。复用最丰富新闻基准的预测，比较开盘后增量。分组沿完整测试日期抽样，组别随日期抽取。组别不足以估计区间时报告样本量和可计算的点估计。
+
+\textbf{模型与时点复核。}Logit和GBDT报告各自的Brier、相对改善及三项增量区间，比较方向、大小和不确定性。另将TabPFN的整组国债信息滞后一个可用曲线记录，在共同日期复核，并报告年度误差差值。
+
+\clearpage
+\renewcommand{\refname}{参考文献}
+\begingroup
+\small\setstretch{1.10}
+\setlength{\bibsep}{4pt}
+\begin{thebibliography}{99}
+\bibitem[Aleti and Bollerslev(2025)]{Aleti2025}
+Aleti, S., \& Bollerslev, T. (2025).
+News and Asset Pricing: A High-Frequency Anatomy of the SDF.
+\textit{The Review of Financial Studies}, 38(3), 712--759.
+\doi{10.1093/rfs/hhae019}.
+
+\bibitem[Bybee et~al.(2024)]{Bybee2024}
+Bybee, L., Kelly, B., Manela, A., \& Xiu, D. (2024).
+Business News and Business Cycles.
+\textit{The Journal of Finance}, 79(5), 3105--3147.
+\doi{10.1111/jofi.13377}.
+
+\bibitem[Chevapatrakul(2013)]{Chevapatrakul2013}
+Chevapatrakul, T. (2013).
+Return sign forecasts based on conditional risk: Evidence from the UK stock market index.
+\textit{Journal of Banking \& Finance}, 37(7), 2342--2353.
+\doi{10.1016/j.jbankfin.2013.01.033}.
+
+\bibitem[Chronopoulos et~al.(2018)]{Chronopoulos2018}
+Chronopoulos, D. K., Papadimitriou, F. I., \& Vlastakis, N. (2018).
+Information demand and stock return predictability.
+\textit{Journal of International Money and Finance}, 80, 59--74.
+\doi{10.1016/j.jimonfin.2017.10.001}.
+
+\bibitem[Clements and Harvey(2010)]{Clements2010}
+Clements, M. P., \& Harvey, D. I. (2010).
+Forecast encompassing tests and probability forecasts.
+\textit{Journal of Applied Econometrics}, 25(6), 1028--1062.
+\doi{10.1002/jae.1097}.
+
+\bibitem[Doh et~al.(2026)]{Doh2026}
+Doh, T., Song, D., \& Yang, S.-K. (2026).
+Deciphering Federal Reserve Communication via Text Analysis of Alternative FOMC Statements.
+\textit{American Economic Journal: Macroeconomics}, 18(3), 379--412.
+\doi{10.1257/mac.20220312}.
+
+\bibitem[Fang et~al.(2026)]{Fang2026}
+Fang, Z., Yang, Z., \& Zhou, L. (2026).
+Opening-Price Shortcut in Stock Prediction: A Conditional Opening Prior-and-Evidence Framework.
+arXiv:2610.06948v1（预印本）.
+\url{https://arxiv.org/abs/2610.06948v1}.
+
+\bibitem[Fedyk and Hodson(2023)]{Fedyk2023}
+Fedyk, A., \& Hodson, J. (2023).
+When can the market identify old news?
+\textit{Journal of Financial Economics}, 149(1), 92--113.
+\doi{10.1016/j.jfinec.2023.04.008}.
+
+\bibitem[Friedman(2001)]{Friedman2001}
+Friedman, J. H. (2001).
+Greedy function approximation: A gradient boosting machine.
+\textit{The Annals of Statistics}, 29(5), 1189--1232.
+\doi{10.1214/aos/1013203451}.
+
+\bibitem[Gao et~al.(2019)]{Gao2019}
+Gao, Y., Han, X., Li, Y., \& Xiong, X. (2019).
+Overnight momentum, informational shocks, and late informed trading in China.
+\textit{International Review of Financial Analysis}, 66, 101394.
+\doi{10.1016/j.irfa.2019.101394}.
+
+\bibitem[Gao et~al.(2022)]{Gao2022}
+Gao, R., Zhang, X., Zhang, H., Zhao, Q., \& Wang, Y. (2022).
+Forecasting the overnight return direction of stock market index combining global market indices: A multiple-branch deep learning approach.
+\textit{Expert Systems with Applications}, 194, 116506.
+\doi{10.1016/j.eswa.2022.116506}.
+
+\bibitem[Giacomini and White(2006)]{Giacomini2006}
+Giacomini, R., \& White, H. (2006).
+Tests of Conditional Predictive Ability.
+\textit{Econometrica}, 74(6), 1545--1578.
+\doi{10.1111/j.1468-0262.2006.00718.x}.
+
+\bibitem[Hollmann et~al.(2025)]{Hollmann2025}
+Hollmann, N., M\"uller, S., Purucker, L., Krishnakumar, A., K\"orfer, M., Hoo, S. B., Schirrmeister, R. T., \& Hutter, F. (2025).
+Accurate predictions on small data with a tabular foundation model.
+\textit{Nature}, 637(8045), 319--326.
+\doi{10.1038/s41586-024-08328-6}.
+
+\bibitem[H\"ordahl et~al.(2026)]{Hordahl2026}
+H\"ordahl, P., K{\i}sac{\i}ko\u{g}lu, B., \& Xia, F. D. (2026).
+Bond yield responses to macro news: the role of macro forecast disagreement and monetary policy uncertainty.
+\textit{BIS Working Papers}, No.\ 1361.
+\href{https://www.bis.org/publ/work1361.pdf}{BIS全文}.
+
+\bibitem[Nyberg(2011)]{Nyberg2011}
+Nyberg, H. (2011).
+Forecasting the direction of the US stock market with dynamic binary probit models.
+\textit{International Journal of Forecasting}, 27(2), 561--578.
+\doi{10.1016/j.ijforecast.2010.02.008}.
+
+\bibitem[Sheng et~al.(2026)]{Sheng2026}
+Sheng, J., Sun, Z., Yang, B., \& Zhang, A. L. (2026).
+Generative AI and Asset Management.
+\textit{The Review of Financial Studies}, hhag050（在线发表）.
+\doi{10.1093/rfs/hhag050}.
+
+\bibitem[Zhang et~al.(2025)]{Zhang2025}
+Zhang, H., Xiong, X., \& Guo, B. (2025).
+The stock return predictability of treasury bond yield in China.
+\textit{Journal of Empirical Finance}, 84, 101654.
+\doi{10.1016/j.jempfin.2025.101654}.
+\end{thebibliography}
+\endgroup
+
+
+\end{document}

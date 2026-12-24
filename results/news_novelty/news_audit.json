@@ -1,0 +1,31 @@
+{
+  "source_sha256": "0ce71e2cc687c405bbb5f0a24c8d0940eb6b1d125a2dc1b6004131ffcaffa945",
+  "panel_sha256": "4aba08d5b4a0b2739eb0567f114ba55227e3c6895b25c815ce3d7152c7a517d8",
+  "protocol_sha256": "409763df70b88a9385f5f3f1d5a9a3ccaa9ad8b617cfa920aa187a4854c1afde",
+  "scoped_first_edition": "2016-01-01",
+  "scoped_last_edition": "2025-12-30",
+  "scoped_source_rows": 213565,
+  "same_issue_duplicates_removed": 8725,
+  "scoped_unique_articles": 204840,
+  "vocabulary_articles": 1350,
+  "vocabulary_features": 80000,
+  "nominal_latest_vocabulary_day": "2017-12-31",
+  "scored_macro_articles_by_topic": {
+    "policy_eligible": 1659,
+    "policy_compared": 1659,
+    "activity_eligible": 2014,
+    "activity_compared": 2014,
+    "prices_eligible": 294,
+    "prices_compared": 247
+  },
+  "session_rows": 1727,
+  "incomplete_issue_dates": [
+    "2024-09-11"
+  ],
+  "incomplete_stock_sessions": [
+    "2024-09-12"
+  ],
+  "complete_sessions_without_scored_novelty": 255,
+  "edition_and_reference_date_checks": "passed",
+  "feature_sha256": "f78eee1ee3584fc840b0a4d20a2242131ee05fb0743138345610c8caa0c9e8de"
+}

@@ -1,0 +1,90 @@
+\chapter{预测差异的诊断与应用拓展}
+
+第5章确立了主评价期368日上的核心实证边界：两类国债信号相对无国债基准的独立增量未获统计支持，同期限纯价格信号亦无显著分化，而完整规格下期货相对现货的微弱点估计优势在CBB与HAC口径下跨零。为进一步检验假说H2与H3、揭示完整规格下期现分化的内在机理并做实专硕应用落地价值，本章依次开展条件预测能力与市场状态背景、分箱分解与$2\times 2$受控特征消融、波动状态与严格因果SRU分层，以及日内高振幅事件预测与滚动预警拓展。
+
+\section{条件预测能力与市场状态背景}
+
+\input{tables/merge_gw_seq.tex}
+
+平均损失差可能掩盖特定市场状态下的条件预测差异。表\ref{tab:merge_gw_seq}以常数、按历史股指波动缩放的开盘绝对缺口、主要官方公告指示以及滞后20日10年期收益率变动波动作为工具变量，对开盘后同期限价格的三组配对损失差执行Giacomini--White（GW）条件预测能力检验与Henzi--Ziegel序贯$e$-value检验\cite{giacomini,henziziegel}。在10日与20日HAC截断下，现货价格减期货价格的GW联合检验$p$值分别为0.863和0.857，两类价格相对基准的联合矩检验亦均未在5\%水平上拒绝原假设；Brier与对数评分的序贯最大证据值介于1.060与1.165之间，远低于对应5\%显著性的$e=20$参考阈值。这表明即便允许在任意数据依赖停时下监控回测路径，同期限纯价格信号也未显示出稳健的条件预测优势。作为探索性线索，在20日HAC截断下，期货价格相对基准的三个状态斜率联合Wald检验$p$值为0.031，提示市场波动与利率状态可能调节滞后利率信号的边际表现。
+
+\begin{figure}[htbp]
+\centering
+\input{figures/regime_heterogeneity_zh.tex}
+\caption[开盘利率四象限增量与连续四段股债背景]{主评价期开盘与利率方向四象限增量及连续四段股债走势背景（（a）左图为完整现货与完整期货相对$B_0$的四象限增量及CBB 95\%区间；（b）右图展示早期对照期至2025年末连续四段的沪深300累计涨幅与股债日相关）}
+\label{fig:regime_heterogeneity}
+\end{figure}
+
+图\ref{fig:regime_heterogeneity}从日内开盘方向与宏观政策分段两个层面补充了市场状态背景。左图（a）将368个主评价日按股指开盘方向及前一日10年期收益率变动方向划分为四个象限，完整现货与完整期货在各象限的CBB 95\%区间均广泛跨越零线，说明完整规格得分并未由单一开盘—利率象限单独驱动。右图（b）以2024年9月24日国新办金融支持经济高质量发展新闻发布会为政策节点\cite{csrc2024}，连续展示早期对照期、9·24前、9·24后至年底及2025年全年四段走势：可见9·24之后权益市场由跌转涨并进入高波动扩张，同期股债日度相关性亦发生明显体制摆动。
+
+\section{分箱分解与跨模型受控特征消融}
+
+\subsection{概率偏移、实现方向拆分与Murphy分箱分解}
+
+相对无国债基准$B_0$，加入完整现货使TabPFN-v2的开盘后平均上涨概率上移\MergeSpotDrift{}（95\%区间\MergeSpotDriftCI{}），加入完整期货的平均上移为\MergeFutDrift{}（95\%区间\MergeFutDriftCI{}），二者跨日离散度走向不同：完整现货的概率标准差由基准的0.062558降至0.054805（中段$[0.4,\,0.6]$日数由347日增至352日），完整期货则维持在0.063016。表\ref{tab:merge_outcome}按事后实现方向将368日增量拆分为197个上涨日与171个未上涨日，可见完整现货在上涨日的加权改善（$+0.000972$）不足以弥补未上涨日的损失扩大（$-0.001580$），合计净增量为$-0.000607$；完整期货在上涨日的加权改善（$+0.002105$）超过未上涨日的拖累（$-0.001250$），合计净增量为$+0.000855$。
+
+\input{tables/merge_outcome.tex}
+\input{tables/merge_calibration.tex}
+
+表\ref{tab:merge_calibration}依据式\eqref{eq:murphy}的Murphy精确分箱分解\cite{murphy}，进一步拆解了完整规格下Brier评分的内部构成。相对$B_0$，完整现货的校准误差由0.002906降至0.002324，但分辨率由0.004279降至0.003807、箱内残差由0.000705升至0.001421，整体Brier上升。相反，完整期货的分箱分辨率（0.005935）明显高于基准（0.004279）与完整现货（0.003807），分箱校准误差（0.003572）亦略高于基准，\textbf{分辨率的改善抵消了校准误差的增加，使整体Brier较低}。
+
+结合附录表\ref{tab:rev_reliability_3way}与图\ref{fig:calibration}提供的$B_0$、完整现货与完整期货三组完整逐箱校准分布，可以彻底解开第5.2节“完整期货Brier改善而AUC反降”的统计悖论：一方面，平方误差分辨率$\mathrm{RES}=\sum_j w_j(\bar y_j-\bar y)^2$对偏离样本均值$\bar y=0.535$较远的高置信极端箱赋予二次方高权重，完整期货在$[0.60,1.00]$高置信箱集中了17日（经验上涨率高达0.824，均值为0.761），且在$[0.55,0.60)$箱等位置拉大了局部频差，显著抬升了$\mathrm{RES}$；另一方面，全样本AUC衡量所有涨跌日两两配对的排序一致率，主要由样本占比高达94.0\%的中间模糊区$[0.45,0.55)$（$B_{F15}$在此区间达346日，较$B_0$的265日更为拥挤）主导，中间区的轻微概率压缩与均值上移（$+0.004531$）削弱了跨箱边界的全局配对排序。此外，严格因果的滚动Platt再校准后\cite{platt}，三组Brier损失均略有上升，且校准后含国债组相对校准基准的区间仍跨零。
+
+\subsection{协变量漂移、\texorpdfstring{$2\times 2$}{2×2}量仓交互与跨模型稳健消融}
+
+为检验假说H2关于完整规格期现差异来源的判断，本文在冻结同一1,000日滚动窗与21日更新的条件下开展两组开盘后受控消融：现货去水平（10项，去掉5项收益率水平）与期货去量仓（11项，去掉4项量仓），并在TabPFN-v2、GBDT与Logit（$C=0.01$）下同步评估（表\ref{tab:merge_ablation}与表\ref{tab:ext_direction_ablations}）。同时，表\ref{tab:rev_ch6_robust}统一补齐了上述消融发现的20日循环区块（CBB）与10日Bartlett核HAC区间复核。
+
+\input{tables/merge_ablation.tex}
+\input{tables/ext_direction_ablations.tex}
+
+首先看现货端：表\ref{tab:merge_ablation}与表\ref{tab:ext_direction_ablations}显示，去掉5项收益率水平后，TabPFN-v2、GBDT与Logit的Brier改善点估计均为正（分别为$+0.001096$、$+0.000834$和$+0.000130$），虽然三者区间均跨零，但在TabPFN-v2中现货去水平（0.247595）不仅将分箱分辨率由0.003807推升至0.005368，更使现货与完整期货的Brier差收窄至\MergeSpotNoLevelVsFut{}（区间\MergeSpotNoLevelVsFutCI{}）而重新跨零。结合第3.5节图\ref{fig:market_regime_dual}与表\ref{tab:rev_desc_stats}，这一现象背后具有清晰的金融经济学机制：\textbf{2024--2025年中国国债收益率单边下行并屡创历史新低（10年期均值由早期对照期的2.499\%大幅降至1.863\%，P5低至1.634\%），导致中债现货绝对收益率水平持续走出此前1,000日滚动训练窗的支撑值域}，引发典型的样本外协变量漂移（covariate shift）与非线性外推校准失真；而国债期货全部采用平稳对数收益率构造特征，天然免疫于利率中枢下移导致的水平漂移。
+
+其次看期货端的$2\times 2$非加性交互结构：联合对比表\ref{tab:merge_price_scores}与表\ref{tab:merge_ablation}可见，在TabPFN-v2下，相对于4项同期限纯价格基准（Brier为0.248088），\textbf{单独追加4项量仓}使Brier升至0.248673（增量$-0.000585$），\textbf{单独追加2Y短端、波动率与跨期限利差7项扩展特征}亦使Brier升至0.248777（增量$-0.000693$），\textbf{唯独将两组特征同时输入TabPFN-v2构成完整15项规格时}，Brier才显著回落至0.247229（完整期货内部量仓边际改善$+0.001548$，两规格量仓差$+0.002133$）。这种“单独加入皆微损、联合输入才改善”的$2\times 2$非加性交互效应，表明TabPFN-v2的上下文注意力机制依赖短端利率、波动率与斜率特征为成交量与持仓量变动提供市场状态锚定。
+
+在稳健性与模型间边界上，表\ref{tab:rev_ch6_robust}（汇总于第6.3.2节）与表\ref{tab:ext_direction_ablations}、图\ref{fig:ext_mech_state}（a）进一步给出了多口径校验结果：在20日循环区块（CBB）下，TabPFN-v2完整期货内部量仓改善（\RevVolInFullCbbCI{}）、量仓规格差（\RevVolSpecDiffCbbCI{}）以及经三项Bonferroni校正后的TabPFN-v2减GBDT量仓差（\RevCrossGbdtBonfCbbCI{}）仍均严格排除零；但在10日HAC正态近似口径下，完整期货量仓改善（\RevVolInFullHacCI{}）排除零，而量仓规格差（\RevVolSpecDiffHacCI{}）与TabPFN-v2减GBDT校正差（\RevCrossGbdtBonfHacCI{}）均处于零点边缘。此外，为排除主设定中Logit（$C=0.01$）与GBDT（最小叶30）超参约束过紧导致的伪差异，附录表\ref{tab:rev_hyperparam_vol}检验了放宽Logit惩罚至$C=0.1,1.0$以及放宽GBDT最小叶至10的灵敏度：结果两类传统模型在放宽约束后仍未复现TabPFN-v2的正向量仓交互（量仓规格差分别为$-0.000081$、$-0.000088$和$-0.001700$，全部跨零）。同时，所有消融规格相对无国债基准$B_0$的区间依然覆盖零。
+
+\section{波动状态分解与严格因果SRU分层}
+
+\subsection{滞后股市波动率状态分解}
+
+为检验假说H3中的波动状态互补机制，本节利用预测前严格可知的滞后20日沪深300收益波动率构造两类无前视偏差分组：一是\textbf{滚动分界}（主口径，过去241日滞后波动率的滚动中位数），二是\textbf{固定分界}（早期241日中位数0.008612）；同时补充盘前官方新闻条目是否超过1条的新闻活跃度诊断。
+
+\input{tables/ext_volatility_states.tex}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/ext_mech_state_zh.tex}
+\caption[三模型量仓规格差与滚动波动状态组间差]{三模型各自量仓规格差与滚动波动状态组间差（（a）为各模型内部扩展规格减简化规格的量仓改善差；（b）为TabPFN-v2完整期货相对$B_0$的低波组减高波组增量差，CBB 95\%区间）}
+\label{fig:ext_mech_state}
+\end{figure}
+
+表\ref{tab:ext_volatility_states}、图\ref{fig:ext_mech_state}（b）与多口径稳健表\ref{tab:rev_ch6_robust}显示，在主评价期368日上，滚动分界将样本划为低波175日与高波193日：低波组改善\ExtRollingLowVolMainFirst{}（MBB区间$[0.001003,\,0.009380]$），高波组为\ExtRollingLowVolMainOther{}，两者按日数加权精确还原主期均值$+0.000855$；低波减高波组间差高达\ExtRollingLowVolMainDiff{}，且在非循环MBB（\ExtRollingLowVolMainDiffCI{}）、循环CBB（\RevRollVolMainCbbCI{}）与10日HAC（\RevRollVolMainHacCI{}）三种推断口径下均高度稳健地排除零（固定分界同样稳健）。从金融市场机制看，2024年“9·24”之后的高波动期主要由宏观政策预期脉冲与场外增量资金情绪驱动，国债日度利率信号易产生反向误判；而在低波动平缓市中，利率曲线对贴现率与基本面的锚定作用相对清晰。然而，同一滚动分界在早期对照期241日（低波127日、高波114日）中，组间差仅为\ExtRollingLowVolEarlyDiff{}（区间跨零），按盘前官方新闻条目分组的组间差亦跨零，说明波动状态异质性目前仅具样本内分解价值，尚不足以支撑跨期实盘状态切换规则。
+
+\subsection{严格因果SRU分组与多口径复核汇总}
+
+为彻底消除全样本中位数阈值可能带来的前视偏差，表\ref{tab:rev_sru_causal}严格沿用与表\ref{tab:ext_volatility_states}一致的过去241日滞后短端利率不确定性（SRU）滚动中位数，将主评价期368日无前视地划分为低SRU（\RevSruLowN{}日）与高SRU（\RevSruHighN{}日）两组（注：因2024--2025年短端利率波动中枢低于早期2023--2024年，滚动判定下主评价期多数日期归入低SRU组）。结果显示，同期限现货与期货在低SRU组均值仍为正（$+0.000124$与$+0.000723$）、高SRU组均为负（$-0.001734$与$-0.001544$），方向与第6.1节GW斜率线索吻合，但CBB与HAC口径下的高减低组间差（\RevSruPriceSpotCbbCI{}与\RevSruPriceFutCbbCI{}）均跨越零点。此外，既有的VAR(1)正交结构冲击分解在Logit（$C=0.01$）独立口径下虽略微收窄概率漂移，但仍未超越无国债基准（详情归档于附录表\ref{tab:merge_structural}）。表\ref{tab:rev_ch6_robust}集中汇总了第6章全部核心消融与波动状态结论在MBB、CBB与HAC三种口径下的区间复核，清晰标定了各项发现的推断稳健边界。
+
+\input{tables/rev_sru_causal.tex}
+\input{tables/rev_ch6_robust.tex}
+
+\section{高振幅事件预测与滚动预警拓展}
+
+前述各节聚焦于沪深300日内涨跌方向，整体评分差异处于千分之一量级。在金融机构日内风控与保证金管理实务中，提前识别极端日内波动（高振幅事件）通常比猜测涨跌方向更具落地价值。为在完全同一防泄露框架下检验国债信息对风险预警的边际价值，本节将预测目标拓展为\textbf{日内高振幅事件}：在每次按21日更新模型时，以此前1,000个训练日的日内振幅$(H-L)/O$第75百分位数作为当批严格事前阈值，当日超过阈值记为1。主评价期368日共出现\ExtRangeEventDays{}个高振幅日（发生率\ExtRangeEventRate{}，早期对照期为27个），训练窗历史频率基准的Brier损失为\ExtRangeHistBrier{}。
+
+\input{tables/ext_high_range.tex}
+
+表\ref{tab:ext_high_range}汇总了TabPFN-v2、GBDT与Logit在完整特征规格下预测高振幅事件的评分与配对比较，呈现两项重要发现：第一，\textbf{高振幅事件具有极强的样本外可预测性，且简约Logit表现最优}。仅凭无国债基准$B_0$，三类模型的Brier损失即由频率基准的\ExtRangeHistBrier{}大幅降至0.1381--0.1443，AUC达到0.7323--0.7427；其中\textbf{强惩罚Logit基准$B_0$的Brier损失低至0.138148，明显优于非线性TabPFN-v2（0.141108）与GBDT（0.144300）}，凸显了波动率持续性与开盘跳空在尾部振幅预测中的高线性主导特征。第二，\textbf{在已有基准$B_0$之上加入完整国债信息后，三类模型均未获统计确认的进一步改善}，完整期货增量接近零，完整现货在三模型上点估计反而为负。
+
+为进一步定位究竟是$B_0$中哪一组特征贡献了0.73以上的区分能力，表\ref{tab:rev_high_range_b0_ablation}对表现最优的Logit基准$B_0$开展严格受控的三组特征消融。结果显示：仅使用14维股票历史与日历特征即可取得\RevBzeroStockAuc{}的AUC（Brier为0.142493）；在其上仅追加4维开盘缺口与波动交互特征（共18维），Brier损失大幅降至0.135863、AUC升至\RevBzeroStockOpenAuc{}，相对纯股票基准的增量达$+0.006629$，在CBB（$[0.000847,\,0.011215]$）与HAC（$[0.001261,\,0.011997]$）口径下均高度显著排除零；相反，若在纯股票上叠加34维官方宏观新闻，Brier反而升至0.144373、AUC降至\RevBzeroStockNewsAuc{}。这一消融结果给出了极具实务指导意义的结论：\textbf{日内高振幅识别的核心驱动力源自股指自身滞后波动率聚集与当日开盘跳空状态}。
+
+\input{tables/rev_high_range_b0_ablation.tex}
+\input{tables/rev_high_range_alerts.tex}
+
+表\ref{tab:rev_high_range_alerts}与图\ref{fig:high_range_roc}进一步并列比较了TabPFN-v2与Logit在10\%（主目标）与20\%目标覆盖率下的实时滚动分位数预警表现（每21日以过去241个样本外预测概率更新阈值）。在10\%目标覆盖率下，Logit无国债基准$B_0$预警\RevLogitAlertTenDays{}日（覆盖率\RevLogitAlertTenCov{}），命中\RevLogitAlertTenHits{}个高振幅日，精确率达\RevLogitAlertTenPrec{}、捕捉率达\RevLogitAlertTenCap{}（优于TabPFN-v2 $B_0$的32.9\%捕捉率）；含国债版本在CBB口径下的捕捉率差均跨越零线。若据此构建严格因果的日内风控降仓覆盖规则——在10\%滚动预警触发日将日内权益敞口降至50\%、常规日保持100\%——相较于静态满仓策略（年化日内波动率\RevOverlayBaseVol{}\%、5\%左尾CVaR为\RevOverlayBaseCvar{}基点），Logit $B_0$预警规则可将年化波动率压降至\RevOverlayLogitVol{}\%、将5\%左尾CVaR大幅收窄至\RevOverlayLogitCvar{}基点（尾部平均亏损降低约52.5基点，降幅21.8\%；TabPFN-v2 $B_0$规则波动率与CVaR分别改善至\RevOverlayTabVol{}\%与\RevOverlayTabCvar{}基点）。这一实证表明，以精简内生波动与开盘特征为核心的无国债基准已能直接服务于实务日内风险控制，而盲目叠加滞后日频国债特征并不能稳健提升预警效能。既有按方向概率阈值筛日并比较条件波动的复核一并归档于附录表\ref{tab:merge_risk}。
+
+\begin{figure}[htbp]
+\centering
+\input{figures/high_range_alerts_roc_zh.tex}
+\caption[高振幅事件滚动预警概率序列与样本外ROC曲线]{主评价期高振幅事件滚动预警与ROC比较（（a）左图为Logit基准$B_0$高振幅预测概率与10\%滚动阈值；（b）右图为Logit与TabPFN-v2样本外ROC曲线）}
+\label{fig:high_range_roc}
+\end{figure}

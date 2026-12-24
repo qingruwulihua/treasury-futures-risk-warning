@@ -1,0 +1,29 @@
+% Generated from the archived result files.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{完整规格相对无国债基准的跨模型增量}
+\label{tab:merge_full_by_model}
+\begin{threeparttable}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+模型 & 时点 & 加现货 & 加期货 \\
+\midrule
+TabPFN-v2 & 盘前 & \shortstack{\(-0.000220\)\\ \([-0.002677,\,0.001976]\)} & \shortstack{\(-0.000297\)\\ \([-0.002213,\,0.002335]\)} \\
+ & 开盘后 & \shortstack{\(-0.000607\)\\ \([-0.002867,\,0.001270]\)} & \shortstack{\(+0.000855\)\\ \([-0.001200,\,0.003738]\)} \\
+\addlinespace[2pt]
+Logit & 盘前 & \shortstack{\(-0.001535\)\\ \([-0.004041,\,0.001658]\)} & \shortstack{\(-0.001446\)\\ \([-0.003206,\,0.001336]\)} \\
+ & 开盘后 & \shortstack{\(-0.001719\)\\ \([-0.004154,\,0.001422]\)} & \shortstack{\(-0.001675\)\\ \([-0.003492,\,0.001188]\)} \\
+\addlinespace[2pt]
+GBDT & 盘前 & \shortstack{\(-0.003507\)\\ \([-0.009773,\,0.002606]\)} & \shortstack{\(-0.002808\)\\ \([-0.010219,\,0.004336]\)} \\
+ & 开盘后 & \shortstack{\(-0.005610\)\\ \([-0.012249,\,-0.000196]\)} & \shortstack{\(-0.006722\)\\ \([-0.013911,\,0.000621]\)} \\
+\addlinespace[2pt]
+等权组合 & 盘前 & \shortstack{\(-0.001129\)\\ \([-0.003893,\,0.001414]\)} & \shortstack{\(-0.000817\)\\ \([-0.003435,\,0.002317]\)} \\
+ & 开盘后 & \shortstack{\(-0.002023\)\\ \([-0.004495,\,0.000095]\)} & \shortstack{\(-0.001746\)\\ \([-0.004167,\,0.001376]\)} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[para,flushleft]
+\footnotesize\item[] 注\quad 368个共同主评价日。增量为对照组减扩展组的逐日Brier损失均值。区间采用20日移动区块成对重抽5,000次。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

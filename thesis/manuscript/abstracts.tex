@@ -1,0 +1,31 @@
+\clearpage
+\chapter*{中文摘要}
+\phantomsection\addcontentsline{toc}{chapter}{中文摘要}
+\begin{center}
+{\heiti\zihao{3}\TitleCN}
+\end{center}
+
+股票市场日内走势同时受宏观政策沟通与跨市场利率信号影响。中债国债收益率曲线与国债期货日行情是最常用的两类利率表示，但二者在定价机制、期限覆盖、日历同步性与信息截止时点上存在显著差异。本文在严格遵循北京时间09:00盘前新闻截点、跨市场交易日历对齐、1,000日滚动窗及21日更新规则的框架下，以沪深300指数当日开盘至收盘涨跌方向为预测目标，固定股票历史与三层官方宏观新闻（盘前基准$A_0$，纳入当日开盘状态为开盘后基准$B_0$），对Logit、GBDT、表格基础模型TabPFN-v2及等权组合生成2023年7月至2025年12月共609日样本外预测，以2023年7月至2024年6月（241日）作早期对照与滚动风控初始化窗口、2024年7月至2025年12月（368日）作主评价期，并综合20日循环区块自助法（CBB，5,000次）、移动区块自助法（MBB）及10日Bartlett核HAC区间进行配对推断。
+
+主评价期开盘后TabPFN-v2的核心检验呈现三层清晰边界：第一，相对无国债基准$B_0$，无论15维完整现货（Brier增量\MergeFullSpot{}，CBB区间跨零）还是15维完整期货（\MergeFullFut{}，区间跨零），亦或同期限纯价格规格，均未检出稳健的独立方向增量，最小可检测效应（MDE）测算表明368日样本足以排除较大幅度增益。第二，在预先锁定的唯一首要对照（对齐5Y与10Y期限、1日与5日变化的同期限价格）中，现货减期货损失差为\MergePrimary{}（95\%区间\MergePrimaryCI{}），两类价格信号尚难区分；放开至15维完整规格后，期货点估计占优（\MergeFullDirect{}），但该差值高度集中于首尾各20日（贡献64.7\%），在消除边缘降权偏差的CBB（\ExtInfFullCbbCI{}）与HAC（\ExtInfFullHacCI{}）口径下及早期对照期（\MergeEarlyFullDirect{}）均跨零。第三，盘前与开盘后增量差均接近零。
+
+进一步机制诊断与实务拓展表明：首先，2024--2025年中国国债收益率中枢下行至历史新低（10Y均值由2.499\%降至1.863\%），使非平稳现货收益率水平在滚动窗内产生协变量漂移，剔除5项水平特征后三模型Brier点估计均现改善，现货与期货差距缩至跨零。其次，期货4项量仓仅在叠加2Y短端、波动率与跨期限差时于TabPFN-v2中产生显著交互增益（规格差\MergeVolSpecDiff{}，CBB仍排除零、HAC边缘跨零），而GBDT与Logit（含放宽超参复核）均未复现该交互。再次，完整期货在主评价期呈现低波改善、高波走弱的显著分化（CBB区间\RevRollVolMainCbbCI{}），但未能跨期复现。最后，将框架拓展至日内高振幅预警（发生率22.3\%）时，依托股票自身滞后波动与开盘缺口的精简Logit基准$B_0$即取得0.7323的AUC（仅股票+开盘可达0.7466），在10\%目标覆盖率下精确率达70.7\%、将模拟降仓策略5\%左尾CVaR改善约52.5基点，而叠加国债特征未带来统计确认的预警增量。本文为金融机构开展跨市场弱因子准入治理与日内风险预警提供了严谨的实证基准。
+
+\vspace{8pt}
+\noindent\textbf{关键词：}\quad 国债现货；国债期货；宏观新闻；概率预测；Brier评分
+
+\clearpage
+\chapter*{Abstract}
+\phantomsection\addcontentsline{toc}{chapter}{Abstract}
+\begin{center}
+{\bfseries\Large\TitleEN}
+\end{center}
+
+Intraday equity movements respond jointly to macroeconomic communication and cross-market interest rate signals. Although ChinaBond yield curves and Treasury futures records are standard rate representations, they differ in pricing mechanisms, maturity coverage, trading calendars, and cutoff timing. Using a unified trading calendar, a 1,000-day rolling window, and 21-day refits, this study tests whether lagged Treasury spot and futures signals improve out-of-sample probabilistic forecasts of the CSI 300 open-to-close direction conditional on equity history and official macroeconomic news released before 09:00 Beijing time (pre-opening baseline $A_0$). The post-opening baseline ($B_0$) further incorporates the observed opening gap and its transformations. Across Logit, GBDT, TabPFN-v2, and their equal-weight ensemble, this study generates 609 out-of-sample forecasts from July 2023 to December 2025, using July 2023--June 2024 (241 days) as the early benchmark and initialization history for rolling risk thresholds and July 2024--December 2025 (368 days) as the primary evaluation period. Statistical inference combines 20-day circular-block bootstraps (CBB, 5,000 draws), moving-block bootstraps (MBB), and 10-day Bartlett HAC intervals.
+
+Post-opening TabPFN-v2 results over the 368-day primary period establish three empirical boundaries. First, incremental predictive gains relative to $B_0$ remain statistically unsupported for both full spot (\MergeFullSpot{}) and full futures (\MergeFullFut{}), as well as matched-maturity price specifications; minimum detectable effect calculations confirm that the sample rules out substantial incremental gains. Second, in the pre-specified primary comparison matching 1-day and 5-day price changes across 5-year and 10-year maturities, the spot-minus-futures Brier loss difference is \MergePrimary{} (95\% interval \MergePrimaryCI{}), leaving pure price signals indistinguishable. Under full 15-feature specifications, the spot-minus-futures Brier difference is \MergeFullDirect{}; however, 64.7\% of this cumulative difference concentrates in the first and last 20 days, and the circular-block (\ExtInfFullCbbCI{}) and HAC (\ExtInfFullHacCI{}) intervals, as well as the early 241-day estimate (\MergeEarlyFullDirect{}), all span zero. Third, differences between pre- and post-opening increments for matched spot and futures prices both span zero.
+
+Diagnostic ablations and risk-management extensions clarify the underlying mechanisms. Removing five spot yield levels produces positive point improvements across all three models, reflecting covariate shift as 10-year ChinaBond yields fell to record lows during 2024--2025. For futures, the four volume and open-interest variables improve TabPFN-v2 only jointly with short-end, volatility, and slope features (specification difference \MergeVolSpecDiff{}, excluding zero under CBB and borderline under HAC), a non-additive interaction absent in GBDT and Logit even under relaxed hyperparameters. Volatility-regime splits reveal low-volatility gains and high-volatility losses for full futures during the primary window (CBB \RevRollVolMainCbbCI{}), though this heterogeneity does not replicate in the early window. Extending the framework to intraday high-range risk alerts (22.3\% event rate), parsimonious Logit $B_0$—driven primarily by lagged equity volatility and opening gaps (AUC 0.7466 without news)—achieves an AUC of 0.7323 and 70.7\% precision at 10\% target coverage, cutting simulated portfolio 5\% CVaR by 52.5 basis points, whereas adding lagged Treasury signals delivers no confirmed improvement.
+
+\vspace{8pt}
+\noindent\textbf{Keywords:}\quad Treasury spot yields; Treasury futures; macroeconomic news; probabilistic forecasting; Brier score

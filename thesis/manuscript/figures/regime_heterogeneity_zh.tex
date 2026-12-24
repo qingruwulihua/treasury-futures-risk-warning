@@ -1,0 +1,82 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize]
+  \definecolor{tNavy}{HTML}{185d7b}
+  \definecolor{tOchre}{HTML}{9d4b2d}
+  \definecolor{tTeal}{HTML}{346e64}
+  \definecolor{tSlate}{HTML}{4c5e69}
+  \definecolor{tGrid}{HTML}{d7e0e4}
+  \begin{scope}[xshift=0cm]
+    \node[above, font=\footnotesize\bfseries] at (2.6,4.45) {（a）开盘与利率方向四组增量（$\times 10^{-3}$）};
+    \foreach \val in {-8,-4,0,4,8} {
+      \pgfmathsetmacro{\xpos}{(\val+8.0)/16.0*5.2}
+      \draw[tGrid, thin] (\xpos,0) -- (\xpos,4.15);
+      \node[below, font=\scriptsize, text=tSlate] at (\xpos,-0.08) {$\val$};
+    }
+    \draw[tSlate, thick, dashed] (2.600,0) -- (2.600,4.15);
+    \draw[tSlate, semithick] (0,0) -- (5.2,0);
+    \node[left, font=\scriptsize] at (-0.08,3.60) {开盘不低、利率下行（70日）};
+    \draw[tOchre, line width=1.0pt] (0.462,3.72) -- (4.294,3.72);
+    \draw[tOchre, line width=0.8pt] (0.462,3.66) -- (0.462,3.78);
+    \draw[tOchre, line width=0.8pt] (4.294,3.66) -- (4.294,3.78);
+    \fill[tOchre] (2.349,3.72) circle (2.0pt);
+    \draw[tNavy, line width=1.0pt] (0.032,3.48) -- (4.354,3.48);
+    \draw[tNavy, line width=0.8pt] (0.032,3.42) -- (0.032,3.54);
+    \draw[tNavy, line width=0.8pt] (4.354,3.42) -- (4.354,3.54);
+    \fill[tNavy] (1.956,3.48) ++(-0.06,-0.06) rectangle ++(0.12,0.12);
+    \node[left, font=\scriptsize] at (-0.08,2.62) {开盘不低、利率不降（91日）};
+    \draw[tOchre, line width=1.0pt] (0.315,2.74) -- (4.206,2.74);
+    \draw[tOchre, line width=0.8pt] (0.315,2.68) -- (0.315,2.80);
+    \draw[tOchre, line width=0.8pt] (4.206,2.68) -- (4.206,2.80);
+    \fill[tOchre] (2.168,2.74) circle (2.0pt);
+    \draw[tNavy, line width=1.0pt] (1.323,2.50) -- (5.168,2.50);
+    \draw[tNavy, line width=0.8pt] (1.323,2.44) -- (1.323,2.56);
+    \draw[tNavy, line width=0.8pt] (5.168,2.44) -- (5.168,2.56);
+    \fill[tNavy] (3.266,2.50) ++(-0.06,-0.06) rectangle ++(0.12,0.12);
+    \node[left, font=\scriptsize] at (-0.08,1.64) {开盘下跳、利率下行（118日）};
+    \draw[tOchre, line width=1.0pt] (1.413,1.76) -- (3.485,1.76);
+    \draw[tOchre, line width=0.8pt] (1.413,1.70) -- (1.413,1.82);
+    \draw[tOchre, line width=0.8pt] (3.485,1.70) -- (3.485,1.82);
+    \fill[tOchre] (2.474,1.76) circle (2.0pt);
+    \draw[tNavy, line width=1.0pt] (0.948,1.52) -- (3.711,1.52);
+    \draw[tNavy, line width=0.8pt] (0.948,1.46) -- (0.948,1.58);
+    \draw[tNavy, line width=0.8pt] (3.711,1.46) -- (3.711,1.58);
+    \fill[tNavy] (2.316,1.52) ++(-0.06,-0.06) rectangle ++(0.12,0.12);
+    \node[left, font=\scriptsize] at (-0.08,0.66) {开盘下跳、利率不降（89日）};
+    \draw[tOchre, line width=1.0pt] (1.232,0.78) -- (3.780,0.78);
+    \draw[tOchre, line width=0.8pt] (1.232,0.72) -- (1.232,0.84);
+    \draw[tOchre, line width=0.8pt] (3.780,0.72) -- (3.780,0.84);
+    \fill[tOchre] (2.591,0.78) circle (2.0pt);
+    \draw[tNavy, line width=1.0pt] (2.264,0.54) -- (5.168,0.54);
+    \draw[tNavy, line width=0.8pt] (2.264,0.48) -- (2.264,0.60);
+    \draw[tNavy, line width=0.8pt] (5.168,0.48) -- (5.168,0.60);
+    \fill[tNavy] (3.949,0.54) ++(-0.06,-0.06) rectangle ++(0.12,0.12);
+    \node[below, font=\scriptsize, text=tSlate] at (2.6,-0.52) {圆点为完整现货，方块为完整期货（CBB 95\%区间）};
+  \end{scope}
+  \begin{scope}[xshift=7.0cm]
+    \node[above, font=\footnotesize\bfseries] at (2.9,4.45) {（b）连续四段股指涨幅（\%）与股债日相关};
+    \draw[tGrid, thin] (0,0.0) -- (5.8,0.0); \node[left, font=\scriptsize, text=tSlate] at (-0.06,0.0) {$-30$};
+    \draw[tGrid, thin] (0,1.05) -- (5.8,1.05); \node[left, font=\scriptsize, text=tSlate] at (-0.06,1.05) {$-15$};
+    \draw[tSlate, semithick] (0,2.1) -- (5.8,2.1); \node[left, font=\scriptsize, text=tSlate] at (-0.06,2.1) {$0$};
+    \draw[tGrid, thin] (0,3.15) -- (5.8,3.15); \node[left, font=\scriptsize, text=tSlate] at (-0.06,3.15) {$+15$};
+    \draw[tGrid, thin] (0,4.2) -- (5.8,4.2); \node[left, font=\scriptsize, text=tSlate] at (-0.06,4.2) {$+30$};
+    \draw[tSlate, semithick] (0,0) -- (0,4.2);
+    \fill[tOchre] (0.35,1.406) rectangle (0.95,2.100);
+    \node[below, font=\tiny, text=tOchre] at (0.65,1.386) {-9.9\%};
+    \node[above, font=\tiny, text=tNavy] at (0.65,2.15) {$r=-0.06$};
+    \node[below, font=\scriptsize] at (0.65,-0.12) {早期对照};
+    \fill[tOchre] (1.78,1.597) rectangle (2.38,2.100);
+    \node[below, font=\tiny, text=tOchre] at (2.08,1.577) {-7.2\%};
+    \node[above, font=\tiny, text=tNavy] at (2.08,2.15) {$r=0.02$};
+    \node[below, font=\scriptsize] at (2.08,-0.12) {24.9.24前};
+    \fill[tTeal] (3.21,2.100) rectangle (3.81,3.673);
+    \node[above, font=\tiny, text=tTeal] at (3.51,3.693) {+22.5\%};
+    \node[below, font=\tiny, text=tNavy] at (3.51,2.04) {$r=-0.01$};
+    \node[below, font=\scriptsize] at (3.51,-0.12) {24.9.24起};
+    \fill[tTeal] (4.64,2.100) rectangle (5.24,3.336);
+    \node[above, font=\tiny, text=tTeal] at (4.94,3.356) {+17.7\%};
+    \node[below, font=\tiny, text=tNavy] at (4.94,2.04) {$r=0.21$};
+    \node[below, font=\scriptsize] at (4.94,-0.12) {2025全年};
+    \node[below, font=\scriptsize, text=tSlate] at (2.9,-0.52) {柱高为沪深300累计涨幅，$r$ 为同期股债日变动相关};
+  \end{scope}
+\end{tikzpicture}%
+}

@@ -1,0 +1,68 @@
+{
+  "leaves": {
+    "release_pmi_count": {
+      "n": 29,
+      "below30": 0,
+      "below10": 0,
+      "below5": 0
+    },
+    "release_gdp_count": {
+      "n": 29,
+      "below30": 29,
+      "below10": 0,
+      "below5": 0
+    },
+    "release_cpi_count": {
+      "n": 29,
+      "below30": 0,
+      "below10": 0,
+      "below5": 0
+    },
+    "release_ppi_count": {
+      "n": 29,
+      "below30": 0,
+      "below10": 0,
+      "below5": 0
+    },
+    "repo7_present": {
+      "n": 29,
+      "below30": 0,
+      "below10": 0,
+      "below5": 0
+    },
+    "exec_report": {
+      "n": 29,
+      "below30": 29,
+      "below10": 0,
+      "below5": 0
+    },
+    "committee": {
+      "n": 29,
+      "below30": 29,
+      "below10": 0,
+      "below5": 0
+    }
+  },
+  "centering": {
+    "release_pmi_value": {
+      "raw_correlation_median": 0.9997237110536117,
+      "centered_correlation_abs_max": 8.182964975748607e-15
+    },
+    "release_gdp_value": {
+      "raw_correlation_median": 0.8337770426038899,
+      "centered_correlation_abs_max": 5.130381324969724e-16
+    },
+    "release_cpi_value": {
+      "raw_correlation_median": 0.6757852269374411,
+      "centered_correlation_abs_max": 2.400744984807091e-16
+    },
+    "release_ppi_value": {
+      "raw_correlation_median": 0.2927967625541003,
+      "centered_correlation_abs_max": 1.0917526245236051e-16
+    },
+    "omo_repo7_rate": {
+      "raw_correlation_median": 0.9448319908262526,
+      "centered_correlation_abs_max": 1.8019107565752574e-15
+    }
+  }
+}

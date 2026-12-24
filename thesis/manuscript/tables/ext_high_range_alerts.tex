@@ -1,0 +1,24 @@
+% Generated from the archived result files.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{不同目标覆盖率下的高振幅事件预警}
+\label{tab:ext_high_range_alerts}
+\begin{threeparttable}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+目标 & 输入 & 预警日 & 实际覆盖 & 命中日 & 捕捉率 & 与基准重叠 & 捕捉率差 & 95\%区间 \\
+\midrule
+10\% & 无国债 & 38 & 10.3\% & 27 & 32.9\% & -- & -- & -- \\
+10\% & 完整现货 & 48 & 13.0\% & 34 & 41.5\% & 35 & \(+8.5\) & \([-6.4,\,22.5]\) \\
+10\% & 完整期货 & 37 & 10.1\% & 26 & 31.7\% & 34 & \(-1.2\) & \([-7.2,\,7.2]\) \\
+20\% & 无国债 & 66 & 17.9\% & 44 & 53.7\% & -- & -- & -- \\
+20\% & 完整现货 & 67 & 18.2\% & 43 & 52.4\% & 59 & \(-1.2\) & \([-6.9,\,6.7]\) \\
+20\% & 完整期货 & 65 & 17.7\% & 44 & 53.7\% & 63 & \(+0.0\) & \([-2.4,\,4.1]\) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[para,flushleft]
+\footnotesize\item[] 注\quad TabPFN-v2。捕捉率差为含国债模型减无国债模型，单位为百分点。以过去241个已归档概率估计阈值，沿日历做20日配对区块重抽。若在事后等预算排序诊断中统一取368日内得分最高的37日，无国债、完整现货与完整期货分别命中26、24与26日（非实时规则）。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

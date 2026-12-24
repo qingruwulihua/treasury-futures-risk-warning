@@ -1,0 +1,64 @@
+\begin{tikzpicture}[font=\footnotesize]
+  \definecolor{tNavy}{HTML}{185d7b}
+  \definecolor{tOchre}{HTML}{9d4b2d}
+  \definecolor{tTeal}{HTML}{346e64}
+  \definecolor{tSlate}{HTML}{4c5e69}
+  \definecolor{tGrid}{HTML}{d7e0e4}
+
+  % Panel (a): Probability tier distribution (Table 6.9)
+  \begin{scope}[xshift=0cm]
+    \node[above, font=\footnotesize\bfseries] at (2.8,4.45) {（a）预测概率三层交易日分布（共368日）};
+    \foreach \v in {0, 100, 200, 300}{
+      \pgfmathsetmacro{\yy}{\v/350*4.1}
+      \draw[tGrid, thin] (0,\yy) -- (5.6,\yy);
+      \node[left, font=\scriptsize, text=tSlate] at (-0.08,\yy) {\v};
+    }
+    \draw[tSlate, semithick] (0,0) -- (0,4.2);
+    \draw[tSlate, semithick] (0,0) -- (5.6,0);
+
+    \fill[tNavy] (0.55,0) rectangle (0.97,0.738);
+    \fill[tOchre] (1.03,0) rectangle (1.45,0.199);
+    \node[above, font=\tiny, text=tNavy] at (0.76,0.74) {63};
+    \node[above, font=\tiny, text=tOchre] at (1.24,0.20) {17};
+    \node[below, font=\scriptsize] at (1.00,-0.08) {$<0.45$};
+
+    \fill[tNavy] (2.35,0) rectangle (2.77,3.104);
+    \fill[tOchre] (2.83,0) rectangle (3.25,3.842);
+    \node[above, font=\tiny, text=tNavy] at (2.56,3.11) {265};
+    \node[above, font=\tiny, text=tOchre] at (3.04,3.85) {328};
+    \node[below, font=\scriptsize] at (2.80,-0.08) {$0.45$--$0.55$};
+
+    \fill[tNavy] (4.15,0) rectangle (4.57,0.469);
+    \fill[tOchre] (4.63,0) rectangle (5.05,0.269);
+    \node[above, font=\tiny, text=tNavy] at (4.36,0.47) {40};
+    \node[above, font=\tiny, text=tOchre] at (4.84,0.27) {23};
+    \node[below, font=\scriptsize] at (4.60,-0.08) {$>0.55$};
+
+    \fill[tNavy] (0.9,-0.80) rectangle (1.22,-0.60); \node[right, font=\scriptsize] at (1.28,-0.70) {$B0$（不含国债）};
+    \fill[tOchre] (3.1,-0.80) rectangle (3.42,-0.60); \node[right, font=\scriptsize] at (3.48,-0.70) {$B1$（含国债）};
+  \end{scope}
+
+  % Panel (b): Conditional risk-return on active days p_d > 0.55 (Table 6.10)
+  \begin{scope}[xshift=7.0cm]
+    \node[above, font=\footnotesize\bfseries] at (3.1,4.45) {（b）高置信触发日（$p_d>0.55$）条件风控对比};
+    \draw[tSlate, semithick] (0,0) -- (0,4.2);
+
+    \node[above right, font=\scriptsize\bfseries, text=tSlate] at (0.05,3.78) {触发日胜率（\%）};
+    \fill[tNavy] (0,3.46) rectangle (3.25,3.70); \node[right, font=\tiny, text=tNavy] at (3.28,3.58) {62.5\%（$B0$）};
+    \fill[tTeal] (0,3.16) rectangle (3.62,3.40); \node[right, font=\tiny, text=tTeal] at (3.65,3.28) {69.6\%（$B1$）};
+
+    \node[above right, font=\scriptsize\bfseries, text=tSlate] at (0.05,2.62) {触发日均收益（基点）};
+    \fill[tNavy] (0,2.30) rectangle (2.86,2.54); \node[right, font=\tiny, text=tNavy] at (2.89,2.42) {$+7.62$ bp};
+    \fill[tTeal] (0,2.00) rectangle (3.40,2.24); \node[right, font=\tiny, text=tTeal] at (3.43,2.12) {$+9.06$ bp};
+
+    \node[above right, font=\scriptsize\bfseries, text=tSlate] at (0.05,1.46) {触发日收益波动（基点，越低越稳）};
+    \fill[tOchre] (0,1.14) rectangle (3.99,1.38); \node[right, font=\tiny, text=tOchre] at (4.02,1.26) {166.3 bp（$B0$）};
+    \fill[tTeal] (0,0.84) rectangle (2.26,1.08); \node[right, font=\tiny, text=tTeal] at (2.29,0.96) {94.2 bp（$B1$）};
+
+    \node[above right, font=\scriptsize\bfseries, text=tSlate] at (0.05,0.34) {最差单日跌幅（基点，越小越安全）};
+    \fill[tOchre] (0,0.02) rectangle (4.19,0.26); \node[right, font=\tiny, text=tOchre] at (4.22,0.14) {$-524.1$ bp};
+    \fill[tTeal] (0,-0.28) rectangle (2.30,-0.04); \node[right, font=\tiny, text=tTeal] at (2.33,-0.16) {$-287.5$ bp};
+
+    \node[below, font=\scriptsize, text=tSlate] at (3.1,-0.58) {注：$B1$ 触发23日、$B0$ 触发40日，均含显著小样本波动};
+  \end{scope}
+\end{tikzpicture}

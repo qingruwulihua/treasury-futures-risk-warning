@@ -1,0 +1,32 @@
+% Vector TikZ redraw of news_timeline.png
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, >=stealth]
+  \definecolor{tPrimary}{HTML}{00527e}
+  \definecolor{tAccent}{HTML}{9d4b2d}
+  \definecolor{tSlate}{HTML}{4a5560}
+  % Top timeline: Early-morning announcement roll-forward
+  \node[anchor=west, font=\small\bfseries, text=tPrimary] at (0, 3.85) {早盘公告顺延};
+  \draw[tSlate, line width=1.1pt] (0, 2.75) -- (11.6, 2.75);
+  \foreach \x/\lbl in {0.4/6月12日 09:00, 5.1/6月13日 09:00, 11.1/6月14日 09:00} {
+    \draw[tSlate, line width=1.0pt] (\x, 2.58) -- (\x, 2.92);
+    \node[below, font=\scriptsize] at (\x, 2.52) {\lbl};
+  }
+  \node[below, font=\scriptsize\bfseries, text=tPrimary] at (11.1, 2.02) {归入6月14日};
+  \fill[tAccent] (6.55, 2.75) circle (3.2pt);
+  \node[above, align=center, font=\scriptsize] at (6.55, 2.96) {6月13日 09:20:30\\7天期逆回购公告};
+  \draw[->, tPrimary, line width=1.2pt] (6.72, 2.86) -- (10.92, 2.86);
+
+  % Bottom timeline: Non-trading day announcement
+  \node[anchor=west, font=\small\bfseries, text=tPrimary] at (0, 1.30) {休市期间公告};
+  \draw[tSlate, line width=1.1pt] (0, 0.20) -- (11.6, 0.20);
+  \foreach \x/\lbl in {0.4/11月29日 09:00, 5.1/11月30日（周六）, 11.1/12月2日 09:00} {
+    \draw[tSlate, line width=1.0pt] (\x, 0.03) -- (\x, 0.37);
+    \node[below, font=\scriptsize] at (\x, -0.03) {\lbl};
+  }
+  \node[below, font=\scriptsize\bfseries, text=tPrimary] at (11.1, -0.53) {归入12月2日};
+  \fill[tAccent] (5.1, 0.20) circle (3.2pt);
+  \node[above, align=center, font=\scriptsize] at (5.1, 0.41) {11月30日 09:00\\制造业PMI发布};
+  \draw[->, tPrimary, line width=1.2pt] (5.28, 0.31) -- (10.92, 0.31);
+  \path (0,-0.92);
+\end{tikzpicture}%
+}

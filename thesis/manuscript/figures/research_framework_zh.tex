@@ -1,0 +1,53 @@
+\begin{tikzpicture}[font=\footnotesize, >=stealth]
+  \definecolor{tNavy}{HTML}{185d7b}
+  \definecolor{tOchre}{HTML}{9d4b2d}
+  \definecolor{tTeal}{HTML}{346e64}
+  \definecolor{tSlate}{HTML}{4c5e69}
+  \definecolor{tLight}{HTML}{e7f1f3}
+  \definecolor{tCash}{HTML}{f4ede3}
+  \definecolor{tGrid}{HTML}{cbd6dc}
+
+  % Timeline backbone
+  \draw[tSlate, line width=1.1pt, ->] (0,0) -- (14.2,0);
+
+  % Nodes along timeline
+  \foreach \x/\t/\sub in {
+    1.1/{$d-1$ 17:30}/{中债日终曲线},
+    4.0/{$d$ 09:00}/{盘前新闻截点},
+    7.2/{$d$ 09:25}/{集合竞价开盘},
+    10.4/{$d$ 09:30}/{连续竞价开始},
+    13.2/{$d$ 15:00}/{收盘核验标签}
+  }{
+    \fill[tNavy] (\x,0) circle (2.8pt);
+    \node[below, font=\scriptsize\bfseries, text=tNavy] at (\x,-0.16) {\t};
+    \node[below, font=\scriptsize, text=tSlate] at (\x,-0.50) {\sub};
+  }
+
+  % Top input boxes
+  \node[draw=tGrid, fill=tCash, rounded corners=3pt, align=center, text width=2.8cm, inner sep=4pt, font=\scriptsize] (bond) at (1.5,1.75)
+    {\textbf{严格滞后国债曲线}\\$\mathcal{B}_d$（1/3/5/7/10年\\水平与1、5期差分）};
+  \node[draw=tGrid, fill=tLight, rounded corners=3pt, align=center, text width=3.3cm, inner sep=4pt, font=\scriptsize] (news) at (5.0,1.75)
+    {\textbf{官方盘前新闻批次}\\$\mathcal{N}_d^{(k)}$（统计局首发\\与央行公告，左闭右开）};
+  \node[draw=tGrid, fill=tLight, rounded corners=3pt, align=center, text width=2.6cm, inner sep=4pt, font=\scriptsize] (open) at (8.4,1.75)
+    {\textbf{股票开盘状态}\\$\Gamma_d$（开盘缺口$G_d$\\及历史波动交互）};
+
+  % Arrows from inputs to timeline
+  \draw[tOchre, thick, ->] (bond.south) -- (1.1,0.12);
+  \draw[tNavy, thick, ->] (news.south) -- (4.0,0.12);
+  \draw[tTeal, thick, ->] (open.south) -- (7.2,0.12);
+
+  % Bottom forecast & evaluation boxes
+  \node[draw=tNavy, fill=white, rounded corners=3pt, align=center, text width=3.4cm, inner sep=4pt, font=\scriptsize] (pre) at (3.6,-1.85)
+    {\textbf{第一时点：盘前预测}\\$A0$ vs $A1$（有无国债）\\$\widehat\Delta_{\pre}=\overline{L_{A0}-L_{A1}}$};
+  \node[draw=tTeal, fill=white, rounded corners=3pt, align=center, text width=3.6cm, inner sep=4pt, font=\scriptsize] (post) at (8.4,-1.85)
+    {\textbf{第二时点：开盘后更新}\\$B0$ vs $B1$（同批新闻）\\$\widehat\Delta_{\post}=\overline{L_{B0}-L_{B1}}$};
+  \node[draw=tOchre, fill=tCash, rounded corners=3pt, align=center, text width=3.1cm, inner sep=4pt, font=\scriptsize] (eval) at (12.8,-1.85)
+    {\textbf{统一收盘核验}\\$Y_d=\mathbf{1}\{C_d>O_d\}$\\Brier/LogLoss与风控过滤};
+
+  % Connectors below
+  \draw[tNavy, dashed, ->] (4.0,-0.88) -- (pre.north);
+  \draw[tTeal, dashed, ->] (7.2,-0.88) -- (post.north);
+  \draw[tOchre, dashed, ->] (13.2,-0.88) -- (eval.north);
+  \draw[tSlate, thick, ->] (pre.east) -- node[above, font=\tiny, text=tSlate]{前后差 $\widehat D$} (post.west);
+  \draw[tSlate, thick, ->] (post.east) -- (eval.west);
+\end{tikzpicture}

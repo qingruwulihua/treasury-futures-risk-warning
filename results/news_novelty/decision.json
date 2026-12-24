@@ -1,0 +1,39 @@
+{
+  "primary": {
+    "model": "logit",
+    "period": "main_368",
+    "comparison": "B1_minus_B2",
+    "n": 368,
+    "high_range_days": 82,
+    "block": 20,
+    "complete_editions_only": false,
+    "estimate": -2.1298239029881393e-05,
+    "ci_low": -0.00021018334182012314,
+    "ci_high": 0.00024288411751685016,
+    "valid_draws": 5000,
+    "relative_brier_improvement": -0.00015446756351534708
+  },
+  "earlier": {
+    "model": "logit",
+    "period": "earlier_241",
+    "comparison": "B1_minus_B2",
+    "n": 241,
+    "high_range_days": 27,
+    "block": 20,
+    "complete_editions_only": false,
+    "estimate": -4.12453461053582e-05,
+    "ci_low": -0.0001233400600555823,
+    "ci_high": 4.2793950745370325e-05,
+    "valid_draws": 5000,
+    "relative_brier_improvement": -0.0004326605533503149
+  },
+  "passes_advance_rule": false,
+  "preopen_followup_run": false,
+  "max_legacy_B0_probability_difference": {
+    "logit": 0.0,
+    "gbdt": 0.0
+  },
+  "incomplete_edition_dates": [
+    "2024-09-11"
+  ]
+}

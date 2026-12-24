@@ -1,0 +1,20 @@
+% Generated from the archived result files.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{固定与滚动阈值下的触发率及条件风险}
+\label{tab:merge_risk}
+\begin{threeparttable}
+\begin{tabular}{@{}lccrrrc@{}}
+\toprule
+规则 & 基准触发 & 现货触发 & 基准波动 & 现货波动 & 波动差 & 95\%区间 \\
+\midrule
+固定阈值0.55 & 40（10.87\%） & 23（6.25\%） & 166.32 & 94.24 & +72.08 & \([-18.32,\,154.95]\) \\
+滚动目标10\% & 43（11.68\%） & 35（9.51\%） & 162.66 & 89.28 & +73.38 & \([-12.36,\,149.17]\) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[para,flushleft]
+\footnotesize\item[] 注\quad TabPFN-v2，基准为$B_0$，扩展为完整现货。波动用触发日开盘至收盘指数对数收益的样本标准差，单位为基点。波动差为基准减现货。两行5,000次成对重抽均有效。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

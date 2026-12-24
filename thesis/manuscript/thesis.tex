@@ -1,0 +1,80 @@
+\documentclass[UTF8,zihao=-4,twoside,openany,fontset=none,a4paper,linespread=1]{ctexbook}
+\usepackage[a4paper,margin=2.54cm]{geometry}
+\usepackage{amsmath,booktabs,longtable,array,tabularx,graphicx,caption,hyperref,url,tikz,threeparttable,siunitx}
+\sisetup{group-digits=false,detect-all}
+\usepackage{unicode-math}
+\setmainfont{Times New Roman}
+\setmathfont{latinmodern-math.otf}
+\setCJKmainfont{Songti SC}[BoldFont=Songti SC Bold]
+\setCJKsansfont{Heiti SC}
+\setCJKmonofont{Songti SC}
+\setCJKfamilyfont{hd}{Heiti SC}
+\providecommand{\heiti}{\CJKfamily{hd}}
+\hypersetup{hidelinks,hypertexnames=false,pdftitle={盘前宏观新闻下国债期现对沪深300日内涨跌的预测增量检验},pdfauthor={郭星宇}}
+\ctexset{chapter={format=\centering\bfseries\heiti\zihao{3},name={第,章},number=\chinese{chapter},beforeskip=8pt,afterskip=18pt},section={format=\bfseries\heiti\zihao{4}},subsection={format=\bfseries\heiti\zihao{-4}}}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=6pt}
+\captionsetup[table]{position=top}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.82}
+\renewcommand{\bottomfraction}{0.45}
+\renewcommand{\textfraction}{0.14}
+\renewcommand{\floatpagefraction}{0.65}
+\urlstyle{same}
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{12bp}{20bp}%
+\abovedisplayskip=8pt plus 2pt minus 2pt\belowdisplayskip=8pt plus 2pt minus 2pt%
+\abovedisplayshortskip=5pt plus 2pt\belowdisplayshortskip=5pt plus 2pt%
+\let\@listi\@listI}
+\makeatother
+\AtBeginDocument{\normalsize}
+\newcommand{\TitleCN}{盘前宏观新闻下国债期现对沪深300日内涨跌的预测增量检验}
+\newcommand{\TitleCoverCN}{盘前宏观新闻下国债期现\\对沪深300日内涨跌的预测增量检验}
+\newcommand{\TitleEN}{Testing the Incremental Predictive Power of Treasury Spot Yields and Futures for Intraday CSI 300 Direction Conditional on Pre-Opening Macroeconomic News}
+\newcommand{\Author}{郭星宇}
+\newcommand{\StudentID}{\rule{3.6cm}{0.35pt}} % student ID omitted in public copy
+\newcommand{\Adviser}{\rule{3.6cm}{0.35pt}}
+\newcommand{\AdviserGroup}{\rule{5.0cm}{0.35pt}}
+\newcommand{\SubmitDate}{\rule{1.2cm}{0.35pt} 年\quad\rule{0.8cm}{0.35pt} 月\quad\rule{0.8cm}{0.35pt} 日}
+\newcommand{\Hfreq}{\mathrm{H250}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\pre}{\mathrm{pre}}
+\newcommand{\post}{\mathrm{post}}
+\newcommand{\tablehint}[1]{\par\smallskip{\small\noindent 注\quad #1\par}}
+\makeatletter
+\def\researchtable@label tables/#1.tex{\label{tab:#1}}
+\newcommand{\researchtable}[2]{\begin{table}[htbp]\centering\small\caption{#1}\researchtable@label #2\input{#2}\end{table}}
+\makeatother
+
+\input{merged_values.tex}
+\input{extension_values.tex}
+\input{revision_upgrade_values.tex}
+\let\thesisclearpage\cleardoublepage
+\renewcommand{\cleardoublepage}{{\pagestyle{empty}\thesisclearpage}}
+\begin{document}
+\pagestyle{plain}
+\raggedbottom
+\renewcommand{\listfigurename}{插图清单}
+\renewcommand{\listtablename}{附表清单}
+\input{frontmatter.tex}
+\cleardoublepage
+\mainmatter
+\input{chapter1.tex}
+\input{chapter2.tex}
+\input{chapter3.tex}
+\input{chapter4.tex}
+\input{chapter5.tex}
+\input{chapter6.tex}
+\input{chapter7.tex}
+\input{references.tex}
+\appendix
+\input{appendices.tex}
+\input{backmatter.tex}
+\end{document}

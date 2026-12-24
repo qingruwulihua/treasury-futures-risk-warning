@@ -1,0 +1,72 @@
+\begin{tikzpicture}[font=\footnotesize]
+  \definecolor{tNavy}{HTML}{185d7b}
+  \definecolor{tOchre}{HTML}{9d4b2d}
+  \definecolor{tTeal}{HTML}{346e64}
+  \definecolor{tSlate}{HTML}{4c5e69}
+  \definecolor{tGrid}{HTML}{d7e0e4}
+  % Left panel: Component levels (1e-3 Brier)
+  \begin{scope}[xshift=0cm]
+    \node[above, font=\footnotesize\bfseries] at (2.8,4.65) {（a）各分量水平（千分之一 Brier 单位）};
+    \draw[tGrid, thin] (0,0.000) -- (5.6,0.000);
+    \node[left, font=\scriptsize, text=tSlate] at (-0.08,0.000) {0};
+    \draw[tGrid, thin] (0,0.840) -- (5.6,0.840);
+    \node[left, font=\scriptsize, text=tSlate] at (-0.08,0.840) {1};
+    \draw[tGrid, thin] (0,1.680) -- (5.6,1.680);
+    \node[left, font=\scriptsize, text=tSlate] at (-0.08,1.680) {2};
+    \draw[tGrid, thin] (0,2.520) -- (5.6,2.520);
+    \node[left, font=\scriptsize, text=tSlate] at (-0.08,2.520) {3};
+    \draw[tGrid, thin] (0,3.360) -- (5.6,3.360);
+    \node[left, font=\scriptsize, text=tSlate] at (-0.08,3.360) {4};
+    \draw[tGrid, thin] (0,4.200) -- (5.6,4.200);
+    \node[left, font=\scriptsize, text=tSlate] at (-0.08,4.200) {5};
+    \draw[tSlate, semithick] (0,0) -- (0,4.35);
+    \draw[tSlate, semithick] (0,0) -- (5.6,0);
+    \fill[tNavy] (0.540,0) rectangle (0.960,2.441);
+    \fill[tOchre] (1.040,0) rectangle (1.460,1.952);
+    \node[above, font=\tiny, text=tNavy] at (0.750,2.441) {2.91};
+    \node[above, font=\tiny, text=tOchre] at (1.250,1.952) {2.32};
+    \node[below, font=\scriptsize] at (1.000,-0.08) {校准误差};
+    \node[below, font=\scriptsize, text=tSlate] at (1.000,-0.40) {REL};
+    \fill[tNavy] (2.340,0) rectangle (2.760,3.594);
+    \fill[tOchre] (2.840,0) rectangle (3.260,3.198);
+    \node[above, font=\tiny, text=tNavy] at (2.550,3.594) {4.28};
+    \node[above, font=\tiny, text=tOchre] at (3.050,3.198) {3.81};
+    \node[below, font=\scriptsize] at (2.800,-0.08) {分辨率};
+    \node[below, font=\scriptsize, text=tSlate] at (2.800,-0.40) {RES};
+    \fill[tNavy] (4.140,0) rectangle (4.560,0.592);
+    \fill[tOchre] (4.640,0) rectangle (5.060,1.194);
+    \node[above, font=\tiny, text=tNavy] at (4.350,0.592) {0.70};
+    \node[above, font=\tiny, text=tOchre] at (4.850,1.194) {1.42};
+    \node[below, font=\scriptsize] at (4.600,-0.08) {组内残差};
+    \node[below, font=\scriptsize, text=tSlate] at (4.600,-0.40) {$R$};
+    \fill[tNavy] (1.1,-0.95) rectangle (1.42,-0.75); \node[right, font=\scriptsize] at (1.48,-0.85) {$B0$（不含国债）};
+    \fill[tOchre] (3.3,-0.95) rectangle (3.62,-0.75); \node[right, font=\scriptsize] at (3.68,-0.85) {$B1$（含国债）};
+  \end{scope}
+  \begin{scope}[xshift=7.2cm]
+    \node[above, font=\footnotesize\bfseries] at (3.0,4.65) {（b）对总增量 $\Delta_{\post}$ 的分解贡献};
+    \draw[tGrid, thin] (0,0.000) -- (6.0,0.000);
+    \node[left, font=\scriptsize, text=tSlate] at (-0.08,0.000) {-1.0};
+    \draw[tGrid, thin] (0,1.050) -- (6.0,1.050);
+    \node[left, font=\scriptsize, text=tSlate] at (-0.08,1.050) {-0.5};
+    \draw[tSlate, semithick] (0,2.100) -- (6.0,2.100);
+    \node[left, font=\scriptsize, text=tSlate] at (-0.08,2.100) {+0.0};
+    \draw[tGrid, thin] (0,3.150) -- (6.0,3.150);
+    \node[left, font=\scriptsize, text=tSlate] at (-0.08,3.150) {+0.5};
+    \draw[tGrid, thin] (0,4.200) -- (6.0,4.200);
+    \node[left, font=\scriptsize, text=tSlate] at (-0.08,4.200) {+1.0};
+    \draw[tSlate, semithick] (0,0) -- (0,4.35);
+    \fill[tTeal] (0.440,2.100) rectangle (1.160,3.320);
+    \node[above, font=\tiny, text=tTeal] at (0.800,3.320) {+0.581};
+    \node[below, font=\scriptsize] at (0.800,-0.08) {校准改善};
+    \fill[tOchre] (1.890,1.107) rectangle (2.610,2.100);
+    \node[below, font=\tiny, text=tOchre] at (2.250,1.107) {-0.473};
+    \node[below, font=\scriptsize] at (2.250,-0.08) {分辨率变化};
+    \fill[tOchre] (3.340,0.596) rectangle (4.060,2.100);
+    \node[below, font=\tiny, text=tOchre] at (3.700,0.596) {-0.716};
+    \node[below, font=\scriptsize] at (3.700,-0.08) {残差变化};
+    \fill[tNavy] (4.790,0.825) rectangle (5.510,2.100);
+    \node[below, font=\tiny, text=tNavy] at (5.150,0.825) {-0.607};
+    \node[below, font=\scriptsize] at (5.150,-0.08) {净增量 $\Delta_{\post}$};
+    \node[below, font=\scriptsize, text=tSlate] at (3.0,-0.62) {正值表示加入国债降低总 Brier 损失};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,71 @@
+\begin{tikzpicture}[font=\footnotesize]
+  \definecolor{tNavy}{HTML}{185d7b}
+  \definecolor{tOchre}{HTML}{9d4b2d}
+  \definecolor{tTeal}{HTML}{346e64}
+  \definecolor{tSlate}{HTML}{4c5e69}
+  \definecolor{tGrid}{HTML}{d7e0e4}
+  \definecolor{tLight}{HTML}{e7f1f3}
+  \fill[tLight] (6.370,0) rectangle (7.350,5.930);
+  \draw[tGrid, thin] (0.980,0) -- (0.980,5.930);
+  \node[below, font=\scriptsize, text=tSlate] at (0.980,-0.08) {-12};
+  \draw[tGrid, thin] (2.450,0) -- (2.450,5.930);
+  \node[below, font=\scriptsize, text=tSlate] at (2.450,-0.08) {-9};
+  \draw[tGrid, thin] (3.920,0) -- (3.920,5.930);
+  \node[below, font=\scriptsize, text=tSlate] at (3.920,-0.08) {-6};
+  \draw[tGrid, thin] (5.390,0) -- (5.390,5.930);
+  \node[below, font=\scriptsize, text=tSlate] at (5.390,-0.08) {-3};
+  \draw[tSlate, thick, dashed] (6.860,0) -- (6.860,5.930);
+  \node[below, font=\scriptsize, text=tSlate] at (6.860,-0.08) {0};
+  \draw[tGrid, thin] (8.330,0) -- (8.330,5.930);
+  \node[below, font=\scriptsize, text=tSlate] at (8.330,-0.08) {3};
+  \draw[tGrid, thin] (9.800,0) -- (9.800,5.930);
+  \node[below, font=\scriptsize, text=tSlate] at (9.800,-0.08) {6};
+  \draw[tSlate, semithick] (0,0) -- (9.800,0);
+  \node[below, font=\footnotesize] at (4.900,-0.55) {开盘后国债增量 $\Delta_{\post}$（千分之一 Brier 单位，阴影为 $\pm 1$ 实际门槛）};
+  \node[left, font=\scriptsize] at (-0.15,5.480) {\textbf{TabPFN-v2（主留出期，368日）}};
+  \draw[tNavy, line width=1.1pt] (5.455,5.480) -- (7.482,5.480);
+  \draw[tNavy, line width=0.9pt] (5.455,5.390) -- (5.455,5.570);
+  \draw[tNavy, line width=0.9pt] (7.482,5.390) -- (7.482,5.570);
+  \fill[tNavy] (6.563,5.480) circle (2.6pt);
+  \node[left, font=\scriptsize] at (-0.15,4.860) {TabPFN-v2（留出全期，609日）};
+  \draw[tNavy, line width=1.1pt] (5.461,4.860) -- (7.223,4.860);
+  \draw[tNavy, line width=0.9pt] (5.461,4.770) -- (5.461,4.950);
+  \draw[tNavy, line width=0.9pt] (7.223,4.770) -- (7.223,4.950);
+  \fill[tNavy] (6.227,4.785) rectangle (6.377,4.935);
+  \node[left, font=\scriptsize] at (-0.15,4.240) {TabPFN-v2（模型公开后，126日）};
+  \draw[tNavy, line width=1.1pt] (4.776,4.240) -- (9.319,4.240);
+  \draw[tNavy, line width=0.9pt] (4.776,4.150) -- (4.776,4.330);
+  \draw[tNavy, line width=0.9pt] (9.319,4.150) -- (9.319,4.330);
+  \fill[tNavy] (6.709,4.165) rectangle (6.859,4.315);
+  \node[left, font=\scriptsize] at (-0.15,3.620) {等权组合（主留出期，368日）};
+  \draw[tTeal, line width=1.1pt] (4.041,3.620) -- (6.799,3.620);
+  \draw[tTeal, line width=0.9pt] (4.041,3.530) -- (4.041,3.710);
+  \draw[tTeal, line width=0.9pt] (6.799,3.530) -- (6.799,3.710);
+  \fill[tTeal] (5.500,3.545) rectangle (5.650,3.695);
+  \node[left, font=\scriptsize] at (-0.15,3.000) {Logit（各自调参，368日）};
+  \draw[tOchre, line width=1.1pt] (0.590,3.000) -- (5.983,3.000);
+  \draw[tOchre, line width=0.9pt] (0.590,2.910) -- (0.590,3.090);
+  \draw[tOchre, line width=0.9pt] (5.983,2.910) -- (5.983,3.090);
+  \fill[tOchre] (3.197,2.925) rectangle (3.347,3.075);
+  \node[left, font=\scriptsize] at (-0.15,2.380) {Logit（统一惩罚，368日）};
+  \draw[tTeal, line width=1.1pt] (4.825,2.380) -- (7.557,2.380);
+  \draw[tTeal, line width=0.9pt] (4.825,2.290) -- (4.825,2.470);
+  \draw[tTeal, line width=0.9pt] (7.557,2.290) -- (7.557,2.470);
+  \fill[tTeal] (5.943,2.305) rectangle (6.093,2.455);
+  \node[left, font=\scriptsize] at (-0.15,1.760) {Logit（文本层中心化，368日）};
+  \draw[tTeal, line width=1.1pt] (4.735,1.760) -- (7.454,1.760);
+  \draw[tTeal, line width=0.9pt] (4.735,1.670) -- (4.735,1.850);
+  \draw[tTeal, line width=0.9pt] (7.454,1.670) -- (7.454,1.850);
+  \fill[tTeal] (5.915,1.685) rectangle (6.065,1.835);
+  \node[left, font=\scriptsize] at (-0.15,1.140) {GBDT（叶30基线，368日）};
+  \draw[tOchre, line width=1.1pt] (0.858,1.140) -- (6.764,1.140);
+  \draw[tOchre, line width=0.9pt] (0.858,1.050) -- (0.858,1.230);
+  \draw[tOchre, line width=0.9pt] (6.764,1.050) -- (6.764,1.230);
+  \fill[tOchre] (4.036,1.065) rectangle (4.186,1.215);
+  \node[left, font=\scriptsize] at (-0.15,0.520) {GBDT（叶5中心化，368日）};
+  \draw[tOchre, line width=1.1pt] (0.797,0.520) -- (6.916,0.520);
+  \draw[tOchre, line width=0.9pt] (0.797,0.430) -- (0.797,0.610);
+  \draw[tOchre, line width=0.9pt] (6.916,0.430) -- (6.916,0.610);
+  \fill[tOchre] (3.631,0.445) rectangle (3.781,0.595);
+  \draw[tGrid, dashed] (-4.4,3.310) -- (9.800,3.310);
+\end{tikzpicture}

@@ -1,0 +1,144 @@
+{
+  "version": "1.0",
+  "data": {
+    "stock": "数据库/指数文件_CSMAR授权/TRD_Index.csv",
+    "curve": "数据库/中债国债收益率_CSMAR授权/BND_TreasYield.csv",
+    "index_code": "000300",
+    "curve_type": "1",
+    "short_years": 1,
+    "long_years": 10
+  },
+  "calendar": {
+    "training_start": "2006-01-01",
+    "exploration_start": "2012-01-01",
+    "holdout_start": "2021-01-01",
+    "sample_end": "2025-12-31",
+    "holdout_subperiod_break": "2023-01-01",
+    "origin_and_training_grid": "Every h stock sessions, anchored at the first stock session of 2012. Same phase for training and evaluation.",
+    "availability": "Before stock open at origin t. Stock and ChinaBond observations dated no later than the preceding stock session. Training outcomes must end strictly before origin t.",
+    "target": "Arithmetic CSI 300 price return from the origin stock open to the stock open h sessions later. Both dates must occur by sample_end for reporting.",
+    "split_rule": "Exploration outcomes end before holdout_start. Holdout forecasts start on or after holdout_start. Other chronological subdivisions use forecast origin."
+  },
+  "horizons": [
+    5,
+    20
+  ],
+  "features": {
+    "stock_return_sessions": 5,
+    "stock_volatility_sessions": 20,
+    "rate_change_sessions": 20,
+    "correlation_sessions": 60,
+    "state_quantiles": [
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "estimator": "Expanding OLS with an intercept, features standardized within each training window, and an expanding historical mean for the intercept-only model.",
+  "models": {
+    "mean": [],
+    "stock": [
+      "stock_return",
+      "stock_volatility"
+    ],
+    "curve": [
+      "stock_return",
+      "stock_volatility",
+      "rate_change_bp",
+      "slope_bp"
+    ],
+    "additive": [
+      "stock_return",
+      "stock_volatility",
+      "rate_change_bp",
+      "slope_bp",
+      "correlation"
+    ],
+    "interaction": [
+      "stock_return",
+      "stock_volatility",
+      "rate_change_bp",
+      "slope_bp",
+      "correlation",
+      "interaction_bp"
+    ],
+    "stock_plus_rate": [
+      "stock_return",
+      "stock_volatility",
+      "rate_change_bp"
+    ],
+    "stock_plus_slope": [
+      "stock_return",
+      "stock_volatility",
+      "slope_bp"
+    ],
+    "stock_plus_correlation": [
+      "stock_return",
+      "stock_volatility",
+      "correlation"
+    ]
+  },
+  "comparisons": {
+    "stock_vs_mean": [
+      "mean",
+      "stock"
+    ],
+    "curve_vs_stock": [
+      "stock",
+      "curve"
+    ],
+    "additive_vs_curve": [
+      "curve",
+      "additive"
+    ],
+    "interaction_vs_additive": [
+      "additive",
+      "interaction"
+    ],
+    "interaction_vs_stock": [
+      "stock",
+      "interaction"
+    ]
+  },
+  "exploratory_comparisons": {
+    "rate_vs_stock": [
+      "stock",
+      "stock_plus_rate"
+    ],
+    "slope_vs_stock": [
+      "stock",
+      "stock_plus_slope"
+    ],
+    "correlation_vs_stock": [
+      "stock",
+      "stock_plus_correlation"
+    ]
+  },
+  "inference": {
+    "bootstrap": "Paired circular moving blocks of realized forecast errors, percentile intervals for the raw OOS R2 and squared-loss reduction.",
+    "draws": 10000,
+    "confidence": 0.95,
+    "seed": 20261123,
+    "block_lengths": {
+      "5": 8,
+      "20": 4
+    },
+    "sensitivity_block_lengths": {
+      "5": [
+        4,
+        12
+      ],
+      "20": [
+        2,
+        6
+      ]
+    },
+    "clark_west": "Auxiliary one-sided normal reference test of adjusted squared loss. Bartlett HAC lag is the main block length minus one."
+  },
+  "primary": {
+    "horizon": 5,
+    "period": "holdout",
+    "comparison": "interaction_vs_stock",
+    "advance_rule": "Require positive exploration and holdout R2, a positive lower paired 95% R2 bound on holdout, and positive holdout R2 after excluding each forecast year in turn. Other comparisons are diagnostics and do not replace the primary comparison."
+  }
+}

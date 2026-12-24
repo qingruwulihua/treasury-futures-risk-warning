@@ -1,0 +1,34 @@
+% Vector TikZ redraw of rolling_timeline.png
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, >=stealth]
+  \definecolor{tPrimary}{HTML}{00527e}
+  \definecolor{tTrainFill}{HTML}{eef4f7}
+  \definecolor{tTrainBorder}{HTML}{b8cbd6}
+  \definecolor{tPredFill}{HTML}{f7f0e8}
+  \definecolor{tPredBorder}{HTML}{d9c5b2}
+  \definecolor{tDropFill}{HTML}{f0f2f4}
+  \definecolor{tSlate}{HTML}{4a5560}
+
+  % Row 1: Update s
+  \node[anchor=west, font=\small\bfseries, text=tPrimary] at (0, 4.15) {第 $s$ 次更新};
+  \draw[fill=tTrainFill, draw=tTrainBorder, rounded corners=3pt, line width=0.9pt] (0, 2.95) rectangle (8.7, 3.85);
+  \node[font=\footnotesize] at (4.35, 3.40) {过去 1,000 个已实现交易日};
+  \draw[fill=tPredFill, draw=tPredBorder, rounded corners=3pt, line width=0.9pt] (8.82, 2.95) rectangle (11.6, 3.85);
+  \node[font=\footnotesize] at (10.21, 3.40) {后续 21 日预测};
+  \node[below, font=\scriptsize, text=tSlate] at (0.75, 2.85) {训练窗起点};
+  \node[below, font=\scriptsize, text=tSlate] at (8.75, 2.85) {首个预测日};
+
+  % Transition arrow
+  \draw[->, tSlate, line width=1.1pt] (4.1, 2.15) -- (6.2, 2.15);
+  \node[anchor=west, font=\scriptsize, text=tSlate] at (6.55, 2.15) {窗口向前移动 21 个有效日};
+
+  % Row 2: Update s+1
+  \node[anchor=west, font=\small\bfseries, text=tPrimary] at (0, 1.55) {第 $s+1$ 次更新};
+  \draw[fill=tDropFill, draw=tTrainBorder, rounded corners=2pt, line width=0.8pt] (0, 0.35) rectangle (0.70, 1.25);
+  \draw[fill=tTrainFill, draw=tTrainBorder, rounded corners=3pt, line width=0.9pt] (0.82, 0.35) rectangle (9.52, 1.25);
+  \node[font=\footnotesize] at (5.17, 0.80) {保留 979 日并加入刚实现的 21 日};
+  \draw[fill=tPredFill, draw=tPredBorder, rounded corners=3pt, line width=0.9pt] (9.64, 0.35) rectangle (11.6, 1.25);
+  \node[font=\footnotesize] at (10.62, 0.80) {下一批预测};
+  \node[below, font=\scriptsize, text=tSlate] at (0.35, 0.25) {移出 21 日};
+\end{tikzpicture}%
+}

@@ -1,0 +1,60 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize]
+  \definecolor{tBase}{HTML}{556068}
+  \definecolor{tPrimary}{HTML}{00527e}
+  \definecolor{tSpot}{HTML}{9d4b2d}
+  \definecolor{tGrid}{HTML}{e2e6e9}
+  \begin{scope}[xshift=0cm]
+    \node[above, font=\footnotesize\bfseries] at (2.6,4.35) {（a）三模型量仓规格差及95\%区间（$\times 10^{-3}$）};
+    \foreach \val in {-4,-2,0,2,4,6} {
+      \pgfmathsetmacro{\xpos}{(\val+4.0)/10.0*5.2}
+      \draw[tGrid, thin] (\xpos,0.2) -- (\xpos,4.05);
+      \node[below, font=\scriptsize, text=tBase] at (\xpos,0.14) {$\val$};
+    }
+    \draw[tBase, thick, dashed] (2.080,0.2) -- (2.080,4.05);
+    \draw[tBase, semithick] (0,0.2) -- (5.2,0.2);
+    \node[left, font=\scriptsize, text=tPrimary] at (-0.12,3.45) {TabPFN-v2};
+    \draw[tPrimary, line width=1.15pt] (2.187,3.45) -- (4.300,3.45);
+    \draw[tPrimary, line width=0.95pt] (2.187,3.35) -- (2.187,3.55);
+    \draw[tPrimary, line width=0.95pt] (4.300,3.35) -- (4.300,3.55);
+    \fill[tPrimary] (3.189,3.45) circle (2.4pt);
+    \node[above, font=\tiny, text=tPrimary, fill=white, inner sep=1pt] at (3.189,3.59) {+2.13};
+    \node[left, font=\scriptsize, text=tSpot] at (-0.12,2.15) {GBDT};
+    \draw[tSpot, line width=1.15pt] (0.380,2.15) -- (2.340,2.15);
+    \draw[tSpot, line width=0.95pt] (0.380,2.05) -- (0.380,2.25);
+    \draw[tSpot, line width=0.95pt] (2.340,2.05) -- (2.340,2.25);
+    \fill[tSpot] (1.347,2.15) circle (2.4pt);
+    \node[above, font=\tiny, text=tSpot, fill=white, inner sep=1pt] at (1.347,2.29) {-1.41};
+    \node[left, font=\scriptsize, text=tBase] at (-0.12,0.85) {Logit};
+    \draw[tBase, line width=1.15pt] (1.965,0.85) -- (2.148,0.85);
+    \draw[tBase, line width=0.95pt] (1.965,0.75) -- (1.965,0.95);
+    \draw[tBase, line width=0.95pt] (2.148,0.75) -- (2.148,0.95);
+    \fill[tBase] (2.056,0.85) circle (2.4pt);
+    \node[above, font=\tiny, text=tBase, fill=white, inner sep=1pt] at (2.406,0.99) {-0.05};
+    \node[below, font=\scriptsize, text=tBase] at (2.6,-0.32) {扩展规格量仓改善减简规格量仓改善（$\times 10^{-3}$）};
+  \end{scope}
+  \begin{scope}[xshift=8.6cm]
+    \node[above, font=\footnotesize\bfseries] at (2.6,4.35) {（b）滚动波动状态组间差（低波减高波，$\times 10^{-3}$）};
+    \foreach \val in {-5,0,5,10,15} {
+      \pgfmathsetmacro{\xpos}{(\val+6.0)/21.0*5.2}
+      \draw[tGrid, thin] (\xpos,0.2) -- (\xpos,4.05);
+      \node[below, font=\scriptsize, text=tBase] at (\xpos,0.14) {$\val$};
+    }
+    \draw[tBase, thick, dashed] (1.486,0.2) -- (1.486,4.05);
+    \draw[tBase, semithick] (0,0.2) -- (5.2,0.2);
+    \node[left, font=\scriptsize, text=tPrimary] at (-0.12,3.15) {主期368日（滚动分界）};
+    \draw[tPrimary, line width=1.15pt] (2.118,3.15) -- (4.567,3.15);
+    \draw[tPrimary, line width=0.95pt] (2.118,3.05) -- (2.118,3.25);
+    \draw[tPrimary, line width=0.95pt] (4.567,3.05) -- (4.567,3.25);
+    \fill[tPrimary] (3.363,3.15) circle (2.4pt);
+    \node[above, font=\tiny, text=tPrimary, fill=white, inner sep=1pt] at (3.363,3.29) {+7.58};
+    \node[left, font=\scriptsize, text=tBase] at (-0.12,1.35) {早期对照241日（滚动分界）};
+    \draw[tBase, line width=1.15pt] (0.359,1.35) -- (2.785,1.35);
+    \draw[tBase, line width=0.95pt] (0.359,1.25) -- (0.359,1.45);
+    \draw[tBase, line width=0.95pt] (2.785,1.25) -- (2.785,1.45);
+    \fill[tBase] (1.600,1.35) circle (2.4pt);
+    \node[above, font=\tiny, text=tBase, fill=white, inner sep=1pt] at (2.020,1.49) {+0.46};
+    \node[below, font=\scriptsize, text=tBase] at (2.6,-0.32) {TabPFN-v2完整期货相对$B_0$低波减高波（CBB， $\times 10^{-3}$）};
+  \end{scope}
+\end{tikzpicture}%
+}

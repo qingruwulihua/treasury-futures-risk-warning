@@ -1,0 +1,26 @@
+% Generated from the archived result files.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{750日滚动窗下雪球情绪的历史拓展}
+\label{tab:merge_legacy_social}
+\begin{threeparttable}
+\begin{tabular}{@{}llS[table-format=+1.6]cc@{}}
+\toprule
+模型 & 附加信息 & {Brier增量} & 95\%区间 & AUC变化 \\
+\midrule
+TabPFN-v2 & 完整现货 & -0.001060 & \([-0.003102,\,0.000983]\) & \(0.5363\to0.5267\) \\
+TabPFN-v2 & 雪球沪深300 & -0.001618 & \([-0.004171,\,0.000985]\) & \(0.5363\to0.5268\) \\
+TabPFN-v2 & 现货与雪球沪深300 & -0.001322 & \([-0.003640,\,0.001019]\) & \(0.5363\to0.5109\) \\
+Logit & 雪球中证800 & -0.001239 & \([-0.003425,\,0.000759]\) & \(0.5361\to0.5379\) \\
+Logit & 现货与雪球沪深300 & -0.005648 & \([-0.010017,\,-0.000971]\) & \(0.5361\to0.5174\) \\
+GBDT & 现货与雪球沪深300 & -0.009263 & \([-0.016901,\,-0.001991]\) & \(0.5468\to0.5038\) \\
+Ridge & 雪球沪深300 & -0.000011 & \([-0.000535,\,0.000384]\) & \(0.5505\to0.5559\) \\
+等权组合 & 现货与雪球沪深300 & -0.003741 & \([-0.007021,\,-0.000611]\) & \(0.5543\to0.5159\) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[para,flushleft]
+\footnotesize\item[] 注\quad 368日主评价日期。原拓展的无国债基准含股票历史、开盘状态及$k_3$官方新闻。模型配置、训练历史与正文1,000日统一比较另行记录。等权组合含Logit、GBDT和Ridge。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

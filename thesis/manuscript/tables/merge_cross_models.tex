@@ -1,0 +1,25 @@
+% Generated from the archived result files.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{现货与期货直接损失差的跨模型复核}
+\label{tab:merge_cross_models}
+\begin{threeparttable}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+模型 & 完整盘前 & 完整开盘后 & 同期限盘前 & 同期限开盘后 \\
+\midrule
+TabPFN-v2 & \shortstack{\(-0.000077\)\\ \([-0.001088,\,0.001680]\)} & \shortstack{\(+0.001462\)\\ \([0.000803,\,0.003327]\)} & \shortstack{\(+0.000577\)\\ \([-0.000826,\,0.001927]\)} & \shortstack{\(+0.000468\)\\ \([-0.000950,\,0.001756]\)} \\
+\addlinespace[2pt]
+Logit & \shortstack{\(+0.000089\)\\ \([-0.002088,\,0.002535]\)} & \shortstack{\(+0.000044\)\\ \([-0.002125,\,0.002556]\)} & \shortstack{\(-0.000143\)\\ \([-0.000929,\,0.001059]\)} & \shortstack{\(+0.000037\)\\ \([-0.000720,\,0.001211]\)} \\
+\addlinespace[2pt]
+GBDT & \shortstack{\(+0.000699\)\\ \([-0.006230,\,0.007788]\)} & \shortstack{\(-0.001112\)\\ \([-0.008041,\,0.007169]\)} & \shortstack{\(+0.000307\)\\ \([-0.006069,\,0.006782]\)} & \shortstack{\(+0.000594\)\\ \([-0.005515,\,0.006856]\)} \\
+\addlinespace[2pt]
+等权组合 & \shortstack{\(+0.000312\)\\ \([-0.001988,\,0.003017]\)} & \shortstack{\(+0.000277\)\\ \([-0.001937,\,0.003402]\)} & \shortstack{\(+0.000380\)\\ \([-0.001691,\,0.002638]\)} & \shortstack{\(+0.000445\)\\ \([-0.001783,\,0.002702]\)} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[para,flushleft]
+\footnotesize\item[] 注\quad 各单元格为现货损失减期货损失的估计及95\%区间。正值表示期货损失较低。368日共同样本，20日移动区块，成对重抽5,000次。等权组合先逐日平均三种模型的概率，再计算损失。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -1,0 +1,28 @@
+{
+  "tfut_rows": 2151,
+  "tfut_range": [
+    "2018-01-03",
+    "2026-11-17"
+  ],
+  "tfut_zero_lookahead": true,
+  "xueqiu_rows": 1454,
+  "xueqiu_range": [
+    "2020-10-09",
+    "2026-10-08"
+  ],
+  "xueqiu_zero_lookahead": true,
+  "xueqiu_weekend_days_absorbed": 309,
+  "struct_2018_2026_rows": 2152,
+  "struct_2026_rows": 210,
+  "struct_2026_range": [
+    "2026-01-05",
+    "2026-11-17"
+  ],
+  "struct_2026_with_xueqiu": 182,
+  "overlap_2018_2025_up_exact_match": true,
+  "sha256": {
+    "tfut_features.csv": "b809e1a0ed4ffcecc23fffcd665f1a0390bfed29a159f049484bcea2fb50ed7e",
+    "xueqiu_sentiment_features.csv": "106ecc54b32dba8a0d872e2879a7fceb7755557fce7a32356db390fb76136591",
+    "structured_panel_2018_2026.csv": "d173db496080132deb1021fb632c624e0ba10ba6745ce78fccb921ac64f5fb1c"
+  }
+}

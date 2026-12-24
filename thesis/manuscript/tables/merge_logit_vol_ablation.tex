@@ -1,0 +1,20 @@
+% Generated from the archived result files.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{两种期货输入规格下量仓边际增益的跨模型探索性复核}
+\label{tab:merge_logit_vol_ablation}
+\begin{threeparttable}
+\begin{tabular}{@{}lS[table-format=+1.6]S[table-format=+1.6]c@{}}
+\toprule
+模型 & {4项价格加量仓} & {11项扩展规格加量仓} & 增益差及95\%区间 \\
+\midrule
+TabPFN-v2 & -0.000585 & +0.001548 & \shortstack{\(+0.002133\)\\ \([0.000332,\,0.004474]\)} \\
+Logit & -0.000158 & -0.000204 & \shortstack{\(-0.000047\)\\ \([-0.000226,\,0.000126]\)} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[para,flushleft]
+\footnotesize\item[] 注\quad 368个共同主评价日，1,000日滚动窗、21日更新，Logit统一采用$C=0.01$。正值表示加入4项量仓特征后Brier损失下降；右列为11项扩展规格加量仓减4项价格加量仓的同日配对差分及20日区块95\%区间（5,000次重抽）。两模型增益差的直接差分（TabPFN-v2减Logit）为\(+0.002180\)（95\%配对区间\([0.000371,\,0.004555]\)）。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

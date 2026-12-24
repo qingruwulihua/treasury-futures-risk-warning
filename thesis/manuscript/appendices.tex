@@ -1,0 +1,188 @@
+\chapter{变量字典、复算与敏感性}
+
+\section{新闻变量字典}
+
+原始新闻变量按逐日列名保存在复算程序中（详见表\ref{tab:news_dict}）。$k_1$包含4个主题变量，$k_2$累计24个新闻变量，$k_3$累计34个新闻变量。历史中心化、衰减与潜在语义的改动分别在第3章说明。公告事实、新闻指标和文本比较均在股票交易日层面归并。相同宏观指标若在一个窗口内发布多条记录，保存发生计数并取最后记录。文本新颖度采用对应类别的有效比较均值。
+
+\begin{longtable}{@{}p{34mm}p{17mm}p{96mm}@{}}
+\caption{官方新闻变量、单位与无记录口径}\label{tab:news_dict}\\
+\toprule
+变量组 & 新增维数 & 计算和编码 \\
+\midrule
+\endfirsthead
+\toprule
+变量组 & 新增维数 & 计算和编码 \\
+\midrule
+\endhead
+主题到达 & 4 & 增长、价格、流动性操作、政策沟通按不同官方发布链接计数。无记录为0。\\
+宏观指标事实 & 12 & 制造业PMI、GDP同比、CPI同比、PPI同比，各为发布计数、当期首发值、相对前一期首发实际值之差。无记录时三列均置0，差值历史缺失时差值置0。\\
+7天逆回购 & 3 & 对公告操作量（亿元）取$\log(1+x)$后按日相加、最新中标利率百分数及日内外公告所计基点变化总量。缺少适用公告以0填充。\\
+其他公开市场事实 & 4 & MLF各期限利率基点变化的日合计、明确无操作公告数、其他期限操作条目数、无法获得主规格表格事实的公告数。\\
+低频利率动作 & 1 & 对同品种期限的确定利率变化检查此前252个交易日内变动日数。历史够且不超过5日时，标记当日低频动作。\\
+文档新颖度 & 6 & 增长稿、价格稿、政策沟通三类，各为可比条目计数和新颖度均值。无可比文本时两列为0。\\
+政策措辞变化 & 4 & 同类别政策文本的增长、价格、就业和支持四组每千字词频，相对前一可比稿的变化，跨发布稿求和。没有可比稿或公告时为0。\\
+\bottomrule
+\end{longtable}
+
+宏观主题的新颖度在单一指标内部估计。政策沟通的新颖度在执行报告发布稿和例会公告各自内部估计。将字符三元组集合记作$\mathcal G_j$，比较参考集合$\mathcal P_j$包含较早的最多四份有正文的同类发布。单篇稿件新颖度定义为式\eqref{eq:jaccard}：
+\begin{equation}
+n_j=1-\max_{i\in\mathcal P_j}\frac{|\mathcal G_j\cap \mathcal G_i|}{|\mathcal G_j\cup \mathcal G_i|}.
+\label{eq:jaccard}
+\end{equation}
+词组提取将数字替换为“数”，只保留汉字，再取相邻三个字。对政策沟通文档检测“下一阶段”或“下阶段”，出现定位词时用后续文字作措辞测量，其余情形用已截取段落。词项按字面匹配，同一词组内按匹配数汇总。
+
+\begin{table}[htbp]
+\centering\small
+\caption{政策沟通措辞的固定词表}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+维度 & 匹配词项 \\
+\midrule
+增长 & 经济增长，经济运行，经济回升，有效需求，内需，经济恢复，稳增长 \\
+价格 & 物价，通胀，通货膨胀，价格水平，价格总水平 \\
+就业 & 就业，劳动市场 \\
+政策支持 & 逆周期调节，加大支持，降准，降息，扩大内需，稳增长，适度宽松 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{国债期货字段和日期审核}
+
+现货完整向量按1年、3年、5年、7年和10年排列，每个期限含水平、1日变化和5日变化。表\ref{tab:merge_futures_fields}列明完整期货的实际入模列。期货价量的构造采用第\ref{sec:fut_construct}节的同合约规则。
+
+\begin{table}[htbp]
+\centering\small
+\caption{完整期货规格的入模字段}
+\label{tab:merge_futures_fields}
+\begin{tabularx}{\textwidth}{@{}lr>{\raggedright\arraybackslash}X@{}}
+\toprule
+来源 & 维数 & 字段 \\
+\midrule
+10年期T & 5 &
+\texttt{\detokenize{tfut_T_ret1}}，\texttt{\detokenize{tfut_T_ret5}}，
+\texttt{\detokenize{tfut_T_vol20}}，\texttt{\detokenize{tfut_T_oi_chg1}}，
+\texttt{\detokenize{tfut_T_vol_z20}} \\
+5年期TF & 5 &
+\texttt{\detokenize{tfut_TF_ret1}}，\texttt{\detokenize{tfut_TF_ret5}}，
+\texttt{\detokenize{tfut_TF_vol20}}，\texttt{\detokenize{tfut_TF_oi_chg1}}，
+\texttt{\detokenize{tfut_TF_vol_z20}} \\
+2年期TS & 2 &
+\texttt{\detokenize{tfut_TS_ret1}}，\texttt{\detokenize{tfut_TS_ret5}} \\
+期限收益差 & 3 &
+\texttt{\detokenize{tfut_slope_T_TF_ret1}}，
+\texttt{\detokenize{tfut_slope_T_TF_ret5}}，
+\texttt{\detokenize{tfut_slope_T_TS_ret1}} \\
+\bottomrule
+\end{tabularx}
+\tablehint{同期限价格仅取T和TF的1日及5日收益。开盘后量仓扩展只增加T与TF的持仓变动和成交量异常，共4列。}
+\end{table}
+
+表\ref{tab:merge_date_audit}逐日列出八个最近来源日不一致的股票交易日。TS原始记录自2018年8月17日起至2019年6月底覆盖208个期货交易日，均有主力记录。其中一日采用结算价备选，早于有效面板。统一面板实际使用的首段147个TS来源日均能以同合约收盘价复算，包括10日真实零收益。日频留出中无需用人工零值替代期货价格。
+
+\input{tables/merge_date_audit.tex}
+\input{tables/merge_roll_audit.tex}
+
+表\ref{tab:merge_roll_audit}显示，主评价期T和TF各有6个主力切换来源日。持仓变动的旧拼接值在切换日比同合约值大。成交量异常即使按同合约标准化，切换日的中位数仍高于其他日。审计表随合约、来源日与实际回看日期保存。
+
+\section{从原始来源到逐日得分}
+
+复算使用CSMAR日表、国家统计局首发证据账本、央行公告索引与本地文本。时间归日和字段清单由统一协议记录，学校订阅的原始数据保留在有授权的研究环境。每次运行检查股票日期唯一，验证原始指数开收盘方向与统一面板的标签一致。
+
+\begin{enumerate}
+\item 读取归日后的共同新闻与市场历史，恢复每列的来源日期。先在原始期货的合约内计算量仓，再提取每日主力。将期货来源日、两种回看起日和价量来源同现货日期核对。
+\item 用统一日历逐批产生三类模型、每种11组概率。冻结权重、随机种子、输入列、1,000日训练窗与21日更新规则。对可复用概率保存原始文件校验值及首批一致性核查。
+\item 将拟合日期、逐日预测、实现标签和Brier损失保存在每组序列中。先逐日作差，再按共同连续日期重抽。对日期匹配和状态分组，随重抽日期保留组别标记。
+\item 由同一已保存的统计输出生成正式表格、数字宏和区间图。校准和风控的训练历史与更新日另行记录，便于核对只用当时可得信息。
+\end{enumerate}
+
+复算按两条入口组织，便于不同复核场景下验证结果：
+{\sloppy
+\begin{enumerate}
+\item \textbf{已有逐日概率时的统计汇总与出表入口}：在归档的逐日预测CSV齐全时，依次运行 \texttt{summarize\_\allowbreak results.py}、\texttt{run\_\allowbreak ablation\_\allowbreak tabpfn.py} \texttt{--summarize-only}、\texttt{summarize\_\allowbreak extensions.py}，再运行 \texttt{make\_\allowbreak manuscript\_\allowbreak tables.py} 与 \texttt{run\_\allowbreak revision\_\allowbreak analytics.py} 一次性产出全部正文与附录表格、TikZ矢量图及数值宏文件。
+\item \textbf{从原始来源重建面板与逐日概率的完整入口}：在学校订阅授权环境中准备CSMAR日表、国家统计局首发账本、央行公告索引及上游官方新闻面板后，运行 \texttt{prepare\_\allowbreak panel.py} 恢复来源日历与同合约量仓字段，再依次执行 \texttt{run\_\allowbreak predictions.py}、\texttt{run\_\allowbreak ablation\_\allowbreak tabpfn.py} 与 \texttt{run\_\allowbreak extensions.py} 重算全部逐日概率，随后衔接上述汇总与出表脚本。
+\end{enumerate}
+}
+输入校验、标签与组别核对保存在数据审计与运行清单中。核心软件环境已核验为TabPFN 2.0.9、PyTorch 2.5.1与scikit-learn 1.6.1；Logit统一采用式\eqref{eq:logit}目标函数及\(C=0.01\)，TabPFN-v2的权重校验值、集成估计器数与运行设备记录于\texttt{protocol.json}。
+
+\input{tables/merge_block_time.tex}
+\input{tables/merge_full_by_model.tex}
+\input{tables/merge_price_by_model.tex}
+\input{tables/rev_hyperparam_vol.tex}
+
+\subsection*{方向概率阈值的条件风险过滤复核}
+
+为与第6.4节目标一致的高振幅事件预警区分，表\ref{tab:merge_risk}归档了按日内上涨概率阈值筛日并比较触发日条件收益波动的复核结果。在固定阈值0.55下，无国债基准$B_0$触发40日（覆盖率10.87\%，条件标准差166.32基点），完整现货触发23日（6.25\%，94.24基点），波动差为\MergeFixedVol{}基点（95\%区间\MergeFixedVolCI{}）。在相同10\%目标覆盖率滚动阈值下，$B_0$与完整现货分别触发43日（11.68\%，162.66基点）与35日（9.51\%，89.28基点），其中\MergeRiskOverlap{}个触发日重合，波动差为\MergeRollingVol{}基点（95\%区间\MergeRollingVolCI{}），逐一删去单个触发日后点估计介于\MergeRiskLooMin{}至\MergeRiskLooMax{}基点之间，区间跨越零点。
+
+\input{tables/merge_risk.tex}
+
+\subsection*{较长持有期下中债现货曲线的线性预测检验}
+
+为在更长历史跨度上核查中债现货曲线对股指收益的线性预测表现，表\ref{tab:ext_long_horizon_spot}报告了一项独立的2012--2025年扩张窗OLS检验（2006--2011年初始化）。该检验以非重叠未来5个交易日或20个交易日沪深300开盘至开盘连续收益为目标，股票基准仅含滞后5日收益与20日波动率，完整交互规格再加入10年期中债到期收益率20日变化、10年减1年期限利差、过去60日股债相关系数及二者交互项。在2021--2025年留出期中，5日与20日相对股票基准的样本外$R^2_{\mathrm{OS}}$分别为$-0.66\%$（95\%区间$[-1.68\%,\,+0.57\%]$，Clark--West单侧$p=0.749$）与$-0.02\%$（区间$[-7.35\%,\,+9.32\%]$），均未跑赢股票基准。
+
+\input{tables/ext_long_horizon_spot.tex}
+
+\section{训练样本与表示审核}
+
+对每个拟合窗分别统计包含发布事件的训练日数（表\ref{tab:rev_sparsity}）。月度发布计数可以达到30日，而样本中季度GDP、执行报告与例会公告始终低于30日，这解释了第4.2.2节对GBDT最小叶节点约束的敏感性。对于事实水平，表\ref{tab:rev_centering}展示了中心化前后事实水平与发布指示的样本相关：中心化后与存在指示的样本相关按浮点精度接近零。表\ref{tab:rev_pca_variance}给出国债曲线水平、一期差分和五期差分前三个主成分在29个训练窗内的方差解释比例。
+
+\researchtable{公告触发频数低于各最小叶节点的训练窗数}{tables/rev_sparsity.tex}
+
+\researchtable{原始及中心化事实水平和发布指示的训练窗相关}{tables/rev_centering.tex}
+
+\researchtable{各组曲线前三个主成分的训练窗方差解释比例}{tables/rev_pca_variance.tex}
+
+潜在语义台账中，有102篇增长稿、158篇价格稿和52篇沟通稿完成余弦比较（三类各有8篇因可用历史不足而没有坐标，另有4篇沟通稿缺少足够长的正文）。其相对主规格三元组文本指标的替代检验结果见第A.6节表\ref{tab:rev_news_rep}。
+
+\section{补充得分及校准}
+
+以下为长样本结构化对照的分年结果（表\ref{tab:annual}）、早期对照期文本层的补充评分（表\ref{tab:additional_scores}），以及主评价期TabPFN-v2开盘后基准、完整现货与完整期货的三组完整分箱校准诊断（表\ref{tab:rev_reliability_3way}与图\ref{fig:calibration}）。
+
+\researchtable{长样本分年开盘后国债增量}{tables/annual.tex}
+
+\researchtable{早期对照期主模型在文本层的补充评分}{tables/additional_scores.tex}
+
+\clearpage
+\subsection{主评价期三组概率分布与校准}
+
+在368个主评价日上，表\ref{tab:rev_reliability_3way}与图\ref{fig:calibration}分别展示无国债基准$B_0$、完整现货$B_{S15}$与完整期货$B_{F15}$的箱内计数、平均概率和实际上涨比例。将左图坐标轴聚焦于$[0.30,0.90]$区间可以清晰看到，完整期货在高置信箱$[0.60,1.00]$上样本数为17日、经验上涨率达0.824，显著拉高了平方误差分辨率。
+
+\input{tables/rev_reliability_3way.tex}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/calibration_3way_zh.tex}
+\caption[主评价期TabPFN-v2三组概率的频数与经验校准]{主评价期TabPFN-v2开盘后基准$B_0$、完整现货与完整期货的经验校准曲线与分组频数}
+\label{fig:calibration}
+\end{figure}
+
+\section{现货规格、新闻文本与拓展模型敏感性}
+
+本节统一归档商业媒体对照、新闻文本表示替换（含潜在语义LSA）、特征编码、滚动结构冲击以及高维强收缩RFF与动态ECM-Probit的稳健性核查结果。
+
+\textbf{商业媒体档案核查与交集对照}：前期对《证券时报》与《上海证券报》2018--2022年档案的核查发现，在1,168个有效双边窗口之外存在47个候选日缺失带时点正文，全部集中在2021年6--9月（独立转载档案可补证其报道存在，保守剔除相交的72个窗口后余1,143个训练日）；对两家媒体各20篇的分层抽查中，5篇原刊有具体时点、1篇有版期、3篇有同稿转载时点、27篇有同事件证据、4篇待定位，其中中信证券CPI判断报道数据库记为2023年4月12日08:46而原始网页实为当日10:43（跨过09:00截点应归4月13日\cite{stcnexample}）。在相同的241日早期对照日上，采用自然日结束作最晚边界的媒体交集样本上TabPFN-v2开盘后现货增量点估计为$0.001012$，完整官方日历上为$-0.001952$（表\ref{tab:rev_old_groups}给出交集公告子样本均值对照）。同时，2018--2025年无新闻结构化长样本的现货增量均跨零（表\ref{tab:structural_effects}）。
+
+\researchtable{无新闻结构化长样本的现货增量}{tables/structural_effects.tex}
+
+\researchtable{早期媒体交集的公告子样本现货对照}{tables/rev_old_groups.tex}
+
+\textbf{正则化、事件编码、曲线表示与潜在语义文本替换}：表\ref{tab:rev_encoding}检验了Logit分别选参、事件条件中心化与GBDT最小叶节点容量变化的影响，可见单独为各组选参易引入额外惩罚方差（增量为$-0.007322$），共同惩罚与中心化均稳定在$-0.001500$至$-0.001776$；表\ref{tab:rev_curves}显示将15维现货曲线替换为9维经济因子或滚动主成分未带来稳健的国债增量提升；表\ref{tab:rev_news_rep}进一步验证将主规格文本替换为公告滞后衰减、公告开盘交互或第3.4.3节严格历史潜在语义（LSA）后，Logit与GBDT在$B_{S15}$上的国债增量变化区间均跨越零点（Logit为$+0.000257$、区间$[-0.000193,\,0.000567]$，GBDT为$+0.001541$、区间$[-0.002971,\,0.004943]$），说明使用严格无前视LSA替代字面三元组并未改变日频国债信号的零增量格局。
+
+\researchtable{完整现货的正则化、事件编码与树容量复核}{tables/rev_encoding.tex}
+\researchtable{完整现货的经济坐标与主成分复核}{tables/rev_curves.tex}
+\researchtable{新闻衰减、开盘交互与潜在语义（LSA）表示的稳健性替换}{tables/rev_news_rep.tex}
+
+\textbf{滚动结构冲击与拓展模型族稳健性对照}：参照Cieslak与Pang（2021）在1,000日滚动窗内对滞后四维向量$( \Delta y^{(1)}_{d-1},\,\Delta y^{(5)}_{d-1},\,\Delta y^{(10)}_{d-1},\,r^{\mathrm{close}}_{d-1} )^{\mathsf T}$拟合VAR(1)并通过120组Haar旋转与Fry--Pagan中位法提取的四类结构冲击对照（表\ref{tab:merge_structural}，独立基线口径），替换原始现货后虽使概率漂移由0.0127收窄至0.0043，但相对基准仍为$-0.000463$。进一步地，依据Kelly等（2024）将特征通过高斯核随机傅里叶映射 $s_j(x_d)=\sqrt{2/P}\cos(\gamma\omega_j^{\mathsf T}x_d+b_j)$（$\gamma=1/\sqrt{K}$，$K$为输入特征总维数，$P\in\{50,100,150\}$）升维并求解强$L_2$收缩回归，以及依据Nyberg（2011）建立静态Probit与动态ECM-Probit（$\pi_d=\omega+\alpha_1\pi_{d-1}+(1-\alpha_1)Y_{d-1}+x_d^{\mathsf T}\beta$，窗内800/200择优$\alpha_1\in\{0,0.3,0.6,0.85\}$）传统计量基准，表\ref{tab:rev_phase3_voc_ecm}汇总了主评价期（368日）与全样本外期（609日）完整对比：线性Ridge（最优$z=10$）、高维RFF及动态ECM-Probit在主评价期的Clark--West单侧$p$值均高于0.29，未改写全篇核心结论（RFF仅在126日后段弱收缩局部网格出现单点波动）。
+
+\input{tables/merge_structural.tex}
+\researchtable{线性Ridge、高维RFF与动态ECM-Probit拓展模型复核}{tables/rev_phase3_voc_ecm.tex}
+
+此外，针对左尾大跌风险 $Y_d^{\mathrm{tail}}=\mathbf{1}\{\log(C_d/O_d)<-1\%\}$ 与连续日内对数振幅 $\log(H_d/L_d)$ 的早期结构冲击探索亦未见稳定改善（左尾AUC由0.5872降至0.5491，连续振幅相对MSE改善率为$-2.98\%$）。
+
+\clearpage
+\chapter{2026年额外时间窗的结构化前瞻验证}
+
+为在2025年末主评价期结束之后进一步核查样本外时间稳定性，本附录利用原有结构化续段评估2026年1月5日至10月8日共182个交易日的额外前瞻窗口，沿用1,000日滚动窗与21日更新规则。需要说明的是，由于2026年官方新闻文本归日台账尚未全量同步且该独立续段未运行TabPFN-v2，本附录明确作为\textbf{仅含股票历史与开盘状态的$k_0$结构化信息集在传统线性与树集成模型上的前瞻边界复核}。
+
+\input{tables/merge_legacy_2026.tex}
+
+如表\ref{tab:merge_legacy_2026}所示，在2026年182个交易日上，由Logit、GBDT与Ridge构成的等权组合加入滞后完整期货的Brier增量为$-0.001855$、加入完整现货为$-0.002679$，两者95\%置信区间均跨越零点，表明2026年前瞻样本同样未出现日频国债信息的稳定方向预测增益。

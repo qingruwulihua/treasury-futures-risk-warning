@@ -1,0 +1,79 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize]
+  \definecolor{tPrimary}{HTML}{00527e}
+  \definecolor{tOchre}{HTML}{9d4b2d}
+  \definecolor{tSlate}{HTML}{556068}
+  \definecolor{tGrid}{HTML}{e2e6e9}
+  \begin{scope}[xshift=0cm]
+    \node[above, font=\footnotesize\bfseries] at (2.4,5.0) {（a）分组平均预测概率与实际上涨率};
+    \foreach \v in {0.3,0.4,0.5,0.6,0.7,0.8,0.9} {
+      \pgfmathsetmacro{\p}{(\v-0.3)/0.6*4.8}
+      \draw[tGrid, thin] (\p,0) -- (\p,4.8);
+      \draw[tGrid, thin] (0,\p) -- (4.8,\p);
+      \node[below, font=\scriptsize, text=tSlate] at (\p,-0.06) {\v};
+      \node[left, font=\scriptsize, text=tSlate] at (-0.06,\p) {\v};
+    }
+    \draw[tSlate, dashed, thick] (0,0) -- (4.8,4.8);
+    \draw[tSlate, semithick] (0,0) -- (4.8,0);
+    \draw[tSlate, semithick] (0,0) -- (0,4.8);
+    \draw[tSlate, line width=1.0pt] (0.728,0.800) -- (1.063,1.738) -- (1.408,1.669) -- (1.775,2.122) -- (2.166,1.600) -- (3.257,4.100);
+    \fill[tSlate] (0.728,0.800) circle (2.2pt);
+    \fill[tSlate] (1.063,1.738) circle (2.2pt);
+    \fill[tSlate] (1.408,1.669) circle (2.2pt);
+    \fill[tSlate] (1.775,2.122) circle (2.2pt);
+    \fill[tSlate] (2.166,1.600) circle (2.2pt);
+    \fill[tSlate] (3.257,4.100) circle (2.2pt);
+    \draw[tOchre, line width=1.0pt] (1.132,1.365) -- (1.435,1.816) -- (1.726,1.830) -- (2.154,1.029) -- (3.344,4.100);
+    \fill[tOchre] (1.132,1.365) ++(-0.07,-0.07) rectangle ++(0.14,0.14);
+    \fill[tOchre] (1.435,1.816) ++(-0.07,-0.07) rectangle ++(0.14,0.14);
+    \fill[tOchre] (1.726,1.830) ++(-0.07,-0.07) rectangle ++(0.14,0.14);
+    \fill[tOchre] (2.154,1.029) ++(-0.07,-0.07) rectangle ++(0.14,0.14);
+    \fill[tOchre] (3.344,4.100) ++(-0.07,-0.07) rectangle ++(0.14,0.14);
+    \draw[tPrimary, line width=1.0pt] (1.164,2.933) -- (1.451,1.717) -- (1.688,2.044) -- (2.177,0.000) -- (3.686,4.188);
+    \fill[tPrimary] (1.164,2.933) ++(0,0.09) -- ++(0.09,-0.09) -- ++(-0.09,-0.09) -- ++(-0.09,0.09) -- cycle;
+    \fill[tPrimary] (1.451,1.717) ++(0,0.09) -- ++(0.09,-0.09) -- ++(-0.09,-0.09) -- ++(-0.09,0.09) -- cycle;
+    \fill[tPrimary] (1.688,2.044) ++(0,0.09) -- ++(0.09,-0.09) -- ++(-0.09,-0.09) -- ++(-0.09,0.09) -- cycle;
+    \fill[tPrimary] (2.177,0.000) ++(0,0.09) -- ++(0.09,-0.09) -- ++(-0.09,-0.09) -- ++(-0.09,0.09) -- cycle;
+    \fill[tPrimary] (3.686,4.188) ++(0,0.09) -- ++(0.09,-0.09) -- ++(-0.09,-0.09) -- ++(-0.09,0.09) -- cycle;
+    \node[below, font=\scriptsize, text=tSlate] at (2.4,-0.46) {组内平均预测概率（虚线为完全校准线）};
+  \end{scope}
+  \begin{scope}[xshift=6.8cm]
+    \node[above, font=\footnotesize\bfseries] at (2.9,5.0) {（b）各概率箱样本日数分布（共368日）};
+    \foreach \v in {0,60,120,180,240,300} {
+      \pgfmathsetmacro{\p}{\v/300.0*4.8}
+      \draw[tGrid, thin] (0,\p) -- (5.8,\p);
+      \node[left, font=\scriptsize, text=tSlate] at (-0.06,\p) {\v};
+    }
+    \draw[tSlate, semithick] (0,0) -- (5.8,0);
+    \draw[tSlate, semithick] (0,0) -- (0,4.8);
+    \node[below, font=\tiny, text=tSlate] at (0.48,-0.08) {<0.40};
+    \fill[tSlate!80] (0.170,0) rectangle (0.350,0.080);
+    \node[below, font=\tiny, text=tSlate] at (1.44,-0.08) {0.40--};
+    \fill[tSlate!80] (1.130,0) rectangle (1.310,0.928);
+    \fill[tOchre!85] (1.350,0) rectangle (1.530,0.272);
+    \fill[tPrimary!90] (1.570,0) rectangle (1.750,0.048);
+    \node[below, font=\tiny, text=tSlate] at (2.40,-0.08) {0.45--};
+    \fill[tSlate!80] (2.090,0) rectangle (2.270,2.768);
+    \fill[tOchre!85] (2.310,0) rectangle (2.490,3.856);
+    \fill[tPrimary!90] (2.530,0) rectangle (2.710,4.384);
+    \node[below, font=\tiny, text=tSlate] at (3.36,-0.08) {0.50--};
+    \fill[tSlate!80] (3.050,0) rectangle (3.230,1.472);
+    \fill[tOchre!85] (3.270,0) rectangle (3.450,1.392);
+    \fill[tPrimary!90] (3.490,0) rectangle (3.670,1.152);
+    \node[below, font=\tiny, text=tSlate] at (4.32,-0.08) {0.55--};
+    \fill[tSlate!80] (4.010,0) rectangle (4.190,0.384);
+    \fill[tOchre!85] (4.230,0) rectangle (4.410,0.112);
+    \fill[tPrimary!90] (4.450,0) rectangle (4.630,0.032);
+    \node[below, font=\tiny, text=tSlate] at (5.28,-0.08) {0.60+};
+    \fill[tSlate!80] (4.970,0) rectangle (5.150,0.256);
+    \fill[tOchre!85] (5.190,0) rectangle (5.370,0.256);
+    \fill[tPrimary!90] (5.410,0) rectangle (5.590,0.272);
+    \node[below, font=\scriptsize, text=tSlate] at (2.9,-0.46) {预测概率区间箱};
+    \fill[white, opacity=0.9] (3.35,3.55) rectangle (5.72,4.68);
+    \draw[tGrid] (3.35,3.55) rectangle (5.72,4.68);
+    \fill[tSlate!80] (3.48,4.36) rectangle (3.78,4.52); \node[right, font=\tiny] at (3.85,4.44) {开盘后基准 $B_0$};
+    \fill[tOchre!85] (3.48,4.02) rectangle (3.78,4.18); \node[right, font=\tiny] at (3.85,4.10) {开盘后完整现货};
+    \fill[tPrimary!90] (3.48,3.68) rectangle (3.78,3.84); \node[right, font=\tiny] at (3.85,3.76) {开盘后完整期货};
+  \end{scope}
+\end{tikzpicture}%
+}

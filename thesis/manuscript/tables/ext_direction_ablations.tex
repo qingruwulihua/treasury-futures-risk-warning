@@ -1,0 +1,21 @@
+% Generated from the archived result files.
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{期货量仓与现货去水平的跨模型消融}
+\label{tab:ext_direction_ablations}
+\begin{threeparttable}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+模型 & 简规量仓 & 扩展量仓 & 量仓差 & 量仓差区间 & 去水平 & 去水平区间 \\
+\midrule
+TabPFN-v2 & \(-0.000585\) & \(+0.001548\) & \(+0.002133\) & \([0.000332,\,0.004474]\) & \(+0.001096\) & \([-0.000210,\,0.002362]\) \\
+GBDT & \(-0.001876\) & \(-0.003286\) & \(-0.001410\) & \([-0.003035,\,0.000468]\) & \(+0.000834\) & \([-0.001815,\,0.002705]\) \\
+Logit & \(-0.000158\) & \(-0.000204\) & \(-0.000047\) & \([-0.000226,\,0.000126]\) & \(+0.000130\) & \([-0.001225,\,0.001069]\) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[para,flushleft]
+\footnotesize\item[] 注\quad 368个共同主评价日。增量为对照组减扩展组的逐日Brier损失均值。区间采用20日移动区块成对重抽5,000次。量仓差为扩展规格减简化规格。TabPFN-v2减GBDT的量仓差为\(+0.003544\)（名义95\%区间\([0.001079,\,0.006518]\)），TabPFN-v2减Logit为\(+0.002180\)（名义95\%区间\([0.000371,\,0.004555]\)）。对三项跨模型量仓差作Bonferroni敏感性校正后，TabPFN-v2减GBDT为\([0.000594,\,0.007062]\)，TabPFN-v2减Logit为\([-0.000080,\,0.005118]\)。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
